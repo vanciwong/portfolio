@@ -1,0 +1,167 @@
+# PortfolioDEMO 项目接手指南（agent.md）
+
+> 面向新会话/新 Agent 的上下文交接文档。记录工作内容、约定、注意事项与踩过的坑。
+> 基于 `.workbuddy/memory/2026-11-09.md` ～ `2026-12-03.md` 工作日志整理，最后更新 2026-12-03。
+
+---
+
+## 1. 项目与目录
+
+- **主目录（唯一可信工作目录）**：`/Users/vanci/Documents/Personal/PortfolioDEMO`
+- **线上仓库**：https://github.com/vanciwong/portfolio （public，默认分支 `main`）
+- **线上地址**：https://vanciwong.github.io/portfolio/
+- **本地预览**：`python3 -m http.server 8901 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO`，访问 `http://127.0.0.1:8901/index.html`。
+- **站点性质**：纯静态作品集，无构建步骤；桌面为 1920 设计稿等比缩放，移动端走流式响应式。
+- **设计品牌**：無白設計 / EXTREME BLACK；作者王家彬（vanciwong），邮箱 vanciwong@foxmail.com。
+
+### 目录结构（关键）
+
+```
+index.html                     首页（首屏动效、条纹背景，单文件内联全部 CSS/JS）
+works.html                     作品页（12 张卡片 + 弹窗/图片浏览器）
+concept.html / about.html / contact.html   三个子页面
+work-teaching-center/
+  index.html                   教学中心重构独立详情页（纯 HTML/CSS，严格按 Figma）
+  assets/img/                  该页用的高清图（Figma 导出）
+  prototype/                   LinkWall 高保真原型（入口 hi-fi-courses.html）
+  design-spec/                 设计规范页面（含 #source 锚点）
+assets/
+  bg.svg                       首屏条纹纹理（1840 无缝平铺）
+  pages.css / pages.js         子页面共用样式与交互
+  fonts/                       字体（含子集化 woff2）
+  works/                       各案例封面与长图（部分 PDF 按 .gitignore 规则不入库）
+```
+
+### Git 约定（重要）
+
+- **每次修改项目内容前，先把当前工作区改动 `git commit` 一次，再开始修改。** 这是用户明确的长期规则。
+- 提交信息简要说明本次改动。修改完成后一般也提交，保持工作区干净。
+- 历史上有过一个 WorkBuddy 会话副本目录，但**所有编辑/提交/推送固定用主目录**；两边各有一份 `.git`，切勿分别提交导致分叉。
+- `.figma-agent/`（约 112MB）、`.workbuddy/`、`.screenshots/`、`.trae-html-share-packages/` 已在 `.gitignore`，禁止提交。
+- GitHub 命令行无凭证，推送走 GitHub Desktop（仓库指向主目录，点 **Publish branch** 即等价 `git push -u origin main`）。
+
+---
+
+## 2. 当前设计状态（截至 2026-12-03）
+
+### 首屏（index.html）
+
+- **入场动效**：自动播放并锁定终态。`INTRO_MS=1600`，`easeInOutCubic` 缓动；`introDone` + 超时兜底保证 rAF 被节流时也能到位；滚动/回顶不改变 `mp`，终态不可回退。
+- **滚动行程**：`#heroPin{height:100vh}`，滚一屏即进入下一模块（原 183vh 已废除）。
+- **背景**：`assets/bg.svg` 条纹纹理，160s 循环平移（`.hero-flow-inner`）。当前背景色 `#111113`（近黑），条纹线条浅灰 `#9a9a9e` + CSS `opacity:.16`（亮度约为圆环的 50%）。SVG 引用带版本号 `?v=20261203b` 破缓存。
+- **圆环**：`.hero-ring`，颜色 `#202023`，指针缓动视差。
+- **文字**：桌面 `render()` 中滚动保持段文字轻微放大 `1+0.04*holdP`（背景 `1+0.10*holdP`）；移动端只渐隐不缩小。副标题末字「彬」用 `.sub-name` 包裹 + `white-space:nowrap` 防掉行。
+- **移动端**：≤900px 断点隐藏部分动效走静态；≤600px 按 Figma `284:1220` 细化（页头 64、标题 44px、统计 28px 等）；注意 390 细化块会覆盖同断点上半段的同名规则，改间距要改细化块那处。
+- **无人物背景**：曾尝试 ASCII 字符画 / 圆角点阵人物剪影，均已回退并删除素材，当前为首屏条纹纹理版本（见第 5 节）。
+
+### 作品页（works.html）
+
+- 12 张卡片（4 列 × 3 行，前 5 灰块占位 + 7 真实案例），卡片图区 4:3（`--card-img:270px`）。
+- 案例弹窗：PDF 案例、拼接长图、图片浏览器（智课堂 40 张 PNG 按自然序）等交互。
+- 「教学中心重构」卡片：≤1440px 走图片浏览器，>1440px 跳独立详情页；移动端封面用 `mobile-long.png` 长图。
+- 移动端：作品网格两列 4:3；弹窗加外框、隐藏提示语。
+
+### 教学中心详情页（work-teaching-center/index.html）
+
+- 纯 HTML/CSS 独立页，严格按 Figma `305:525` 还原；复杂 UI/装饰用高清图（`assets/img/`），标题正文用真实 HTML 文字。
+- 12 个模块，含项目背景、设计目标、敏捷开发甘特图、交互策略、原型接入、AI 辅助工作流、设计规范等。
+- 关键接入：模块 7 浏览器/按钮 → `prototype/hi-fi-courses.html`；模块 11 第三卡 → `design-spec/设计规范.html#source`；模块 12 底部通栏图。
+- 分割线按设计稿**实际渲染色**逐模块设 `--line-c`；页脚线 `#58aad2`；移动端改为整页等比缩放锁定布局。
+
+---
+
+## 3. 高频维护规则与注意事项
+
+1. **改静态资源必须加版本号**：改 `bg.svg`、`pages.css`、图片等，若文件名不变，浏览器会缓存旧文件导致改动「看起来没生效」。例：`bg.svg?v=20261203b`、`pages.css?v=20261201`。这是踩过大坑的（见第 5 节）。
+2. **CSS 单位写法**：设计坐标缩放必须写 `calc(N * var(--u))`，写成 `calc(Nu)` 非法，会导致元素堆到左上角。
+3. **字体子集化**：新增汉字后需重建字体子集，并 bump 引用版本号（历史上用 `?v=4`）。仅改样式/包已有汉字不需要。
+4. **Figma 节点读取**：绑定范围外的节点用 `run` 脚本 + `getNodeByIdAsync('节点id')`（dynamic-page 下 `getNodeById` 会报错）；导出 JPG 格式名是 `JPG` 不是 `JPEG`。桥接断连时依次 `figma-local recover` → `connect`，等插件轮询确认。
+5. **headless 验证**：
+   - `--window-size=390` 会被 Chrome 钳制到最小 500px，测手机宽度必须用 CDP `Emulation.setDeviceMetricsOverride`。
+   - `--screenshot` 只截视口顶部、忽略 `scrollTo`；分段截图要用自写 CDP（Runtime.evaluate 滚动 + Page.captureScreenshot）。
+   - 懒加载图片不撑开文档高度，验证前先把 `img[loading=lazy]` 改 eager 并等加载完。
+6. **教学中心详情页**：渲染排序必须保持 Figma 前序遍历（父先子后 = 正确 z-order），不要按 depth/y/x 重排，否则串层；坐标用 `absoluteBoundingBox`（相对父 group 的坐标会让嵌套元素错位到画布外）。
+7. **移动端弹窗/网格**：`assets/pages.css` 的 `.grid-4` 移动端为两列；改样式注意缓存版本号。
+8. **手机号等敏感信息**：交接文档中做掩码处理；`HANDOFF.md` 已移到 `/Users/vanci/Documents/Personal/Default/HANDOFF.md`（`@` 引用用新路径）。
+
+---
+
+## 4. 待确认 / 未决事项
+
+- 官网自定义域名绑定：流程已调研（apex 用 4 条 A 记录、子域用 CNAME 到 `vanciwong.github.io`；先在 Pages 填域名 Save 再加 DNS 记录），但用户尚未提供具体域名，未执行。
+- 历史遗留：手机号 2/9 不一致、移动端合集 `data-cat` 等标注见旧 HANDOFF（需复核当前是否仍存在）。
+- Figma 侧的项目页 V7 / 编制系统 V5.0 等画板改动只在 Figma，未写入本地代码仓库。
+
+---
+
+## 5. 问题与踩坑记录（按主题）
+
+### 首屏背景调色（2026-12-03，重点）
+
+- 用户先要求参考外部站做人物剪影背景，抓取其 JS 确认是「圆角方块点阵（mosaic）+ 亮背景暗人物负形」，而当前站点是字符画。随后反复迭代，最终用户决定**回退到无人物背景的原始条纹纹理版本**（提交 `9af1520`）。
+- 背景色 `#28282A` → `#333335` → 最终 `#111113`（用户指定）。
+- **条纹看不清的根因**：原 `bg.svg` 线条是黑色 `#000`，在 `#28282A` 灰底上能显出暗纹；背景改 `#111113` 近黑后黑线几乎隐形。改浅灰后用户仍反馈暗——像素采样发现用户截图条纹值只有 14（应为 47），**真正原因是浏览器缓存了旧黑色 SVG（文件名未变），只加载了新 CSS**。加版本号 `?v=20261203b` 才生效。
+- 最终条纹参数：stroke `#9a9a9e`、`opacity:.16`，条纹像素值 23、圆环 30、背景 17 —— 亮度约为前一版的 50%。
+- 教训：**改静态资源必须破缓存**；调色前先截图采样像素确认实际渲染值，不要凭代码推导。
+
+### 首屏动画
+
+- 曾出现 rAF 被 headless 节流导致终态不锁 → 加 `setTimeout` 兜底。
+- 首屏曾需滚近两屏才到下一模块 → `#heroPin` 从 183vh 改 100vh。
+- 背景缩放时文字不动不协调 → 文字同步轻微放大 `1+0.04*holdP`。
+
+### 教学中心详情页
+
+- 绝对定位整页缩放方案实际浏览「布局乱」→ 改流式响应式；后又因坐标相对父 group 导致错位 → 用 `absoluteBoundingBox` 绝对坐标，保持前序 z-order。
+- 分割线颜色因抗锯齿与 CSS 取值不一致 → 逐模块读取设计稿实际渲染色设 `--line-c`。
+- 模块 4 流程图错乱 → 用真实箭头图 `stage_arrow.png` + grid 重建。
+- 层级问题（背景盖住前景）→ `.hero{z-index:50}` 修复；`figure` 默认 margin 导致 browser 偏右 → 清除 margin。
+
+### 导航与响应式
+
+- 「统一头部菜单」方案（含 901–1200px 桌面尺寸）被用户否决回退；只保留 ≤900px 汉堡菜单统一。
+- `pages.js` 的 `setScale()` 恒用 `--k=vw/1920`，首页 ≤1200px 强制 `--k=1`，是子页与首页 901–1200px 导航细微差异的根因；对齐时不要改全局缩放。
+- `≤1200px` 下 `.hero-hint` 曾因 `position:static` 使 z-index 失效被圆环盖住 → 改 `position:relative`。
+
+### GitHub / 部署
+
+- 命令行无 GitHub 凭证，`git push` 报 `could not read Username`；Desktop 的 OAuth 凭证不共享给系统 git，必须走 Desktop 内推送。
+- 仓库开了 Pages 后，`.workbuddy/`、`.screenshots/` 等工具目录已加入 `.gitignore` 防止本地笔记被发布。
+- 曾出现「GitHub 无更新」——实为改动从未 commit（非网络问题）。排查顺序：`git log`/`status` → 确认是否提交 → 再看网络/代理。
+
+### Figma 桥接
+
+- `fetch failed` / `BRIDGE_UNREACHABLE` / 失效 `bridge.lock`：依次 `recover` → `connect`，等插件轮询。
+- `--high-risk` 参数会因确认超时卡住约 5 分钟且脚本不执行，去掉直接 `run`。
+- 改文字前按 `node.fontName` 逐个 `loadFontAsync`（`PingFang SC` 无 Bold style，会致脚本回滚）。
+- `figma.createRectangle()` 不能 `appendChild`，要放子元素必须 `createFrame()`。
+- 脚本中途失败会留半成品，重跑前先 `getNodeByIdAsync` 找到并 `remove()`。
+
+---
+
+## 6. Git 历史索引（近期）
+
+| 提交 | 说明 |
+|---|---|
+| `1c34a93` | 首屏条纹亮度调至约一半（opacity .32→.16） |
+| `b5d5854` | 条纹调至接近圆环色并加版本号破缓存 |
+| `1431ca4` | 首屏背景色改为 #111113 |
+| `0a4f5c2` | 首屏背景色改为深灰 #333335 |
+| `9af1520` | 回退到添加人物背景前的版本（恢复原条纹纹理首屏） |
+| `0920209` | 回退点阵剪影，恢复字符画版本 |
+| `c6ac303` | 首屏背景由字符画改为圆角方块点阵人物剪影 |
+| `a1bfdff` | Add ASCII portrait hero background |
+| `4b70739` | 首页自动入场动效、教学中心详情页模块、移动端弹窗与两列布局等大更新 |
+
+人物背景相关的两次实验（字符画 `a1bfdff`、点阵 `c6ac303`）已回退，但提交历史可追溯。
+
+---
+
+## 7. 新会话接手清单
+
+1. 确认工作目录为**主目录** `/Users/vanci/Documents/Personal/PortfolioDEMO`，不是任何副本。
+2. `git status` 检查工作区；动手前先按规则 commit。
+3. 需要本地预览时启动 8901 端口服务（见第 1 节）。
+4. 改静态资源记得加版本号破缓存；改 `index.html` 注意桌面/移动端两处断点都要同步。
+5. 验证用 headless Chrome / CDP，参考第 3 节的坑；调色先截图采样像素。
+6. 详细逐日记录见 `.workbuddy/memory/*.md`（被 gitignore，但本地保留）。
