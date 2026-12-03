@@ -1725,10 +1725,13 @@
           眉标/按钮/数据/UX&AX/红方块在形变尾段淡入
        ② 保持  y 0.18 屏 → heroRelease（0.83 屏）：舞台固定，形变锁死在终态
        ③ 退场  y heroRelease → heroTravel：舞台解开，随一屏滚动离场，整块 1→0.64 ---- */
+    const holdP=clamp((y-vh*MORPH_TRAVEL)/Math.max(1,heroRelease-vh*MORPH_TRAVEL),0,1);
     const exitP=clamp((y-heroRelease)/vh,0,1);
-    /* 缩放值直接由位置决定，不做额外缓动，保证与滚动位置严格连续；保持段 exitP=0，缩放恒为 1 */
-    heroScale=1-0.36*easeInOut(exitP);
-    /* 锚点左上：整块等比收缩，顶边/左边固定，不会与上方或下方元素相撞 */
+    /* 保持段：背景放大 0→10% 时，文字跟随做更轻微的放大 0→4%，形成同步纵深；
+       退场段：从保持段末的 1.04 平滑缩到 0.64，两段在 heroRelease 处连续、无跳变。
+       缩放值直接由滚动位置决定、不加时间缓动，保证与滚动严格连续；锚点左上，整块等比缩放。 */
+    const heldScale=1+0.04*holdP;
+    heroScale=heldScale-(heldScale-0.64)*easeInOut(exitP);
     writeStyle(heroCopy,'transform',`scale(${heroScale.toFixed(4)})`);
 
     const mp=autoEnabled() ? introProgress() : clamp(y/(vh*MORPH_TRAVEL),0,1);
@@ -1739,7 +1742,7 @@
        纹理本身只有约 3/255 的明暗差，纯位移看不出在动：保持段内再叠一层 0→10% 的放大，
        让条纹间距/走向持续变化，形成「文字停住、背景在走」的明确观感 ---- */
     const bgShift=Math.min(y,heroTravel)*0.12;
-    const bgScale=1+0.10*clamp((y-vh*MORPH_TRAVEL)/Math.max(1,heroRelease-vh*MORPH_TRAVEL),0,1);
+    const bgScale=1+0.10*holdP;
     writeStyle(heroFlowShift,'transform',`translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`);
 
     /* ---- 滚动提示：常驻显示，不做任何淡出/点击隐藏；
