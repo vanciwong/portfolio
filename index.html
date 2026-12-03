@@ -89,8 +89,8 @@
   .stage-inner{width:100%;}
 
   /* ===== 首屏 ===== */
-  /* 首屏 pin：行程 183vh = 入场 0.13 屏 + 保持 0.70 屏（sticky 舞台固定到 0.83 屏）+ 退场 1 屏随滚动离开 */
-  #heroPin{height:183vh;background:#28282A;}
+  /* 首屏 pin：行程 100vh —— 滚一屏即进入下一模块（原 183vh 需滚近两屏） */
+  #heroPin{height:100vh;background:#28282A;}
   /* 注意：不要在这里写 position:relative，会覆盖 .stage 的 sticky（同特异性、后出现者胜） */
   .hero{background:var(--ink);height:100vh;}
   /* 背景纹理层：1840 无缝图案平铺 + 160s 循环平移，参数对齐 PortfolioDesign */
@@ -1584,7 +1584,7 @@
     triggerPx=vh*0.5;
     maxScroll=Math.max(0, document.documentElement.scrollHeight-vh);
 
-    /* 首屏：pin 行程 = 183vh；sticky 舞台在前 (183vh-100vh)=0.83 屏固定，之后随滚动离开 */
+    /* 首屏：pin 行程 = 100vh；滚一屏即进入下一模块 */
     heroTop=docTop(heroPin);
     heroStart=Math.max(0, docTop(heroCopy)-triggerPx);
     heroTravel=Math.max(1, heroPin.offsetHeight);
@@ -1719,28 +1719,20 @@
   function render(){
     const y=scrollY;
 
-    /* ---- 首屏三段（sticky pin）：
-       ① 入场  y 0 → 0.18 屏：不再是 1.38→1 的文字缩放，而是「24-2 排版 → 174-512 排版」的词级形变；
-          24-2 的巨型 DESIGNER/PORTFOLIO、底部副标题随同一进度就位，174-512 独有的
-          眉标/按钮/数据/UX&AX/红方块在形变尾段淡入
-       ② 保持  y 0.18 屏 → heroRelease（0.83 屏）：舞台固定，形变锁死在终态
-       ③ 退场  y heroRelease → heroTravel：舞台解开，随一屏滚动离场，整块 1→0.64 ---- */
-    const holdP=clamp((y-vh*MORPH_TRAVEL)/Math.max(1,heroRelease-vh*MORPH_TRAVEL),0,1);
-    const exitP=clamp((y-heroRelease)/vh,0,1);
-    /* 保持段：背景放大 0→10% 时，文字跟随做更轻微的放大 0→4%，形成同步纵深；
-       退场段：从保持段末的 1.04 平滑缩到 0.64，两段在 heroRelease 处连续、无跳变。
-       缩放值直接由滚动位置决定、不加时间缓动，保证与滚动严格连续；锚点左上，整块等比缩放。 */
-    const heldScale=1+0.04*holdP;
-    heroScale=heldScale-(heldScale-0.64)*easeInOut(exitP);
+    /* ---- 首屏（pin=1屏，滚一屏即进入下一模块）：
+       ① 入场  y 0 → 0.18 屏：24-2 排版 → 终态的词级形变（自动播放，与时间解耦）
+       ② 离场  y 0 → 1 屏：舞台随一屏滚动离场；背景放大 1→1.10、文字同步轻微放大 1→1.04。
+          文字不再做退出缩小（原退场段 1.04→0.64 已删除）。缩放值直接由滚动位置决定，严格连续。 ---- */
+    const holdP=clamp(y/Math.max(1,heroTravel),0,1);
+    heroScale=1+0.04*holdP;
     writeStyle(heroCopy,'transform',`scale(${heroScale.toFixed(4)})`);
 
     const mp=autoEnabled() ? introProgress() : clamp(y/(vh*MORPH_TRAVEL),0,1);
     renderHeroMorph(mp);
 
-    /* ---- 背景纹理视差：按旧速率 0.12（每滚 1px 位移 0.12px）在 pin 全程持续推进，
-       保持段照样在走；到 pin 结束封顶。写在独立的位移层上，160s 循环动画照旧。
-       纹理本身只有约 3/255 的明暗差，纯位移看不出在动：保持段内再叠一层 0→10% 的放大，
-       让条纹间距/走向持续变化，形成「文字停住、背景在走」的明确观感 ---- */
+    /* ---- 背景纹理视差：按 0.12（每滚 1px 位移 0.12px）在 pin 一屏内推进，到 pin 结束封顶。
+       写在独立位移层上，160s 循环动画照旧。纹理明暗差仅约 3/255，纯位移看不出在动：
+       整段再叠 0→10% 放大，让条纹间距/走向持续变化，形成「背景在走」的观感 ---- */
     const bgShift=Math.min(y,heroTravel)*0.12;
     const bgScale=1+0.10*holdP;
     writeStyle(heroFlowShift,'transform',`translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`);
@@ -1802,10 +1794,7 @@
     const bgShift=Math.min(y,heroTravel)*0.12;
     writeStyle(heroFlowShift,'transform',`translate3d(0, ${bgShift.toFixed(2)}px, 0)`);
 
-    /* ② 首屏离场：整块文案微缩 + 渐隐（比桌面版温和） */
-    const exitP=clamp(y/vh,0,1);
-    const hs=1-0.10*easeInOut(exitP);
-    writeStyle(heroCopy,'transform',`scale(${hs.toFixed(4)})`);
+    /* ② 首屏离场：文字不做退出缩小，仅渐隐 */
     const fadeP=clamp((y-vh*0.5)/vh,0,1);
     writeStyle(heroCopy,'opacity',(1-0.45*easeInOut(fadeP)).toFixed(3));
 
