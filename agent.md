@@ -18,7 +18,7 @@
 
 ```
 index.html                     首页（首屏动效、条纹背景，单文件内联全部 CSS/JS）
-works.html                     作品页（12 张卡片 + 弹窗/图片浏览器）
+works.html                     作品页（13 张卡片 + 弹窗/图片浏览器）
 concept.html / about.html / contact.html   三个子页面
 assets/works/work-teaching-center/
   index.html                   教学中心重构独立详情页（纯 HTML/CSS，严格按 Figma）
@@ -56,8 +56,9 @@ assets/
 
 ### 作品页（works.html）
 
-- 12 张卡片（4 列 × 3 行，前 5 灰块占位 + 7 真实案例），卡片图区 4:3（`--card-img:270px`）。
+- 13 张卡片（4 列，前 5 灰块占位 + 8 真实案例），卡片图区 4:3（`--card-img:270px`）。
 - 案例弹窗：PDF 案例、拼接长图、图片浏览器（智课堂 40 张 PNG 按自然序）等交互。
+- 「卓智智慧教室整体解决方案」卡片：B 端系统分类，弹窗内 23 张画册样机图（`assets/works/卓智智慧教室整体解决方案/`），位于「智课堂桌面端重构」之前。
 - 「教学中心重构」卡片：≤1440px 走图片浏览器，>1440px 跳独立详情页；移动端封面用 `mobile-long.png` 长图。
 - 移动端：作品网格两列 4:3；弹窗加外框、隐藏提示语。
 
