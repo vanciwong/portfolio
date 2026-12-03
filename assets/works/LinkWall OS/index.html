@@ -85,8 +85,11 @@
             border-color: rgba(255, 255, 255, 0.45);
         }
         .os-back svg { width: 10px; height: 10px; display: block; }
-        /* 返回按钮与 logo 同组靠左，整体略微左移 */
+        /* 返回按钮与 logo 同组靠左；宽屏下按钮左边缘贴近页面左侧（约 21px） */
         .os-nav-left { display: flex; align-items: center; gap: 14px; margin-left: -12px; }
+        @media (min-width: 1280px) {
+            .os-nav-left { margin-left: -43px; }
+        }
         /* 中间导航绝对居中，避免左右按钮宽度不同导致偏移 */
         #navbar nav { position: absolute; left: 50%; transform: translateX(-50%); }
         @media (max-width: 1200px) {
