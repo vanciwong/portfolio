@@ -20,7 +20,7 @@
 index.html                     首页（首屏动效、条纹背景，单文件内联全部 CSS/JS）
 works.html                     作品页（12 张卡片 + 弹窗/图片浏览器）
 concept.html / about.html / contact.html   三个子页面
-work-teaching-center/
+assets/works/work-teaching-center/
   index.html                   教学中心重构独立详情页（纯 HTML/CSS，严格按 Figma）
   assets/img/                  该页用的高清图（Figma 导出）
   prototype/                   LinkWall 高保真原型（入口 hi-fi-courses.html）
@@ -61,7 +61,7 @@ assets/
 - 「教学中心重构」卡片：≤1440px 走图片浏览器，>1440px 跳独立详情页；移动端封面用 `mobile-long.png` 长图。
 - 移动端：作品网格两列 4:3；弹窗加外框、隐藏提示语。
 
-### 教学中心详情页（work-teaching-center/index.html）
+### 教学中心详情页（assets/works/work-teaching-center/index.html）
 
 - 纯 HTML/CSS 独立页，严格按 Figma `305:525` 还原；复杂 UI/装饰用高清图（`assets/img/`），标题正文用真实 HTML 文字。
 - 12 个模块，含项目背景、设计目标、敏捷开发甘特图、交互策略、原型接入、AI 辅助工作流、设计规范等。
