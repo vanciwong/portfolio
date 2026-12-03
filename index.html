@@ -1449,9 +1449,11 @@
   /* 统一用首尾速度为 0 的缓动（easeInOut）：任何一段进入/离开时速度都从 0 起、到 0 止，
      段与段衔接处不会出现「突然起步 / 突然停住」的顿挫 */
   const easeInOut=t=>t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+  /* 首屏入场专用缓动：比 easeInOut 更明显的缓入缓出，首尾更慢、中段更快 */
+  const easeInOutCubic=t=>t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 
   /* 首屏入场改为加载后自动播放：进度只来自时间，不来自滚动；播完锁死终态不可回退 */
-  const INTRO_MS=2600;
+  const INTRO_MS=1600;
   let introP=0, introDone=false, introStarted=false, introRaf=0, introT0=0;
   const autoEnabled=()=>document.documentElement.classList.contains('auto-intro') && !reduce;
   /* 超时兜底：即使 rAF 被后台节流，也按真实时间锁定终态，绝不回退到初始态 */
@@ -1657,7 +1659,8 @@
        再乘 1.38 会到 414px、首行右缘推到 2256 出画，所以旧缩放由词级形变取代（pin 三段结构不变）。
        transform = translate(Δ×(1-me)) + scale(1+(S-1)(1-me))：三组文字共用同一 me 与同一 origin(0 0)，
        平移/缩放的速率同源，中间态不会出现先后错位。 ---- */
-    const me=easeInOut(mp);
+    /* 自动入场用更强的 cubic 缓动（首尾更慢、中段更快，体感更利落）；滚动驱动仍用 quad，保持原手感 */
+    const me=(autoEnabled()?easeInOutCubic:easeInOut)(mp);
     const ms=1+(morphScale-1)*(1-me);
     for(const g of morphWords){
       writeStyle(g.el,'transform',
