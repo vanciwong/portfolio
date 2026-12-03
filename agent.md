@@ -57,7 +57,7 @@ assets/
 ### 作品页（works.html）
 
 - 14 张卡片（4 列，前 2 灰块占位 + 12 真实案例），卡片图区 4:3（`--card-img:270px`）。
-- 「LinkWall OS」卡片：直接跳转完整交互演示 `assets/works/LinkWall OS/index.html`（同标签页），封面 `assets/design-mode-home.jpg`、悬停提示「进入演示」。演示由 `/Users/vanci/Documents/Personal/LinkWall/LinkWallOS/DEMO/LinkWall OS` 复制而来（排除 `.git`/`.DS_Store`，约 195MB，含演示视频），资源引用 41 处全部有效。
+- 「LinkWall OS」卡片：直接跳转完整交互演示 `assets/works/LinkWall OS/index.html`（同标签页），封面 `assets/design-mode-home.jpg`、悬停提示「进入演示」。演示由 `/Users/vanci/Documents/Personal/LinkWall/LinkWallOS/DEMO/LinkWall OS` 复制而来（排除 `.git`/`.DS_Store`，约 195MB，含演示视频），资源引用 41 处全部有效。演示顶栏左上角有「返回」按钮（`../../../works.html`），logo 移到右侧，中间导航绝对居中（参考教学中心详情页样式）。
 - 筛选分类 7 档：`all` 全部(14) / `b` B端系统(5，含多端互动教学项目) / `app` 移动应用(3) / `brand` 品牌视觉(2) / `assistant` 个人助理(1，LinkWall AI) / `print` 画册物料(2，卓智智慧教室 + 微信宣传长图) / `illust` 插画3D(1，其他作品合集)；每张卡片有真实副标题 + 2 个标签（卡片 `data-cat` 与筛选按钮一一对应）。
 - 案例弹窗：PDF 案例、拼接长图、图片浏览器（智课堂 40 张 PNG 按自然序）等交互。
 - 「卓智智慧教室整体解决方案」卡片：画册物料分类，弹窗内 23 张画册样机图（`assets/works/卓智智慧教室整体解决方案/`），位于「智课堂桌面端重构」之前。
