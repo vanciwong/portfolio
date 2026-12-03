@@ -107,13 +107,13 @@
     opacity:.2;animation:flowSlide 160s linear infinite;will-change:transform;
     display:none; /* 首屏背景改为 ASCII 人物剪影，原条纹纹理隐藏（保留 DOM 以便回退） */
   }
-  /* ASCII 人物剪影：黑白人像经 canvas 转成字符画，透明底铺在首屏右侧；
-     左淡右浓遮罩保证左侧标题可读，浅灰字符在深色背景上形成剪影（对齐参考站） */
+  /* 点阵人物剪影：剪影源图经 canvas 转成圆角方块点阵，铺满首屏；
+     左淡右浓遮罩保证左侧标题可读（参数对齐参考站 hero-ascii） */
   .hero-ascii{
     position:absolute;top:0;right:0;bottom:0;left:0;display:block;
-    width:100%;height:100%;pointer-events:none;
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,.72) 66%,#000 100%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,.72) 66%,#000 100%);
+    width:100%;height:100%;pointer-events:none;opacity:.6;
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.44) 43%,#000 100%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.44) 43%,#000 100%);
   }
   /* 视差位移层：与 160s 循环分离，避免 transform 冲突；纹理上/下各预留 1900u，位移不会露边 */
   .hero-flow-shift{position:absolute;inset:0;will-change:transform;}
@@ -1591,9 +1591,11 @@
     }
   }
 
-  /* ---- 首屏 ASCII 人物剪影：黑白人像 → canvas 字符画（对齐参考站 hero-ascii 效果）----
-     字符集由疏到密；按 cell 采样图片亮度，暗部（背景）剔除、亮部（衬衫/面部）出字符，
-     在深色背景上形成「人物由字符构成」的剪影；人物靠右，左淡右浓遮罩由 CSS mask 完成。 */
+  /* ---- 首屏点阵人物剪影：剪影源图 → canvas 圆角方块点阵（对齐参考站 hero-ascii 效果）----
+     源图 assets/portrait-stencil.png：亮渐变背景 + 近黑人物剪影（离线由 portrait-bw.png 分割生成）。
+     逐格采样亮度，每格画一个圆角方块、颜色取自源图像素：亮背景 → 大而亮的点阵，
+     暗人物 → 小而近黑的方块（深底上近乎隐形），人物以「负形」显现——与图一一致。
+     覆盖式取景（cover 居中）；左淡右浓遮罩由 CSS mask 完成。 */
   let asciiImg=null;
   function renderAscii(){
     if(!heroAscii) return;
@@ -1607,38 +1609,35 @@
     ctx.clearRect(0,0,cw,ch);
     if(!asciiImg||!asciiImg.complete||!asciiImg.naturalWidth) return;
 
-    const cell=14;                          // 字符格边长（参考站 cellSize=14）
+    const cell=14;                          // 方块格边长（参考站 cellSize=14）
     const cols=Math.ceil(cw/cell), rows=Math.ceil(ch/cell);
-    /* 离屏按网格下采样：人物靠右、按高度铺满（略出血，避免顶部留空） */
+    /* 离屏下采样到格网：覆盖式取景（cover）并居中，与参考站一致 */
     const off=document.createElement('canvas');
     off.width=cols; off.height=rows;
     const octx=off.getContext('2d',{willReadFrequently:true});
-    const imgH=rows*0.98, imgW=imgH*(asciiImg.naturalWidth/asciiImg.naturalHeight);
-    const dx=cols-imgW*0.97, dy=rows*0.01;
-    octx.drawImage(asciiImg, dx, dy, imgW, imgH);
+    const sc=Math.max(cols/asciiImg.naturalWidth, rows/asciiImg.naturalHeight);
+    const imgW=asciiImg.naturalWidth*sc, imgH=asciiImg.naturalHeight*sc;
+    octx.drawImage(asciiImg,(cols-imgW)/2,(rows-imgH)/2,imgW,imgH);
     const data=octx.getImageData(0,0,cols,rows).data;
-    const chars='.:-=+*#%@';                 // 疏 → 密
-    ctx.font=`${(cell+1).toFixed(0)}px 'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace`;
-    ctx.textBaseline='top';
-    ctx.fillStyle='#b9c6d8';                 // 浅灰蓝字符，深色背景上显影
     for(let r=0;r<rows;r++){
       for(let c=0;c<cols;c++){
         const i=(r*cols+c)*4;
         const lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
-        let v=(lum-0.16)*1.9;                // 剔除暗背景、提亮人物
-        if(v<=0.05) continue;
-        v=v>1?1:v;
-        const idx=Math.min(chars.length-1, Math.floor(v*chars.length));
-        ctx.globalAlpha=0.28+0.62*v;
-        ctx.fillText(chars[idx], c*cell, r*cell);
+        if(lum<=0.015) continue;                       // 近黑格跳过（参考站同阈值）
+        const size=cell*Math.min(1,0.32+lum*0.68);     // 越亮方块越大（参考站 mosaic 公式）
+        const x=c*cell+(cell-size)/2, y=r*cell+(cell-size)/2;
+        ctx.fillStyle=`rgb(${data[i]},${data[i+1]},${data[i+2]})`;
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(x,y,size,size,Math.min(2.5,size*0.22));
+        else ctx.rect(x,y,size,size);
+        ctx.fill();
       }
     }
-    ctx.globalAlpha=1;
   }
   if(heroAscii){
     asciiImg=new Image();
     asciiImg.onload=()=>{ renderAscii(); };
-    asciiImg.src='assets/portrait-bw.png';
+    asciiImg.src='assets/portrait-stencil.png';
   }
 
   function measure(){
