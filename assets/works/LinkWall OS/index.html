@@ -85,8 +85,22 @@
             border-color: rgba(255, 255, 255, 0.45);
         }
         .os-back svg { width: 10px; height: 10px; display: block; }
+        /* 返回按钮与 logo 同组靠左，整体略微左移 */
+        .os-nav-left { display: flex; align-items: center; gap: 14px; margin-left: -12px; }
         /* 中间导航绝对居中，避免左右按钮宽度不同导致偏移 */
         #navbar nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        @media (max-width: 1200px) {
+            .os-nav-left { gap: 10px; }
+            .os-nav-left img { height: 18px; }
+            #navbar nav { gap: 14px; font-size: 12px; white-space: nowrap; }
+        }
+        @media (max-width: 1100px) {
+            #navbar nav { gap: 10px; font-size: 11px; }
+            #navbar nav a:nth-child(n+6) { display: none; }
+        }
+        @media (max-width: 820px) {
+            #navbar nav a:nth-child(n+4) { display: none; }
+        }
         #scroll-progress-bar {
             position: absolute;
             left: 0;
@@ -1172,10 +1186,15 @@
     <!-- ==================== 顶部吸顶导航栏 ==================== -->
     <header id="navbar" class="hero-nav-intro">
         <div id="scroll-progress-bar" aria-hidden="true"></div>
-        <a href="../../../works.html" class="os-back" aria-label="返回作品集">
-            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>返回</span>
-        </a>
+        <div class="os-nav-left">
+            <a href="../../../works.html" class="os-back" aria-label="返回作品集">
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>返回</span>
+            </a>
+            <a href="#top" class="inline-flex items-center hover:opacity-90 transition-opacity" aria-label="LinkWallOS">
+                <img src="assets/linkwallos-logo-white.png" alt="LinkWallOS" class="h-[20px] sm:h-[22px] w-auto object-contain block">
+            </a>
+        </div>
 
         <nav class="hidden md:flex items-center gap-6 text-[13.5px] text-white/80">
             <a href="#scroll-theater" class="hover:text-white transition-colors">全景适配</a>
@@ -1188,9 +1207,6 @@
             <a href="#foundation" class="hover:text-white transition-colors">系统基石</a>
         </nav>
 
-        <a href="#top" class="inline-flex items-center hover:opacity-90 transition-opacity" aria-label="LinkWallOS">
-            <img src="assets/linkwallos-logo-white.png" alt="LinkWallOS" class="h-[20px] sm:h-[22px] w-auto object-contain block">
-        </a>
     </header>
 
     <!-- ==================== 01. 首屏 Hero（保留当前极光光球背景 + 还原原版顶部文字排版） ==================== -->
