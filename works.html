@@ -14,6 +14,8 @@
   .card--case{cursor:pointer;}
   .card--link{text-decoration:none;}
   .card--link:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+  .card--link:hover .card-thumb__hint,.card--link:focus-visible .card-thumb__hint{opacity:1;transform:none;}
+  .card--link:hover .card-thumb--img img{transform:scale(1.04);}
   .card-thumb--img{background:#1C1B19;}
   .card-thumb--img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28));}
   .card-thumb--img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 46%;
@@ -110,14 +112,18 @@
 <section class="work-list section--paper">
   <div class="wrap">
     <div class="grid-4 work-grid">
-          <article class="card" data-cat="b" data-reveal>
-            <div class="card-thumb" aria-hidden="true"></div>
+          <a class="card card--link" href="assets/works/LinkWall%20OS/index.html" data-cat="b" data-reveal
+             aria-label="LinkWall OS，进入交互演示">
+            <div class="card-thumb card-thumb--img">
+              <img src="assets/works/LinkWall%20OS/assets/design-mode-home.jpg" alt="LinkWall OS 封面" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="card-thumb__hint">进入演示</span>
+            </div>
             <div class="card-body">
               <h3>LinkWall OS</h3>
               <p>面向 B 端的复杂业务系统，梳理信息架构与权限流程，沉淀可复用组件规范</p>
               <div class="tags"><span class="tag">B端体验</span><span class="tag">信息架构</span></div>
             </div>
-          </article>
+          </a>
           <article class="card" data-cat="assistant" data-reveal>
             <div class="card-thumb" aria-hidden="true"></div>
             <div class="card-body">
