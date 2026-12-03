@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('auto-intro');</script>
 <title>VanciWong — UX &amp; AX Designer Portfolio</title>
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -953,6 +954,14 @@
        否则 vh 落位会超出这个静态容器、压到下一区块 */
     #heroPin .hero-hint{top:calc(968 * var(--u));}
   }
+  /* 自动入场动效：移动端不再被断点规则强制成终态，统一由 JS 从 24-2 初始态播放 */
+  html.auto-intro .hero-late{opacity:0;}
+  html.auto-intro .hero-pre,
+  html.auto-intro .dg-solid,
+  html.auto-intro .pf-solid{opacity:0;}
+  html.auto-intro .dg-fade,
+  html.auto-intro .pf-outline{display:inline-block;}
+  html.auto-intro .hero{min-height:100svh;}
 </style>
 </head>
 <body>
@@ -1441,6 +1450,17 @@
      段与段衔接处不会出现「突然起步 / 突然停住」的顿挫 */
   const easeInOut=t=>t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
 
+  /* 首屏入场改为加载后自动播放：进度只来自时间，不来自滚动；播完锁死终态不可回退 */
+  const INTRO_MS=2600;
+  let introP=0, introDone=false, introStarted=false, introRaf=0, introT0=0;
+  const autoEnabled=()=>document.documentElement.classList.contains('auto-intro') && !reduce;
+  /* 超时兜底：即使 rAF 被后台节流，也按真实时间锁定终态，绝不回退到初始态 */
+  function introProgress(){
+    if(!autoEnabled()) return 0;
+    if(introDone || (introStarted && performance.now()-introT0>=INTRO_MS)) return 1;
+    return introP;
+  }
+
   /* 缓存位置，避免滚动时读取布局 */
   let heroTop=0, heroStart=0, heroTravel=1, heroRelease=0, methodTop=0, methodModH=0;
   let methodTextStart=0, methodTextTravel=1, methodModStart=0, methodModTravel=1;
@@ -1463,7 +1483,7 @@
   const INK_P=560.95;            /* 24-2 导出的 PORTFOLIO 墨迹顶（含 4px 外描边） */
   const SUB_Y=917;              /* 24-2 副标题盒位 y（1920 基准）；x 改为按页面中心实时计算 */
   const measureCtx=document.createElement('canvas').getContext('2d');
-  let morphK=1, morphWords=[], preTx=0;
+  let morphK=1, morphScale=MORPH_S, subScale=SUB_SCALE, morphWords=[], preTx=0;
   const subGeo={tx:[],ty:0};
   const subChars=[];             /* 逐字块；移动端恢复整段文本 */
   let subMeasure=null;
@@ -1511,6 +1531,9 @@
 
   function measureHeroMorph(){
     morphK=isMobile?1:Math.min(1,vw/1920);
+    /* 窄屏把 24-2 的巨型词缩到可视宽度内，避免 DESIGNER/PORTFOLIO 被 hero overflow 裁掉 */
+    const fitW=Math.max(1, vw-(isMobile?32:0));
+    morphScale=Math.max(1, Math.min(MORPH_S, fitW/Math.max(1,Math.max(heroDesigner.offsetWidth,heroPortfolio.offsetWidth))));
     const k=morphK, sizePx=128*k;
     /* 24-2 初始态的「垂直锚点」必须和 .hero-hint 同源：桌面 CSS 的 y / 间距已改为 vh 比例
        （设计画布高 1080），而 k=vw/1920 只随宽度缩放。若仍用 k 定位大字与副标题，
@@ -1518,15 +1541,15 @@
        hint 会被推到底、与副标题之间空出 300px。 ky=vh/1080 时 16:9 视口 ky===k，
        1920×1080 像素完全不变；其他比例下初始态各锚点随 hint 一起等比移动。 */
     const ky=vh/1080;
-    if(isMobile){ restoreSubText(); }
+    if(isMobile && !autoEnabled()){ restoreSubText(); }
     else if(!subChars.length){ buildSubChars(); }
 
     const md=inkMetrics(sizePx,parseFloat(getComputedStyle(heroDesigner).lineHeight)||sizePx);
     const mp=inkMetrics(sizePx,parseFloat(getComputedStyle(heroPortfolio).lineHeight)||sizePx);
     const strokeLocal=(4/MORPH_S)*k;   /* 4px@300 换算到 128 基准后再被词级 scale 放大回 4u */
     morphWords=[
-      {el:heroDesigner,  tx:22*k-docLeft(heroDesigner),  ty:INK_D*ky-(docTop(heroDesigner)+(md.inkTop)*MORPH_S)},
-      {el:heroPortfolio, tx:22*k-docLeft(heroPortfolio), ty:INK_P*ky-(docTop(heroPortfolio)+(mp.inkTop-strokeLocal)*MORPH_S)}
+      {el:heroDesigner,  tx:22*k-docLeft(heroDesigner),  ty:INK_D*ky-(docTop(heroDesigner)+(md.inkTop)*morphScale)},
+      {el:heroPortfolio, tx:22*k-docLeft(heroPortfolio), ty:INK_P*ky-(docTop(heroPortfolio)+(mp.inkTop-strokeLocal)*morphScale)}
     ];
     /* UX & AX 在 24-2 里不存在：初值整组左移 604.4u（大部分在画布外），随词一起右移，
        始终与 DESIGNER 墨迹左缘留 8u 以上间隙，不会压字 */
@@ -1542,7 +1565,10 @@
          终态不动（transform 归零后自然落在 docLeft(heroSub)，即 x=200 与标题左缘对齐）。 */
       const centerX=vw/2;
       const initLineW=init[init.length-1]+subChars[subChars.length-1].offsetWidth*SUB_SCALE;
-      const startX=centerX-initLineW/2;
+      /* 窄屏初始字距 100% 会超出视口：整体再缩到可见宽度内，终态仍为原字号 */
+      subScale=SUB_SCALE*Math.min(1,(vw-(isMobile?32:0))/Math.max(1,initLineW*SUB_SCALE))*(isMobile?0.85:1);
+      const drawnW=init[init.length-1]+subChars[subChars.length-1].offsetWidth*subScale;
+      const startX=centerX-drawnW/2;
       subGeo.tx=fin.map((f,i)=>startX+init[i]-(docLeft(heroSub)+f));
       subGeo.ty=SUB_Y*ky-docTop(heroSub);
     }else{
@@ -1625,29 +1651,14 @@
   /* PORTFOLIO 描边宽补偿缓存，避免每帧重复写同一个 CSS 变量 */
   let pfsCur=0;
 
-  function render(){
-    const y=scrollY;
-
-    /* ---- 首屏三段（sticky pin）：
-       ① 入场  y 0 → 0.18 屏：不再是 1.38→1 的文字缩放，而是「24-2 排版 → 174-512 排版」的词级形变；
-          24-2 的巨型 DESIGNER/PORTFOLIO、底部副标题随同一进度就位，174-512 独有的
-          眉标/按钮/数据/UX&AX/红方块在形变尾段淡入
-       ② 保持  y 0.18 屏 → heroRelease（0.83 屏）：舞台固定，形变锁死在终态
-       ③ 退场  y heroRelease → heroTravel：舞台解开，随一屏滚动离场，整块 1→0.64 ---- */
-    const exitP=clamp((y-heroRelease)/vh,0,1);
-    /* 缩放值直接由位置决定，不做额外缓动，保证与滚动位置严格连续；保持段 exitP=0，缩放恒为 1 */
-    heroScale=1-0.36*easeInOut(exitP);
-    /* 锚点左上：整块等比收缩，顶边/左边固定，不会与上方或下方元素相撞 */
-    writeStyle(heroCopy,'transform',`scale(${heroScale.toFixed(4)})`);
-
+  function renderHeroMorph(mp){
     /* ---- 两套排版之间的形变：单一进度 me（0→1，0→0.18 屏，首尾速度 0）。
        原来 0→0.10 屏的标题 1.38→1 缩放已并入这里、不再叠加：24-2 初始就是 300px（2.34375× 终态），
        再乘 1.38 会到 414px、首行右缘推到 2256 出画，所以旧缩放由词级形变取代（pin 三段结构不变）。
        transform = translate(Δ×(1-me)) + scale(1+(S-1)(1-me))：三组文字共用同一 me 与同一 origin(0 0)，
        平移/缩放的速率同源，中间态不会出现先后错位。 ---- */
-    const mp=clamp(y/(vh*MORPH_TRAVEL),0,1);
     const me=easeInOut(mp);
-    const ms=1+(MORPH_S-1)*(1-me);
+    const ms=1+(morphScale-1)*(1-me);
     for(const g of morphWords){
       writeStyle(g.el,'transform',
         `translate3d(${(g.tx*(1-me)).toFixed(2)}px, ${(g.ty*(1-me)).toFixed(2)}px, 0) scale(${ms.toFixed(4)})`);
@@ -1678,7 +1689,7 @@
     /* 副标题逐字形变：16→24 字号与 100%→30% 字距无法用一次 uniform scale 同时满足，
        26 个字块各自 translate + scale（只写 transform） */
     if(subChars.length){
-      const ss=1-(1-SUB_SCALE)*(1-me);
+      const ss=1-(1-subScale)*(1-me);
       const sty=(subGeo.ty*(1-me)).toFixed(2);
       for(let i=0;i<subChars.length;i++){
         writeStyle(subChars[i],'transform',
@@ -1700,6 +1711,25 @@
     /* 红方块 x=992 距 PORTFOLIO 墨迹右缘（990）只有 2u，me≥0.969 才完全脱离描边，故再压后一档 */
     const redE=easeInOut(clamp((mp-0.88)/0.12,0,1));
     writeStyle(heroRed,'opacity',redE.toFixed(3));
+  }
+
+  function render(){
+    const y=scrollY;
+
+    /* ---- 首屏三段（sticky pin）：
+       ① 入场  y 0 → 0.18 屏：不再是 1.38→1 的文字缩放，而是「24-2 排版 → 174-512 排版」的词级形变；
+          24-2 的巨型 DESIGNER/PORTFOLIO、底部副标题随同一进度就位，174-512 独有的
+          眉标/按钮/数据/UX&AX/红方块在形变尾段淡入
+       ② 保持  y 0.18 屏 → heroRelease（0.83 屏）：舞台固定，形变锁死在终态
+       ③ 退场  y heroRelease → heroTravel：舞台解开，随一屏滚动离场，整块 1→0.64 ---- */
+    const exitP=clamp((y-heroRelease)/vh,0,1);
+    /* 缩放值直接由位置决定，不做额外缓动，保证与滚动位置严格连续；保持段 exitP=0，缩放恒为 1 */
+    heroScale=1-0.36*easeInOut(exitP);
+    /* 锚点左上：整块等比收缩，顶边/左边固定，不会与上方或下方元素相撞 */
+    writeStyle(heroCopy,'transform',`scale(${heroScale.toFixed(4)})`);
+
+    const mp=autoEnabled() ? introProgress() : clamp(y/(vh*MORPH_TRAVEL),0,1);
+    renderHeroMorph(mp);
 
     /* ---- 背景纹理视差：按旧速率 0.12（每滚 1px 位移 0.12px）在 pin 全程持续推进，
        保持段照样在走；到 pin 结束封顶。写在独立的位移层上，160s 循环动画照旧。
@@ -1773,6 +1803,9 @@
     const fadeP=clamp((y-vh*0.5)/vh,0,1);
     writeStyle(heroCopy,'opacity',(1-0.45*easeInOut(fadeP)).toFixed(3));
 
+    /* 自动入场：移动端同样跑 24-2 → 终态形变，进度只来自时间，播完锁死终态 */
+    if(autoEnabled()) renderHeroMorph(introProgress());
+
     /* ③ 区块进入 / 离场：与桌面版同款，移动端安全（纯 transform/opacity） */
     const mText=clamp((y-methodTextStart)/methodTextTravel,0,1);
     const mEnter=easeInOut(mText);
@@ -1826,6 +1859,8 @@
     heroRings.forEach(el=>{styleCache.delete(el);});
     resetRings();
     reveals.forEach(el=>{styleCache.delete(el);el.style.transform='';el.style.opacity='';});
+    /* 自动入场已播完时，切模式清场后立刻补回终态，避免滚动/缩放时闪回初始态 */
+    if(autoEnabled() && introDone) renderHeroMorph(1);
   }
 
   let queued=false;
@@ -1929,11 +1964,29 @@
      形变要求「初始帧严格等于 24-2 的几何」，原来叠加的 scale(.94→1) 会在加载后 0.8s 内
      把整块文案缩小 6%，使 DESIGNER/PORTFOLIO/副标的初始落位偏离 Figma，故改为纯淡入。 */
   function intro(){
-    if(reduce||isMobile||!heroCopy.animate) return;
-    heroCopy.animate(
-      [{opacity:0},{opacity:1}],
-      {duration:800,easing:'cubic-bezier(.22,1,.36,1)'}
-    );
+    if(introStarted) return;
+    introStarted=true;
+    if(!autoEnabled()){
+      introDone=true; introP=1; frame(); return;
+    }
+    /* 先把 24-2 初始态写进去，再按时间推进；进度与滚动完全解耦，播完即锁终态 */
+    renderHeroMorph(0);
+    introT0=performance.now();
+    function finish(){
+      if(introDone) return;
+      introDone=true; introP=1;
+      if(introRaf){cancelAnimationFrame(introRaf);introRaf=0;}
+      renderHeroMorph(1);
+      frame();
+    }
+    setTimeout(finish,INTRO_MS+40);
+    function step(now){
+      introP=clamp((now-introT0)/INTRO_MS,0,1);
+      frame();
+      if(introP<1){ introRaf=requestAnimationFrame(step); }
+      else{ finish(); }
+    }
+    introRaf=requestAnimationFrame(step);
   }
 
   addEventListener('load',()=>{
