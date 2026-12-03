@@ -90,9 +90,9 @@
 
   /* ===== 首屏 ===== */
   /* 首屏 pin：行程 100vh —— 滚一屏即进入下一模块（原 183vh 需滚近两屏） */
-  #heroPin{height:100vh;background:#28282A;}
+  #heroPin{height:100vh;background:#333335;}
   /* 注意：不要在这里写 position:relative，会覆盖 .stage 的 sticky（同特异性、后出现者胜） */
-  .hero{background:var(--ink);height:100vh;}
+  .hero{background:#333335;height:100vh;}
   /* 背景纹理层：1840 无缝图案平铺 + 160s 循环平移，参数对齐 PortfolioDesign */
   .hero-flow{
     position:absolute;top:calc(-24 * var(--u));bottom:calc(-24 * var(--u));
@@ -508,8 +508,8 @@
     .logo{width:104px;height:auto;}
     .stage{position:static;height:auto;overflow:visible;}
     .pin{height:auto !important;}
-    #heroPin{height:auto;background:var(--ink);}
-    .hero{position:relative;height:auto;min-height:100svh;padding:96px 20px 48px;overflow:hidden;}
+    #heroPin{height:auto;background:#333335;}
+    .hero{position:relative;height:auto;min-height:100svh;padding:96px 20px 48px;overflow:hidden;background:#333335;}
     .hero-inner{position:relative;left:auto;top:auto;width:auto;}
     .hero-flow{top:-12px;bottom:-12px;left:-12px;right:-12px;}
     .ring-a{width:200px;height:200px;border-width:24px;left:-100px;top:auto;bottom:-40px;}
