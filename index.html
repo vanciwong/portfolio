@@ -105,15 +105,6 @@
     background-image:url(assets/bg.svg);background-repeat:repeat;
     background-size:calc(1840 * var(--u)) calc(1840 * var(--u));
     opacity:.2;animation:flowSlide 160s linear infinite;will-change:transform;
-    display:none; /* 首屏背景改为 ASCII 人物剪影，原条纹纹理隐藏（保留 DOM 以便回退） */
-  }
-  /* ASCII 人物剪影：黑白人像经 canvas 转成字符画，透明底铺在首屏右侧；
-     左淡右浓遮罩保证左侧标题可读，浅灰字符在深色背景上形成剪影（对齐参考站） */
-  .hero-ascii{
-    position:absolute;top:0;right:0;bottom:0;left:0;display:block;
-    width:100%;height:100%;pointer-events:none;
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,.72) 66%,#000 100%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,.72) 66%,#000 100%);
   }
   /* 视差位移层：与 160s 循环分离，避免 transform 冲突；纹理上/下各预留 1900u，位移不会露边 */
   .hero-flow-shift{position:absolute;inset:0;will-change:transform;}
@@ -509,8 +500,6 @@
   .reveal{will-change:transform,opacity;}
 
   @media (max-width:900px){
-    /* 窄屏隐藏 ASCII 剪影：字符密集会盖住标题/数据，影响可读性 */
-    .hero-ascii{display:none;}
     :root{--nav-h:64px;}
     .site-header{height:var(--nav-h);padding:0 20px;}
     .nav{gap:14px;}
@@ -998,7 +987,6 @@
       <div class="hero-flow" id="heroFlow">
         <div class="hero-flow-shift" id="heroFlowShift">
           <div class="hero-flow-inner"></div>
-          <canvas class="hero-ascii" id="heroAscii" aria-hidden="true"></canvas>
         </div>
       </div>
       <div class="hero-ring ring-a"></div>
@@ -1443,7 +1431,6 @@
   const heroRed=heroTitle.querySelector('.red-square');
   const heroSub=document.querySelector('.hero-sub');
   const heroFlowShift=document.getElementById('heroFlowShift');
-  const heroAscii=document.getElementById('heroAscii');
   const heroHint=document.getElementById('heroHint');
   const heroRings=[...document.querySelectorAll('.hero-ring')];
   const methodTitle=document.getElementById('methodTitle');
@@ -1589,56 +1576,6 @@
     }else{
       subGeo.tx.length=0; subGeo.ty=0;
     }
-  }
-
-  /* ---- 首屏 ASCII 人物剪影：黑白人像 → canvas 字符画（对齐参考站 hero-ascii 效果）----
-     字符集由疏到密；按 cell 采样图片亮度，暗部（背景）剔除、亮部（衬衫/面部）出字符，
-     在深色背景上形成「人物由字符构成」的剪影；人物靠右，左淡右浓遮罩由 CSS mask 完成。 */
-  let asciiImg=null;
-  function renderAscii(){
-    if(!heroAscii) return;
-    const cw=heroAscii.clientWidth, ch=heroAscii.clientHeight;
-    if(cw<2||ch<2) return;
-    const dpr=Math.min(2, window.devicePixelRatio||1);
-    heroAscii.width=Math.round(cw*dpr);
-    heroAscii.height=Math.round(ch*dpr);
-    const ctx=heroAscii.getContext('2d');
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,cw,ch);
-    if(!asciiImg||!asciiImg.complete||!asciiImg.naturalWidth) return;
-
-    const cell=14;                          // 字符格边长（参考站 cellSize=14）
-    const cols=Math.ceil(cw/cell), rows=Math.ceil(ch/cell);
-    /* 离屏按网格下采样：人物靠右、按高度铺满（略出血，避免顶部留空） */
-    const off=document.createElement('canvas');
-    off.width=cols; off.height=rows;
-    const octx=off.getContext('2d',{willReadFrequently:true});
-    const imgH=rows*0.98, imgW=imgH*(asciiImg.naturalWidth/asciiImg.naturalHeight);
-    const dx=cols-imgW*0.97, dy=rows*0.01;
-    octx.drawImage(asciiImg, dx, dy, imgW, imgH);
-    const data=octx.getImageData(0,0,cols,rows).data;
-    const chars='.:-=+*#%@';                 // 疏 → 密
-    ctx.font=`${(cell+1).toFixed(0)}px 'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace`;
-    ctx.textBaseline='top';
-    ctx.fillStyle='#b9c6d8';                 // 浅灰蓝字符，深色背景上显影
-    for(let r=0;r<rows;r++){
-      for(let c=0;c<cols;c++){
-        const i=(r*cols+c)*4;
-        const lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
-        let v=(lum-0.16)*1.9;                // 剔除暗背景、提亮人物
-        if(v<=0.05) continue;
-        v=v>1?1:v;
-        const idx=Math.min(chars.length-1, Math.floor(v*chars.length));
-        ctx.globalAlpha=0.28+0.62*v;
-        ctx.fillText(chars[idx], c*cell, r*cell);
-      }
-    }
-    ctx.globalAlpha=1;
-  }
-  if(heroAscii){
-    asciiImg=new Image();
-    asciiImg.onload=()=>{ renderAscii(); };
-    asciiImg.src='assets/portrait-bw.png';
   }
 
   function measure(){
@@ -1957,7 +1894,6 @@
     clearTimeout(resizeTimer);
     resizeTimer=setTimeout(()=>{
       measure();
-      renderAscii();
       frame();
     },120);
   });
@@ -2050,7 +1986,6 @@
 
   addEventListener('load',()=>{
     measure();
-    renderAscii();
     frame();
     intro();
   });
