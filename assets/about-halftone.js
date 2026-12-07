@@ -70,9 +70,6 @@
         stctx.fill();
       }
     }
-    // Canvas 已绘制成功，隐藏无脚本时的兜底人像
-    var fallback = document.getElementById('aboutPortraitFallback');
-    if (fallback) fallback.style.display = 'none';
     needsDraw = true;
   }
 
@@ -146,8 +143,25 @@
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(host);
 
-  img.onload = function () { ready = true; resize(); build(); };
-  img.src = 'assets/portrait-cutout.png';
+  function start() {
+    if (ready) return;
+    ready = true;
+    resize();
+    build();
+    draw();
+    needsDraw = false;
+    // 交互式 Canvas 绘制完成后，隐藏静态半色调兜底图
+    var fallback = document.getElementById('aboutHalftoneStatic');
+    if (fallback) fallback.style.display = 'none';
+  }
+  img.onload = start;
+  img.src = 'assets/portrait-cutout.png?v=20261207e';
+  // 图片可能来自缓存并已完成加载，轮询兜底确保 init 一定会跑
+  var tries = 0;
+  (function wait() {
+    if (ready || img.complete) { start(); return; }
+    if (++tries < 100) setTimeout(wait, 50);
+  })();
   resize();
   requestAnimationFrame(frame);
 })();
