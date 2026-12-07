@@ -13,7 +13,7 @@
   var cell = 7;        // 网点间距（CSS px）
   var radius = 150;    // 光标影响半径（CSS px）
 
-  var W = 0, H = 0, ready = false, needsDraw = true;
+  var W = 0, H = 0, ready = false, sized = false, needsDraw = true;
   var src = document.createElement('canvas'), sctx = src.getContext('2d');
   var still = document.createElement('canvas'), stctx = still.getContext('2d');
   var pixels = null;
@@ -25,6 +25,12 @@
     if (r.width < 2 || r.height < 2) return;
     W = Math.round(r.width);
     H = Math.round(r.height);
+    // 尺寸未变时不要重设 canvas.width，否则会清空已绘制内容
+    if (sized && canvas.width === Math.round(W * dpr) && canvas.height === Math.round(H * dpr)) {
+      needsDraw = true;
+      return;
+    }
+    sized = true;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -64,6 +70,9 @@
         stctx.fill();
       }
     }
+    // Canvas 已绘制成功，隐藏无脚本时的兜底人像
+    var fallback = document.getElementById('aboutPortraitFallback');
+    if (fallback) fallback.style.display = 'none';
     needsDraw = true;
   }
 
