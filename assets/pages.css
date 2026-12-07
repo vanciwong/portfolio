@@ -172,7 +172,7 @@ button{font:inherit;}
 /* ---------- 关于页 ---------- */
 .page-head--about{position:relative;overflow:hidden;}
 .page-head--about .wrap{position:relative;z-index:1;}
-.about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;opacity:.5;
+.about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;opacity:.3;
   -webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);
   mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);}
 .about-halftone--fallback{object-fit:contain;object-position:right bottom;}
@@ -262,7 +262,7 @@ button{font:inherit;}
   .flow-tags .plus{font-size:8px;}
   .load-more{margin-top:28px;font-size:12px;}
   .load-more .bar{width:40px;}
-  .about-halftone{width:56%;opacity:.5;}
+  .about-halftone{width:56%;opacity:.3;}
   .about-hero-grid{gap:40px;margin-top:32px;}
   .about-hero-bio{margin-top:26px;}
   .ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -353,7 +353,7 @@ button{font:inherit;}
   .flow-card h3{font-size:18px;}
   .flow-no{font-size:11px;}
   .load-more{font-size:11px;margin-top:24px;}
-  .about-halftone{width:100%;opacity:.5;}
+  .about-halftone{width:100%;opacity:.3;}
   .about-hero-bio{max-width:100%;}
   .about-hero-grid{gap:24px;margin-top:24px;}
   .ability{padding:20px;gap:12px;}
