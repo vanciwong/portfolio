@@ -171,9 +171,15 @@ button{font:inherit;}
 .flow-tags .plus{font-size:calc(8 * var(--u));color:var(--line-dark);}
 
 /* ---------- 关于页 ---------- */
-.about-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--portrait-w);gap:calc(160 * var(--u));align-items:center;margin-top:calc(48 * var(--u));}
-.about-hero-grid .portrait{width:100%;height:auto;object-fit:cover;}
-.about-hero-bio{margin-top:calc(34 * var(--u));}
+.page-head--about{position:relative;overflow:hidden;}
+.page-head--about .wrap{position:relative;z-index:1;}
+.about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);
+  mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);}
+.about-hero-grid{display:block;margin-top:calc(48 * var(--u));}
+.about-hero-grid > div{max-width:calc(1520 * var(--u));}
+.about-hero-bio{margin-top:calc(34 * var(--u));max-width:60vw;}
+.page-head--about .hero-en{max-width:60vw;}
 .ability-grid{display:grid;grid-template-columns:1.86fr 1fr 1fr;gap:var(--gap);}
 .ability{display:flex;flex-direction:column;gap:16px;padding:32px;border:1px solid var(--line-light);color:var(--ink);}
 .ability .idx{font-family:"Montserrat","Noto Sans SC",sans-serif;font-size:11px;letter-spacing:2px;color:var(--red);}
@@ -258,6 +264,7 @@ button{font:inherit;}
   .flow-tags .plus{font-size:8px;}
   .load-more{margin-top:28px;font-size:12px;}
   .load-more .bar{width:40px;}
+  .about-halftone{width:56%;opacity:.78;}
   .about-hero-grid{gap:40px;margin-top:32px;}
   .about-hero-bio{margin-top:26px;}
   .ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -349,8 +356,9 @@ button{font:inherit;}
   .flow-card h3{font-size:18px;}
   .flow-no{font-size:11px;}
   .load-more{font-size:11px;margin-top:24px;}
-  .about-hero-grid{grid-template-columns:1fr;gap:24px;}
-  .about-hero-grid .portrait{max-width:170px;}
+  .about-halftone{width:100%;opacity:.3;}
+  .about-hero-bio,.page-head--about .hero-en{max-width:100%;}
+  .about-hero-grid{gap:24px;margin-top:24px;}
   .ability{padding:20px;gap:12px;}
   .ability h3{font-size:18px;}
   .bd-section{padding-block:36px;gap:20px;}

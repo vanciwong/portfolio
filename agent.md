@@ -54,6 +54,12 @@ assets/
 - **移动端**：≤900px 断点隐藏部分动效走静态；≤600px 按 Figma `284:1220` 细化（页头 64、标题 44px、统计 28px 等）；注意 390 细化块会覆盖同断点上半段的同名规则，改间距要改细化块那处。
 - **无人物背景**：曾尝试 ASCII 字符画 / 圆角点阵人物剪影，均已回退并删除素材，当前为首屏条纹纹理版本（见第 5 节）。
 
+### 关于页（about.html）
+
+- 首屏人像素材：`assets/portrait-cutout.png`（由 `assets/portrait.png` 经 AI matting 抠出的透明背景版，原图保留）。
+- `assets/about-halftone.js` 实现 [reactbits halftone-reveal](https://www.reactbits.dev/animations/halftone-reveal) 风格效果：默认由白色半色调网点组成人像，光标/触摸附近的网点膨胀并显示彩色真实照片（网点间距 7px、影响半径 150px、RAF 缓动跟随）。
+- 人像在 `.page-head--about` 右侧放大铺底，canvas 左侧用 mask 渐变淡出；文字宽度限制 60vw 避免与点阵重叠；≤1200px 透明度 .78，≤600px 透明度 .3。
+
 ### 作品页（works.html）
 
 - 14 张卡片（4 列，前 2 灰块占位 + 12 真实案例），卡片图区 4:3（`--card-img:270px`）。
