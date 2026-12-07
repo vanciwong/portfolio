@@ -11,11 +11,12 @@
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var cell = 7;        // 网点间距（CSS px）
-  var radius = 150;    // 光标影响半径（CSS px）
+  var radius = 170;    // 光标影响半径（CSS px）
 
   var W = 0, H = 0, ready = false, sized = false, needsDraw = true;
   var src = document.createElement('canvas'), sctx = src.getContext('2d');
   var still = document.createElement('canvas'), stctx = still.getContext('2d');
+  var reveal = document.createElement('canvas'), rctx = reveal.getContext('2d');
   var pixels = null;
 
   var tx = -999, ty = -999, cx = -999, cy = -999, ts = 0, cs = 0;
@@ -34,10 +35,11 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    src.width = still.width = canvas.width;
-    src.height = still.height = canvas.height;
+    src.width = still.width = reveal.width = canvas.width;
+    src.height = still.height = reveal.height = canvas.height;
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (ready) build();
     needsDraw = true;
   }
@@ -78,12 +80,28 @@
     ctx.drawImage(still, 0, 0, still.width, still.height, 0, 0, W, H);
 
     if (cs > 0.015 && pixels) {
+      // 光标附近：半色调网点替换为彩色圆点并放大，与周围灰白点阵形成清晰对比
       var x0 = Math.max(0, cx - radius), y0 = Math.max(0, cy - radius);
       var x1 = Math.min(W, cx + radius), y1 = Math.min(H, cy + radius);
       var bw = x1 - x0, bh = y1 - y0;
       if (bw > 0 && bh > 0) {
-        // 先恢复该区域的静态网点，再画膨胀的彩色网点
+        // 先用静态网点填满该区域，覆盖全局绘制的网点
         ctx.drawImage(still, x0 * dpr, y0 * dpr, bw * dpr, bh * dpr, x0, y0, bw, bh);
+        // 垫一层局部彩色照片（径向渐变淡出），让该区域整体透出真实色彩
+        rctx.setTransform(1, 0, 0, 1, 0, 0);
+        rctx.clearRect(0, 0, reveal.width, reveal.height);
+        rctx.globalCompositeOperation = 'source-over';
+        rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, W, H);
+        rctx.globalCompositeOperation = 'destination-in';
+        var grad = rctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        grad.addColorStop(0, 'rgba(0,0,0,' + (cs * 0.55).toFixed(3) + ')');
+        grad.addColorStop(0.6, 'rgba(0,0,0,' + (cs * 0.35).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        rctx.fillStyle = grad;
+        rctx.fillRect(x0, y0, bw, bh);
+        rctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(reveal, x0 * dpr, y0 * dpr, bw * dpr, bh * dpr, x0, y0, bw, bh);
         for (var y = Math.floor(y0 / cell) * cell + cell / 2; y < y1; y += cell) {
           for (var x = Math.floor(x0 / cell) * cell + cell / 2; x < x1; x += cell) {
             var p = pick(x, y);
@@ -94,15 +112,17 @@
             k = k * k * (3 - 2 * k);
             var t = cs * k;
             if (t < 0.02) continue;
+            // 先按 t 擦掉原来的灰白网点，再画彩色圆点
+            ctx.beginPath();
+            ctx.arc(x, y, cell * 0.78, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(17,17,19,' + t.toFixed(3) + ')';
+            ctx.fill();
             var lum = (p[0] * 0.299 + p[1] * 0.587 + p[2] * 0.114) / 255;
             var base = cell * (0.16 + 0.52 * (1 - lum));
-            var r = base + (cell * 0.8 - base) * t;
-            var cr = Math.round(236 + (p[0] - 236) * t);
-            var cg = Math.round(236 + (p[1] - 236) * t);
-            var cb = Math.round(240 + (p[2] - 240) * t);
+            var r = base + (cell * 0.92 - base) * t;
             ctx.beginPath();
             ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')';
+            ctx.fillStyle = 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + (0.35 + 0.65 * t).toFixed(3) + ')';
             ctx.fill();
           }
         }
