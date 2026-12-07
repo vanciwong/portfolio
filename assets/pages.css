@@ -173,7 +173,7 @@ button{font:inherit;}
 /* ---------- 关于页 ---------- */
 .page-head--about{position:relative;overflow:hidden;}
 .page-head--about .wrap{position:relative;z-index:1;}
-.about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;pointer-events:none;z-index:0;
+.about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;
   -webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);
   mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);}
 .about-halftone--fallback{object-fit:contain;object-position:right center;}
