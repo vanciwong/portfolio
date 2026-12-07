@@ -57,7 +57,7 @@ assets/
 ### 关于页（about.html）
 
 - 首屏人像素材：`assets/portrait-cutout.png`（由 `assets/portrait.png` 经 AI matting 抠出的透明背景版，原图保留）。
-- `assets/about-halftone.js` 实现 [reactbits halftone-reveal](https://www.reactbits.dev/animations/halftone-reveal) 风格效果：默认由白色半色调网点组成人像，光标/触摸附近的网点膨胀并显示彩色真实照片（网点间距 7px、影响半径 150px、RAF 缓动跟随）。
+- `assets/about-halftone.js` 实现 [reactbits halftone-reveal](https://www.reactbits.dev/animations/halftone-reveal) 风格效果：默认由白色半色调网点组成人像，光标/触摸附近的网点膨胀并显示彩色真实照片（网点间距 7px、影响半径 170px、RAF 缓动跟随）。hover 区域采用「擦除灰白网点 → 垫局部彩色照片底 → 画彩色放大圆点」三层绘制，避免浅色原图与白网点颜色接近导致看不出效果。
 - 人像在 `.page-head--about` 右侧放大铺底，canvas 左侧用 mask 渐变淡出；文字宽度限制 60vw 避免与点阵重叠；≤1200px 透明度 .78，≤600px 透明度 .3。
 - 预览面板曾因缓存显示空白：`about.html` 已加 `Cache-Control: no-cache`，CSS/JS/兜底图引用带 `?v=20261207c`；并在 canvas 前放无脚本兜底人像 `<img id="aboutPortraitFallback">`，Canvas 绘制成功后由脚本隐藏。改样式后务必同步更新版本号。
 - `resize()` 做尺寸幂等判断，避免 ResizeObserver 重设 `canvas.width` 清空已绘制内容。
