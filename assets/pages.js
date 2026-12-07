@@ -37,7 +37,8 @@
     navMq.addEventListener('change',function(){ if(!navMq.matches) setNavOpen(false); });
   }
 
-  /* 作品页分类筛选：默认「全部 ALL」，点击后只显示对应 data-cat 的卡片 */
+  /* 作品页分类筛选：默认「全部 ALL」，点击后只显示对应 data-cat 的卡片
+     data-cat 支持空格分隔的多个分类，例如 "b 0to1" */
   var filters=[].slice.call(document.querySelectorAll('.filter'));
   if(filters.length){
     var cards=[].slice.call(document.querySelectorAll('.work-grid .card'));
@@ -48,7 +49,8 @@
         filters.forEach(function(b){ b.classList.toggle('is-active', b===btn); });
         var shown=0;
         cards.forEach(function(card){
-          var hit=(cat==='all'||card.dataset.cat===cat);
+          var cats=(card.dataset.cat||'').split(/\s+/);
+          var hit=(cat==='all'||cats.indexOf(cat)>-1);
           card.classList.toggle('is-hidden', !hit);
           if(hit) shown++;
         });

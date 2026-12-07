@@ -98,6 +98,8 @@
     <p class="eyebrow eyebrow--dim">WORK INDEX / 作品索引</p>
     <h1 class="sr-only">作品 Work · 作品索引</h1>
     <div class="filters" role="group" aria-label="作品分类筛选">
+        <button type="button" class="filter" data-cat="0to1">0-1项目</button>
+        <button type="button" class="filter" data-cat="rebuild">重构项目</button>
         <button type="button" class="filter is-active" data-cat="all">全部 ALL</button>
         <button type="button" class="filter" data-cat="b">B端系统</button>
         <button type="button" class="filter" data-cat="app">移动应用</button>
@@ -112,7 +114,7 @@
 <section class="work-list section--paper">
   <div class="wrap">
     <div class="grid-4 work-grid">
-          <a class="card card--link" href="assets/works/LinkWall%20OS/index.html" data-cat="b" data-reveal
+          <a class="card card--link" href="assets/works/LinkWall%20OS/index.html" data-cat="b 0to1" data-reveal
              aria-label="LinkWall OS，进入交互演示">
             <div class="card-thumb card-thumb--img">
               <img src="assets/works/LinkWall%20OS/assets/design-mode-home.jpg" alt="LinkWall OS 封面" width="1600" height="900" loading="lazy" decoding="async">
@@ -124,7 +126,7 @@
               <div class="tags"><span class="tag">B端体验</span><span class="tag">信息架构</span></div>
             </div>
           </a>
-          <article class="card" data-cat="assistant" data-reveal>
+          <article class="card" data-cat="assistant 0to1" data-reveal>
             <div class="card-thumb" aria-hidden="true"></div>
             <div class="card-body">
               <h3>LinkWall AI</h3>
@@ -132,7 +134,7 @@
               <div class="tags"><span class="tag">个人助理</span><span class="tag">AI 应用</span></div>
             </div>
           </article>
-          <article class="card" data-cat="b" data-reveal>
+          <article class="card" data-cat="b 0to1" data-reveal>
             <div class="card-thumb" aria-hidden="true"></div>
             <div class="card-body">
               <h3>多端互动教学项目</h3>
@@ -140,7 +142,7 @@
               <div class="tags"><span class="tag">多端适配</span><span class="tag">互动教学</span></div>
             </div>
           </article>
-          <a class="card card--link" href="assets/works/work-teaching-center/index.html" data-cat="b" data-reveal
+          <a class="card card--link" href="assets/works/work-teaching-center/index.html" data-cat="b rebuild" data-reveal
              data-case="teaching-center" data-modal="caseModalTeaching" data-modal-max-width="1440"
              role="button" aria-haspopup="dialog"
              aria-label="教学中心重构，1440 以下查看案例长图，宽屏进入完整案例详情">
@@ -167,7 +169,7 @@
               <div class="tags"><span class="tag">品牌画册</span><span class="tag">视觉设计</span></div>
             </div>
           </article>
-          <article class="card card--case" data-cat="b" data-reveal
+          <article class="card card--case" data-cat="b rebuild" data-reveal
                    data-case="zkt-desktop" data-modal="caseModalZktDesktop" role="button" tabindex="0" aria-haspopup="dialog"
                    aria-label="智课堂桌面端重构，点击查看用户体验优化方案">
             <div class="card-thumb card-thumb--img">
