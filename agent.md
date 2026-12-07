@@ -59,8 +59,9 @@ assets/
 - 首屏人像素材：`assets/portrait-cutout.png`（由 `assets/portrait.png` 经 AI matting 抠出的透明背景版，原图保留）。
 - `assets/about-halftone.js` 已按官方 React Bits `<HalftoneReveal />` 源码**原样移植为原生 JS（WebGL2）**：包含 VERTEX/MASK/VIEW 三套 GLSL shader、mask ping-pong 纹理拖尾、印刷网点算法、点击涟漪、intro 生长。参数为示例值：`mode=mono` / `shape=dot` / `cellSize=6` / `angle=45` / `inkColor=#f4f1ea` / `paperColor=#111113` / `revealRadius=160` / `linger=1.2`。为稳定起见 `intro:false`；`frameRect` 按黑色首屏高度铺满并靠右，让人像底边与黑色区块边缘齐平。
 - 静态时是 45° 斜向浅色印刷网点人像；光标/触摸附近的网点显影为彩色真实照片，边缘柔和过渡，移开后按 linger 渐隐；点击产生彩色涟漪。
-- 人像 canvas 覆盖 `.page-head--about` 右半边（`.about-halftone` 宽 50%），左侧用 CSS mask 渐变淡出；中文简介 `.about-hero-bio` 限制 60vw，英文简介 `.hero-en` 已按用户要求删除；≤1200px 透明度 .78，≤600px 透明度 .3。canvas 需可接收 pointer 事件（不加 `pointer-events:none`）。
-- WebGL2 不可用时保留静态兜底图 `<img id="aboutHalftoneStatic">`（`assets/portrait-halftone.png`，`object-position:right bottom`）；初始化成功后由脚本隐藏。预览面板缓存问题：CSS/JS/兜底图引用带 `?v=20261208c`，改样式后务必同步更新版本号。
+- 人像 canvas 覆盖 `.page-head--about` 右半边（`.about-halftone` 宽 50%），左侧用 CSS mask 渐变淡出；中文简介 `.about-hero-bio` 限制 60vw，英文简介 `.hero-en` 已按用户要求删除；canvas 与静态兜底图统一 `opacity:.5`（≤1200px 宽 56%、≤600px 宽 100%，透明度都保持 .5）。canvas 需可接收 pointer 事件（不加 `pointer-events:none`）。
+- 亮度不做 shader/`inkColor` 改动，只用 CSS 透明度控制：这样 hover 显影、静态网点和兜底图一起变暗，且不会破坏官方 shader。
+- WebGL2 不可用时保留静态兜底图 `<img id="aboutHalftoneStatic">`（`assets/portrait-halftone.png`，`object-position:right bottom`）；初始化成功后由脚本隐藏。预览面板缓存问题：CSS/JS/兜底图引用带 `?v=20261208e`（JS 仍为 c 内容，仅 CSS 版本号因透明度调整升级），改样式后务必同步更新版本号。
 - 验证须用**不加 `--disable-gpu` 的无头 Chrome**（加了会禁用 WebGL2，导致退回兜底图、误判为失效）。
 
 ### 作品页（works.html）
