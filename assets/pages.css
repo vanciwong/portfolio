@@ -105,7 +105,6 @@ button{font:inherit;}
 .hero-title .punct{color:var(--red);}
 .hero-title--about{font-size:calc(76 * var(--u));}
 .hero-lead{margin-top:calc(34 * var(--u));max-width:calc(1520 * var(--u));font-size:var(--fs-lead);line-height:1.95;color:#B4B4B1;}
-.hero-en{margin-top:calc(24 * var(--u));font-size:calc(12 * var(--u));line-height:1.9;letter-spacing:1.4px;color:#7C7C7E;text-align:justify;}
 
 /* ---------- 作品页 ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:calc(48 * var(--u));}
@@ -176,11 +175,10 @@ button{font:inherit;}
 .about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;
   -webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);
   mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);}
-.about-halftone--fallback{object-fit:contain;object-position:right center;}
+.about-halftone--fallback{object-fit:contain;object-position:right bottom;}
 .about-hero-grid{display:block;margin-top:calc(48 * var(--u));}
 .about-hero-grid > div{max-width:calc(1520 * var(--u));}
 .about-hero-bio{margin-top:calc(34 * var(--u));max-width:60vw;}
-.page-head--about .hero-en{max-width:60vw;}
 .ability-grid{display:grid;grid-template-columns:1.86fr 1fr 1fr;gap:var(--gap);}
 .ability{display:flex;flex-direction:column;gap:16px;padding:32px;border:1px solid var(--line-light);color:var(--ink);}
 .ability .idx{font-family:"Montserrat","Noto Sans SC",sans-serif;font-size:11px;letter-spacing:2px;color:var(--red);}
@@ -252,7 +250,6 @@ button{font:inherit;}
   .page-head--short{padding-bottom:24px;}
   .hero-title--about{font-size:48px;}
   .hero-lead{margin-top:28px;max-width:none;}
-  .hero-en{margin-top:18px;font-size:12px;}
   .filters{margin-top:32px;}
   .filter{font-size:12px;padding:9px 14px;}
   .work-list{padding-block:28px;}
@@ -346,7 +343,6 @@ button{font:inherit;}
   .hero-title--about{font-size:28px;}
   .hero-rule{margin-top:20px;width:60px;}
   .hero-lead{margin-top:20px;line-height:1.8;}
-  .hero-en{margin-top:14px;font-size:11px;}
   .filters{margin-top:24px;gap:8px;}
   .filter{font-size:11px;padding:8px 11px;}
   .work-list{padding-block:20px;}
@@ -358,7 +354,7 @@ button{font:inherit;}
   .flow-no{font-size:11px;}
   .load-more{font-size:11px;margin-top:24px;}
   .about-halftone{width:100%;opacity:.3;}
-  .about-hero-bio,.page-head--about .hero-en{max-width:100%;}
+  .about-hero-bio{max-width:100%;}
   .about-hero-grid{gap:24px;margin-top:24px;}
   .ability{padding:20px;gap:12px;}
   .ability h3{font-size:18px;}

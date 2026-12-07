@@ -493,12 +493,12 @@ void main() {
     var image = state.image;
     if (!image) return [0, 0, state.width, state.height];
     var scale = (s.fit === 'cover' ? Math.max : Math.min)(state.width / image.naturalWidth, state.height / image.naturalHeight);
-    // 缩小到 78% 并靠右、垂直居中，避免压到左侧文字
-    scale *= 0.78;
+    // 铺满黑色首屏高度并靠右，让人像底边与黑色区块边缘齐平
+    scale *= 1;
     var w = image.naturalWidth * scale;
     var h = image.naturalHeight * scale;
     var x = state.width - w - Math.max(0, (state.width - w) * 0.12);
-    var y = (state.height - h) / 2;
+    var y = state.height - h;
     return [x, y, w, h];
   };
 
