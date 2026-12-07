@@ -149,6 +149,24 @@
             pointer-events: none;
             z-index: 1;
         }
+        /* React Bits GradientASCII：首屏最底层背景，位于光球与所有内容之下 */
+        .gradient-ascii-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            opacity: .35;
+            pointer-events: none;
+        }
+        .gradient-ascii-canvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
         .hero-orb {
             position: absolute;
             z-index: 0;
@@ -1214,6 +1232,7 @@
 
     <!-- ==================== 01. 首屏 Hero（保留当前极光光球背景 + 还原原版顶部文字排版） ==================== -->
     <section id="top" class="hero">
+        <div id="hero-gradient-ascii" class="gradient-ascii-container" aria-hidden="true"><canvas class="gradient-ascii-canvas"></canvas></div>
         <div id="hero-orb" class="hero-orb" aria-hidden="true"></div>
 
         <div id="hero-copy" class="relative z-10 flex flex-col items-center pt-6 sm:pt-10">
@@ -4471,6 +4490,14 @@
         window.addEventListener('keydown', e => {
             if (e.key === 'Escape' && !heroIntroModal.classList.contains('hidden')) closeHeroIntro();
         });
+    </script>
+
+    <!-- 首屏底层 ASCII 渐变背景（React Bits GradientASCII 原生移植） -->
+    <script src="gradient-ascii.js"></script>
+    <script>
+      if (window.mountGradientASCII) {
+        window.mountGradientASCII({ container: document.getElementById('hero-gradient-ascii') });
+      }
     </script>
 </body>
 </html>
