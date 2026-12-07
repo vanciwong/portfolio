@@ -295,7 +295,8 @@ void main() {
   float w = max(fwidth(d), 0.0001) * 0.75;
   float k = smoothstep(r + w, r - w, d) * clamp(r / (w * 2.0), 0.0, 1.0);
   vec4 sharp = photo(p, 0.0, 0.0);
-  vec3 real = mix(uPaper, sharp.rgb, sharp.a);
+  // 人物显影亮度按 50% 与深色纸面混合，避免 hover 时过亮
+  vec3 real = mix(uPaper, uPaper + (sharp.rgb - uPaper) * 0.5, sharp.a);
   outColor = vec4(mix(print, real, k), 1.0);
 }`;
 
@@ -315,7 +316,7 @@ void main() {
     cellSize: 6,
     angle: 45,
     dotScale: 1,
-    inkColor: '#f4f1ea',
+    inkColor: '#7a7875',
     accentColor: '#ff4f2a',
     paperColor: '#111113',
     contrast: 1.1,
