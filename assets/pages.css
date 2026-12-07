@@ -175,7 +175,7 @@ button{font:inherit;}
 .about-halftone{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;
   -webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);
   mask-image:linear-gradient(to right,transparent 0%,transparent 16%,rgba(0,0,0,.35) 42%,#000 72%);}
-.about-halftone--fallback{object-fit:contain;object-position:right bottom;filter:brightness(.5);}
+.about-halftone--fallback{object-fit:contain;object-position:right bottom;}
 .about-hero-grid{display:block;margin-top:calc(48 * var(--u));}
 .about-hero-grid > div{max-width:calc(1520 * var(--u));}
 .about-hero-bio{margin-top:calc(34 * var(--u));max-width:60vw;}
