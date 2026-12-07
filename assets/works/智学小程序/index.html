@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkWall 智学小程序 — 让每一堂课从容有序</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f3f3f4;
+      --ink: #111113;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #9a9aa0;
+      --accent: #138a9b;
+      --accent-soft: rgba(19, 138, 155, 0.1);
+      --pill-bg: rgba(152, 152, 158, 0.72);
+      --pill-btn: rgba(255, 255, 255, 0.22);
+      --pill-btn-hover: rgba(255, 255, 255, 0.34);
+      --radius-card: 26px;
+      --phone-w: 324px;
+      --phone-h: 668px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    /* ================= Floating Halden Pill Navbar ================= */
+    .floating-nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      padding: 0 16px;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 268px;
+      height: 46px;
+      padding: 5px 5px 5px 16px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-brand sup {
+      font-size: 9px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-left: 1px;
+    }
+
+    .nav-chapter-indicator {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(0, 0, 0, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: var(--pill-btn);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--pill-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+    }
+
+    /* Floating Bottom-Right Back-to-Top Button */
+    .floating-top-btn {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 120;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out), background 0.2s ease;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .floating-top-btn:hover {
+      background: rgba(128, 128, 134, 0.84);
+      transform: translateY(-2px) scale(1);
+    }
+
+    .floating-top-btn:active {
+      transform: scale(0.95);
+    }
+
+    .floating-top-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+    }
+
+    /* Quick Jump Dropdown */
+    .nav-dropdown {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px) scale(0.97);
+      width: 268px;
+      max-width: calc(100vw - 32px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+      z-index: 119;
+    }
+
+    .nav-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .nav-dropdown a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.18s ease;
+    }
+
+    .nav-dropdown a:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-dropdown a span.idx {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+     * UNIFIED STORY WRAPPER
+     * Spans BOTH Hero + All 4 Portrait Chapters so ONE SINGLE sticky iPhone
+     * starts in the center of the Hero 5-phone fan and stays pinned while
+     * the 4 side phones scroll naturally up & out and the 4 chapter bento
+     * rows scroll smoothly up to flank it!
+     * ===================================================================== */
+    .unified-story {
+      position: relative;
+      width: 100%;
+    }
+
+    /* Master Sticky iPhone Overlay Rail (Desktop) */
+    .master-phone-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 340px; /* dynamically synced to exact heroPhonesRow.offsetTop in JS */
+      bottom: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .master-phone-sticky {
+      position: sticky;
+      top: max(84px, calc(50vh - (var(--phone-h) / 2) + 18px));
+      height: var(--phone-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    /* ================= Shared Realistic iPhone Frame ================= */
+    .iphone-frame {
+      position: relative;
+      width: var(--phone-w);
+      height: var(--phone-h);
+      border-radius: 52px;
+      padding: 11px;
+      background: linear-gradient(145deg, #2b2b2f 0%, #141416 45%, #232327 100%);
+      box-shadow:
+        0 32px 72px -18px rgba(0, 0, 0, 0.24),
+        0 10px 24px -8px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+        inset 0 0 0 3px #0c0c0e;
+    }
+
+    .iphone-frame::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 120px;
+      width: 3px;
+      height: 30px;
+      border-radius: 2px 0 0 2px;
+      background: #2b2b2f;
+      box-shadow: 0 46px 0 #2b2b2f, 0 92px 0 #2b2b2f;
+    }
+
+    .iphone-frame::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 158px;
+      width: 3px;
+      height: 62px;
+      border-radius: 0 2px 2px 0;
+      background: #2b2b2f;
+    }
+
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #f6f7f9;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 24px;
+      border-radius: 999px;
+      background: #0a0a0c;
+      z-index: 40;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .dynamic-island::after {
+      content: "";
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #273c66 0%, #0b1020 65%, #000 100%);
+    }
+
+    /* ================= Hero Section (Full Uncropped 4 Side Phones + Center Spacer) ================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      padding: 122px 0 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* IMPORTANT: No overflow:hidden so none of the 4 side phones get clipped! */
+    }
+
+    .hero-copy {
+      text-align: center;
+      max-width: 680px;
+      padding: 0 24px;
+      margin: 0 auto 52px;
+      animation: heroFadeUp 0.85s var(--ease-out) both;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(40px, 5vw, 66px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-copy p {
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* 5-slot horizontal fan: 4 complete uncropped phones + center spacer for master sticky phone */
+    .hero-phones-row {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 16px;
+    }
+
+    .hero-center-spacer {
+      flex-shrink: 0;
+      width: calc(var(--phone-w) * 1.15);
+      height: calc(var(--phone-h) * 1.12);
+      pointer-events: none;
+    }
+
+    #desktopPhone {
+      transform-origin: center top;
+      will-change: transform;
+    }
+
+    .side-phone {
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(145deg, #2d2d32 0%, #141416 48%, #252529 100%);
+      box-shadow:
+        0 28px 64px -18px rgba(0, 0, 0, 0.2),
+        0 10px 24px -8px rgba(0, 0, 0, 0.12),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+        inset 0 0 0 3px #0c0c0e;
+      will-change: transform;
+      animation: heroFadeIn 0.85s var(--ease-out) both;
+    }
+
+    .side-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .side-phone-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Inner left & right complete uncropped iPhones */
+    .side-phone.pos-mid {
+      width: 274px;
+      height: 566px;
+      margin-top: 64px;
+      border-radius: 46px;
+      padding: 9px;
+      animation-delay: 0.1s;
+    }
+
+    .side-phone.pos-mid .side-phone-screen {
+      border-radius: 37px;
+    }
+
+    .side-phone.pos-mid .dynamic-island {
+      width: 72px;
+      height: 20px;
+      top: 9px;
+    }
+
+    /* Outer left & right complete uncropped iPhones */
+    .side-phone.pos-far {
+      width: 236px;
+      height: 488px;
+      margin-top: 132px;
+      border-radius: 40px;
+      padding: 8px;
+      animation-delay: 0.18s;
+    }
+
+    .side-phone.pos-far .side-phone-screen {
+      border-radius: 32px;
+    }
+
+    .side-phone.pos-far .dynamic-island {
+      width: 62px;
+      height: 18px;
+      top: 8px;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ================= Stacked Screens inside Master Sticky iPhone ================= */
+    .chapter-stage {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      overflow: hidden;
+      will-change: transform, filter, box-shadow, border-radius;
+      transform-origin: center top;
+    }
+
+    .chapter-stage[data-chapter="0"] { z-index: 1; }
+    .chapter-stage[data-chapter="1"] { z-index: 2; }
+    .chapter-stage[data-chapter="2"] { z-index: 3; }
+    .chapter-stage[data-chapter="3"] { z-index: 4; }
+
+    .sub-screen {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      background: #ffffff;
+      transform: translate3d(0, 102%, 0);
+      border-radius: 34px 34px 0 0;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+      visibility: hidden;
+      z-index: 1;
+    }
+
+    .sub-screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-screen.is-current {
+      transform: translate3d(0, 0, 0);
+      border-radius: 0;
+      box-shadow: none;
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 3;
+    }
+
+    .sub-screen.is-entering {
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 4;
+      transition: transform 0.52s var(--ease-out), border-radius 0.52s var(--ease-out), box-shadow 0.52s ease;
+    }
+
+    .sub-screen.is-leaving {
+      visibility: visible;
+      z-index: 2;
+      transform: scale(0.95) translate3d(0, -10px, 0);
+      filter: brightness(0.92);
+      transition: transform 0.52s var(--ease-out), filter 0.52s var(--ease-out);
+    }
+
+    .sub-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .scroll-hint-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      background: rgba(17, 17, 19, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .scroll-hint-badge.visible {
+      opacity: 1;
+    }
+
+    /* ================= 4 Feature Chapters (Sticky Dwell Runway + Right-Tab Cycling) ================= */
+    .chapters-shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 28px 28px;
+    }
+
+    .chapter-track {
+      position: relative;
+      height: 260vh;
+      margin-bottom: 32px;
+    }
+
+    .chapter-track:last-child {
+      margin-bottom: 0;
+    }
+
+    .chapter-row {
+      position: sticky;
+      top: max(84px, calc(50vh - (var(--phone-h) / 2) + 18px));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 364px minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      height: var(--phone-h);
+      padding: 36px 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .left-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .chapter-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.35;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .chapter-row.is-active .chapter-pill .dot {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .left-card-body {
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    .left-card-body h2 {
+      font-size: clamp(26px, 2.45vw, 38px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 20px;
+      white-space: nowrap;
+    }
+
+    .left-card-body p {
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      max-width: 34ch;
+    }
+
+    .right-card {
+      justify-content: flex-end;
+      padding: 28px 26px 32px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-item {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: background 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-item::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0;
+      transform-origin: left center;
+      transform: scaleX(var(--tab-p, 0));
+      transition: opacity 0.25s ease;
+    }
+
+    .feature-item.selected::after {
+      opacity: 0.72;
+    }
+
+    .feature-item:hover {
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .feature-item.selected {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.045);
+    }
+
+    .feature-item-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .feature-item-title .active-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .feature-item.selected .feature-item-title .active-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .feature-item-desc {
+      font-size: 13.8px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .phone-spacer {
+      pointer-events: none;
+    }
+
+    .mobile-phone-slot {
+      display: none;
+    }
+
+    /* ================= Lower Page Shell (Landscape + Footer) ================= */
+    .page-shell-bottom {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 16px 28px 64px;
+    }
+
+    .landscape-track {
+      position: relative;
+      height: 360vh;
+    }
+
+    .landscape-section {
+      position: sticky;
+      top: max(76px, calc(50vh - 332px));
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 34px 40px 30px;
+    }
+
+    .landscape-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .landscape-header-text {
+      max-width: 540px;
+    }
+
+    .landscape-header-text h2 {
+      font-size: clamp(28px, 2.7vw, 38px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .landscape-header-text p {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .landscape-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.045);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .landscape-tab {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 550;
+      padding: 8px 15px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .landscape-tab::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0;
+      transform-origin: left center;
+      transform: scaleX(var(--tab-p, 0));
+      transition: opacity 0.2s ease;
+    }
+
+    .landscape-tab.active::after {
+      opacity: 0.78;
+    }
+
+    .landscape-tab:hover {
+      color: var(--ink);
+    }
+
+    .landscape-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    }
+
+    .landscape-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .iphone-landscape-frame {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      border-radius: 44px;
+      padding: 11px;
+      background: linear-gradient(145deg, #2b2b2f 0%, #141416 45%, #232327 100%);
+      box-shadow:
+        0 32px 72px -18px rgba(0, 0, 0, 0.26),
+        0 10px 24px -8px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+        inset 0 0 0 3px #0c0c0e;
+    }
+
+    .iphone-landscape-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1624 / 750;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #121214;
+    }
+
+    .landscape-island {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 78px;
+      border-radius: 999px;
+      background: #0a0a0c;
+      z-index: 20;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .landscape-slide {
+      position: absolute;
+      inset: 0;
+      transform: translate3d(0, 102%, 0);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      visibility: hidden;
+      z-index: 1;
+    }
+
+    .landscape-slide.is-current {
+      transform: translate3d(0, 0, 0);
+      border-radius: 0;
+      box-shadow: none;
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 3;
+    }
+
+    .landscape-slide.is-entering {
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 4;
+      transition: transform 0.52s var(--ease-out), border-radius 0.52s var(--ease-out), box-shadow 0.52s ease;
+    }
+
+    .landscape-slide.is-leaving {
+      visibility: visible;
+      z-index: 2;
+      transform: scale(0.96);
+      filter: brightness(0.75);
+      transition: transform 0.52s var(--ease-out), filter 0.52s var(--ease-out);
+    }
+
+    .landscape-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .landscape-caption {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      text-align: center;
+      min-height: 22px;
+    }
+
+    /* ================= Minimal Closing Footer ================= */
+    .footer-bento {
+      margin-top: 28px;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bento h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .footer-bento p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 550;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background: #fafafa;
+      transform: translateY(-1px);
+    }
+
+    /* ================= Modal ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 19, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px 26px 26px;
+      text-align: center;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.18);
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-card h4 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .qr-placeholder {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      color: var(--ink-secondary);
+      font-size: 12px;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 14px);
+      gap: 4px;
+    }
+
+    .qr-grid span {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--ink);
+    }
+
+    .qr-grid span.soft { background: var(--accent); }
+    .qr-grid span.empty { background: transparent; }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1080px) {
+      .master-phone-rail {
+        display: none;
+      }
+
+      .hero-section {
+        padding: 110px 0 48px;
+      }
+
+      .side-phone.pos-far {
+        display: none;
+      }
+
+      .hero-center-spacer {
+        display: none;
+      }
+
+      .chapters-shell {
+        padding: 0 20px 16px;
+      }
+
+      .chapter-track {
+        height: auto;
+        margin-bottom: 32px;
+      }
+
+      .chapter-row {
+        position: static;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 0;
+      }
+
+      .phone-spacer {
+        display: none;
+      }
+
+      .bento-card {
+        height: auto;
+        min-height: auto;
+        padding: 28px 24px;
+      }
+
+      .feature-item::after {
+        display: none;
+      }
+
+      .left-card-body {
+        padding-top: 28px;
+      }
+
+      .mobile-phone-slot {
+        display: flex;
+        justify-content: center;
+        padding: 8px 0;
+      }
+
+      .mobile-phone-slot .iphone-frame {
+        --phone-w: 286px;
+        --phone-h: 594px;
+      }
+
+      .page-shell-bottom {
+        padding: 16px 20px 48px;
+      }
+
+      .landscape-track {
+        height: auto;
+      }
+
+      .landscape-section {
+        position: static;
+        padding: 32px 20px;
+      }
+
+      .landscape-tab::after {
+        display: none;
+      }
+
+      .iphone-landscape-frame {
+        border-radius: 26px;
+        padding: 7px;
+      }
+
+      .iphone-landscape-screen {
+        border-radius: 20px;
+      }
+
+      .landscape-island {
+        width: 14px;
+        height: 46px;
+        left: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .side-phone.pos-mid {
+        width: 158px;
+        height: 328px;
+        margin-top: 16px;
+        border-radius: 28px;
+        padding: 6px;
+      }
+
+      .side-phone.pos-mid .side-phone-screen {
+        border-radius: 22px;
+      }
+
+      .side-phone.pos-mid .dynamic-island {
+        width: 44px;
+        height: 12px;
+        top: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Halden-style Pill Header -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="主导航">
+      <a href="#hero" class="nav-brand">
+        <span>LinkWall 智学<sup>®</sup></span>
+        <span class="nav-chapter-indicator" id="navIndicator">概览</span>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="toggleMenuBtn" title="目录导航" aria-label="目录导航">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Floating Bottom-Right Back-to-Top Button -->
+  <button class="floating-top-btn" id="scrollTopBtn" title="返回顶部" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="6 11 12 5 18 11"/>
+    </svg>
+  </button>
+
+  <!-- Floating Quick Jump Menu -->
+  <div class="nav-dropdown" id="navDropdown">
+    <a href="#hero"><span>首屏概览</span><span class="idx">00</span></a>
+    <a href="#chapter-home"><span>今日课程与课表</span><span class="idx">01</span></a>
+    <a href="#chapter-course"><span>课程体系与讲演复盘</span><span class="idx">02</span></a>
+    <a href="#chapter-task"><span>任务发布与图片批注</span><span class="idx">03</span></a>
+    <a href="#chapter-profile"><span>个人中心与人脸签到</span><span class="idx">04</span></a>
+    <a href="#chapter-classroom"><span>横屏互动教室 &amp; 智能小卓</span><span class="idx">05</span></a>
+  </div>
+
+  <!-- =========================================================================
+       UNIFIED STORY: ONE SINGLE STICKY CENTER iPHONE FROM HERO TO CHAPTER 4
+       ========================================================================= -->
+  <div class="unified-story" id="unifiedStory">
+
+    <!-- THE ONE AND ONLY MASTER STICKY iPHONE -->
+    <div class="master-phone-rail" id="masterPhoneRail" aria-hidden="false">
+      <div class="master-phone-sticky">
+        <div class="iphone-frame" id="desktopPhone">
+          <div class="iphone-screen">
+            <div class="dynamic-island"></div>
+
+            <!-- Stage 0: 首页与课表 -->
+            <div class="chapter-stage" data-chapter="0">
+              <div class="sub-screen is-current" data-screen="home-main" data-scrollable="true">
+                <img src="设计稿/01-首页/1.1.1_首页.png" alt="智学小程序首页" />
+              </div>
+              <div class="sub-screen" data-screen="home-schedule" data-scrollable="true">
+                <img src="设计稿/01-首页/1.2.1_我的课表.png" alt="我的课表" />
+              </div>
+              <div class="sub-screen" data-screen="home-todo" data-scrollable="true">
+                <img src="设计稿/01-首页/1.1.2_首页(无进行中课程）.png" alt="待办与待批阅任务" />
+              </div>
+            </div>
+
+            <!-- Stage 1: 课程与复盘 -->
+            <div class="chapter-stage" data-chapter="1">
+              <div class="sub-screen is-current" data-screen="course-detail">
+                <img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情与章节" />
+              </div>
+              <div class="sub-screen" data-screen="course-review" data-scrollable="true">
+                <img src="设计稿/02-课程/2.1.4.1_项目_我创建的_讲演详情_讲演记录_讲演记录回顾.png" alt="讲演记录回顾与问答" />
+              </div>
+              <div class="sub-screen" data-screen="course-report" data-scrollable="true">
+                <img src="设计稿/02-课程/2.2.5.2_项目_我参与的_讲演报告.png" alt="个人讲演报告" />
+              </div>
+            </div>
+
+            <!-- Stage 2: 任务与批阅 -->
+            <div class="chapter-stage" data-chapter="2">
+              <div class="sub-screen is-current" data-screen="task-list">
+                <img src="设计稿/03-任务/3.1.1_任务_我发布的.png" alt="我发布的任务" />
+              </div>
+              <div class="sub-screen" data-screen="task-detail">
+                <img src="设计稿/03-任务/3.1.5.1_我发布的_任务详情（未批阅）.png" alt="任务未批阅名单" />
+              </div>
+              <div class="sub-screen" data-screen="task-annotate">
+                <img src="设计稿/03-任务/3.1.6.3.1_我发布的_任务详情_批阅任务_图片批注.png" alt="任务图片批注" />
+              </div>
+            </div>
+
+            <!-- Stage 3: 个人中心与无感签到 -->
+            <div class="chapter-stage" data-chapter="3">
+              <div class="sub-screen is-current" data-screen="profile-main">
+                <img src="设计稿/05-我的/5.1_我的.png" alt="个人中心" />
+              </div>
+              <div class="sub-screen" data-screen="profile-class">
+                <img src="设计稿/05-我的/5.7.1_我的_加入教学班.png" alt="加入教学班" />
+              </div>
+              <div class="sub-screen" data-screen="profile-face">
+                <img src="设计稿/02-课程/2.1.3.6.3_项目_我创建的_讲演详情_讲演记录_团队成员未签到.png" alt="人脸识别签到" />
+              </div>
+            </div>
+
+            <div class="scroll-hint-badge" id="scrollHintBadge">在手机内上下滑动预览完整长页</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Hero 首屏 (4 Complete Uncropped Side Phones + Master Center Phone) ================= -->
+    <header class="hero-section" id="hero">
+      <div class="hero-copy">
+        <h1>LinkWall 智学小程序<br />让每一堂课都从容有序</h1>
+        <p>将今日课表、课程复盘、任务批注与课堂互动教室汇聚一处，让教与学始终清晰有序。</p>
+      </div>
+
+      <div class="hero-phones-row" id="heroPhonesRow" aria-hidden="true">
+        <div class="side-phone pos-far" data-parallax-y="-220" data-parallax-x="-52">
+          <div class="side-phone-screen">
+            <div class="dynamic-island"></div>
+            <img src="设计稿/03-任务/3.1.1_任务_我发布的.png" alt="任务列表预览" />
+          </div>
+        </div>
+
+        <div class="side-phone pos-mid" data-parallax-y="-110" data-parallax-x="-24">
+          <div class="side-phone-screen">
+            <div class="dynamic-island"></div>
+            <img src="设计稿/01-首页/1.2.1_我的课表.png" alt="我的课表预览" />
+          </div>
+        </div>
+
+        <!-- Exact slot occupied by #masterPhoneRail at scrollY = 0 -->
+        <div class="hero-center-spacer"></div>
+
+        <div class="side-phone pos-mid" data-parallax-y="-110" data-parallax-x="24">
+          <div class="side-phone-screen">
+            <div class="dynamic-island"></div>
+            <img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情预览" />
+          </div>
+        </div>
+
+        <div class="side-phone pos-far" data-parallax-y="-220" data-parallax-x="52">
+          <div class="side-phone-screen">
+            <div class="dynamic-island"></div>
+            <img src="设计稿/05-我的/5.1_我的.png" alt="个人中心预览" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 4 Feature Chapters flanking the SAME Master Sticky iPhone ================= -->
+    <div class="chapters-shell" id="chaptersShell">
+
+      <!-- Chapter 01 -->
+      <div class="chapter-track" id="chapter-home">
+        <section class="chapter-row is-active" data-chapter-idx="0" data-chapter-label="01 首页">
+          <div class="bento-card left-card">
+            <div class="left-card-top">
+              <span class="chapter-pill"><span class="dot"></span>01 · 首页与课表</span>
+            </div>
+            <div class="left-card-body">
+              <h2>今日教学节奏，<br />一屏有序呈现。</h2>
+              <p>正在进行的课堂一键直达，今日课表、待办任务与待批阅进度清晰汇聚。无需在多个入口间反复切换，从早间第一堂课到课后复盘，一切尽在掌握。</p>
+            </div>
+          </div>
+
+          <div class="phone-spacer"></div>
+
+          <div class="mobile-phone-slot">
+            <div class="iphone-frame">
+              <div class="iphone-screen">
+                <div class="dynamic-island"></div>
+                <div class="sub-screen is-current"><img src="设计稿/01-首页/1.1.1_首页.png" alt="智学小程序首页" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card right-card">
+            <div class="feature-list">
+              <button class="feature-item selected" data-target-screen="home-main">
+                <div class="feature-item-title"><span>今日课程一键进入</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">进行中课程自动置顶高亮，教室位置、上课时间与主讲人一目了然。</div>
+              </button>
+              <button class="feature-item" data-target-screen="home-schedule">
+                <div class="feature-item-title"><span>教学周课表视图</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">按教学周与日历快速切换，已结束、进行中、未开始状态清晰分色。</div>
+              </button>
+              <button class="feature-item" data-target-screen="home-todo">
+                <div class="feature-item-title"><span>待办与待批阅聚合</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">兼顾师生双视角，作业截止时间与班级提交进度条实时同步。</div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Chapter 02 -->
+      <div class="chapter-track" id="chapter-course">
+        <section class="chapter-row" data-chapter-idx="1" data-chapter-label="02 课程">
+          <div class="bento-card left-card">
+            <div class="left-card-top">
+              <span class="chapter-pill"><span class="dot"></span>02 · 课程与复盘</span>
+            </div>
+            <div class="left-card-body">
+              <h2>每堂课的沉淀，<br />自动串联归档。</h2>
+              <p>我创建的与我参与的课程分栏清晰，每节讲演记录完整保留画面回放、听众提问、课堂评分与个人图文笔记，课后随时回溯并生成专属讲演报告。</p>
+            </div>
+          </div>
+
+          <div class="phone-spacer"></div>
+
+          <div class="mobile-phone-slot">
+            <div class="iphone-frame">
+              <div class="iphone-screen">
+                <div class="dynamic-island"></div>
+                <div class="sub-screen is-current"><img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card right-card">
+            <div class="feature-list">
+              <button class="feature-item selected" data-target-screen="course-detail">
+                <div class="feature-item-title"><span>结构化课程与章节</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">按章节归集课节、开课记录与教学资源，输入关键词即可秒级检索。</div>
+              </button>
+              <button class="feature-item" data-target-screen="course-review">
+                <div class="feature-item-title"><span>讲演回顾与听众问答</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">同步回放课堂大屏与时间轴，集中沉淀听众提问、回复与课堂评分。</div>
+              </button>
+              <button class="feature-item" data-target-screen="course-report">
+                <div class="feature-item-title"><span>可视化讲演学习报告</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">自动汇总互动参与度、答题正确率、笔记数与表现得分，支持一键分享。</div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Chapter 03 -->
+      <div class="chapter-track" id="chapter-task">
+        <section class="chapter-row" data-chapter-idx="2" data-chapter-label="03 任务">
+          <div class="bento-card left-card">
+            <div class="left-card-top">
+              <span class="chapter-pill"><span class="dot"></span>03 · 任务与批阅</span>
+            </div>
+            <div class="left-card-body">
+              <h2>发布、提交与批阅，<br />一气呵成。</h2>
+              <p>支持按组织机构、团队或讲演记录精准下发任务，内置内容模板库与云盘附件。教师端随时查看未批阅名单，直接在图片上圈画批注并留存反馈。</p>
+            </div>
+          </div>
+
+          <div class="phone-spacer"></div>
+
+          <div class="mobile-phone-slot">
+            <div class="iphone-frame">
+              <div class="iphone-screen">
+                <div class="dynamic-island"></div>
+                <div class="sub-screen is-current"><img src="设计稿/03-任务/3.1.1_任务_我发布的.png" alt="任务列表" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card right-card">
+            <div class="feature-list">
+              <button class="feature-item selected" data-target-screen="task-list">
+                <div class="feature-item-title"><span>任务进度全局掌控</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">我发布的、我收到的与内容模板库清晰切换，实时追踪班级提交率。</div>
+              </button>
+              <button class="feature-item" data-target-screen="task-detail">
+                <div class="feature-item-title"><span>分状态高效批阅</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">未批阅、已批阅、未提交自动分组，支持按姓名或学号快速定位成员。</div>
+              </button>
+              <button class="feature-item" data-target-screen="task-annotate">
+                <div class="feature-item-title"><span>沉浸式图片圈画批注</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">多色画笔、橡皮与撤销一步到位，批注完成后直接存至附件反馈学生。</div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Chapter 04 -->
+      <div class="chapter-track" id="chapter-profile">
+        <section class="chapter-row" data-chapter-idx="3" data-chapter-label="04 我的">
+          <div class="bento-card left-card">
+            <div class="left-card-top">
+              <span class="chapter-pill"><span class="dot"></span>04 · 个人与班级</span>
+            </div>
+            <div class="left-card-body">
+              <h2>加入班级与签到，<br />轻快无感。</h2>
+              <p>学号与工号统一身份认证，支持班级邀请码与扫码快速入班。上传个人人脸识别照片后，走进智慧教室即可自动完成课堂考勤签到。</p>
+            </div>
+          </div>
+
+          <div class="phone-spacer"></div>
+
+          <div class="mobile-phone-slot">
+            <div class="iphone-frame">
+              <div class="iphone-screen">
+                <div class="dynamic-island"></div>
+                <div class="sub-screen is-current"><img src="设计稿/05-我的/5.1_我的.png" alt="个人中心" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card right-card">
+            <div class="feature-list">
+              <button class="feature-item selected" data-target-screen="profile-main">
+                <div class="feature-item-title"><span>简洁清晰的个人中心</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">基本设置、安全设置、消息中心与意见反馈集中管理，随时掌控账号状态。</div>
+              </button>
+              <button class="feature-item" data-target-screen="profile-class">
+                <div class="feature-item-title"><span>扫码或邀请码入班</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">一键查看已加入的教学班与授课教师，跨班选课与日常协作轻松同步。</div>
+              </button>
+              <button class="feature-item" data-target-screen="profile-face">
+                <div class="feature-item-title"><span>人脸识别签到</span><span class="active-dot"></span></div>
+                <div class="feature-item-desc">教室终端自动比对人脸照片完成无感考勤，签到状态与抓拍记录一目了然。</div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div><!-- /.chapters-shell -->
+  </div><!-- /.unified-story -->
+
+  <!-- ================= Lower Page Shell (Landscape + Footer) ================= -->
+  <div class="page-shell-bottom">
+
+    <!-- Chapter 05: Landscape Interactive Classroom Stage (Sticky Dwell + Scroll Tab Cycling) -->
+    <div class="landscape-track" id="chapter-classroom">
+      <section class="landscape-section">
+        <div class="landscape-header">
+          <div class="landscape-header-text">
+            <span class="chapter-pill"><span class="dot" style="opacity:1;"></span>05 · 横屏互动教室</span>
+            <h2>大屏与指尖，<br />实时同频协作。</h2>
+            <p>进入课堂自动切换横屏工作台：主讲人可随时批注画布、反控 PPT 与多窗口、呼叫智能小卓语音助手；听讲人同步发弹幕、参与随机抽答与随堂推题。</p>
+          </div>
+
+          <div class="landscape-tabs" role="tablist" aria-label="互动工具切换">
+            <button class="landscape-tab active" data-slide="0" role="tab" aria-selected="true">讲演助手画布</button>
+            <button class="landscape-tab" data-slide="1" role="tab" aria-selected="false">智能小卓 AI</button>
+            <button class="landscape-tab" data-slide="2" role="tab" aria-selected="false">PPT 反控批注</button>
+            <button class="landscape-tab" data-slide="3" role="tab" aria-selected="false">听众实时弹幕</button>
+            <button class="landscape-tab" data-slide="4" role="tab" aria-selected="false">随机抽答</button>
+          </div>
+        </div>
+
+        <div class="landscape-stage">
+          <div class="iphone-landscape-frame">
+            <div class="iphone-landscape-screen">
+              <div class="landscape-island"></div>
+
+              <div class="landscape-slide is-current" data-caption="主讲人讲演助手：支持画笔批注、多窗口缩放与一键专注模式。">
+                <img src="设计稿/04-互动工具/8.2.1_主讲人讲演助手主页.png" alt="主讲人讲演助手主页" />
+              </div>
+              <div class="landscape-slide" data-caption="智能小卓已连接：按住语音键即可语音操控大屏资源、推题与教学工具。">
+                <img src="设计稿/04-互动工具/8.6.1.1_智能小卓_连接成功.png" alt="智能小卓连接成功" />
+              </div>
+              <div class="landscape-slide" data-caption="PPT 与图片窗口反控：移动端翻页、多色荧光笔标注，大屏零延迟同步。">
+                <img src="设计稿/04-互动工具/8.5.2.1_PPT&图片窗口.png" alt="PPT窗口反控" />
+              </div>
+              <div class="landscape-slide" data-caption="听讲人实时弹幕：随时发送观点与疑问，课堂讨论氛围瞬间升温。">
+                <img src="设计稿/04-互动工具/9.2.4_听讲人听课主页_弹幕（禁用）.png" alt="听讲人弹幕互动" />
+              </div>
+              <div class="landscape-slide" data-caption="课堂随机抽答：一键发起公平抽答，激发每位同学的课堂专注力。">
+                <img src="设计稿/04-互动工具/8.4.4.1_工具_抽答（默认）.png" alt="随机抽答" />
+              </div>
+            </div>
+          </div>
+          <div class="landscape-caption" id="landscapeCaption">主讲人讲演助手：支持画笔批注、多窗口缩放与一键专注模式。</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Minimal Closing Footer -->
+    <footer class="footer-bento">
+      <div>
+        <h3>LinkWall 智学小程序</h3>
+        <p>课表 · 课程复盘 · 任务批注 · 横屏互动教室 · 智能小卓</p>
+      </div>
+      <div class="footer-actions">
+        <a href="#hero" class="btn-ghost">返回顶部</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const heroPhonesRow = document.getElementById('heroPhonesRow');
+      const masterPhoneRail = document.getElementById('masterPhoneRail');
+      const desktopPhone = document.getElementById('desktopPhone');
+      const sidePhones = Array.from(document.querySelectorAll('.side-phone'));
+      const chapterTracks = Array.from(document.querySelectorAll('.chapter-track'));
+      const chapters = Array.from(document.querySelectorAll('.chapter-row'));
+      const stages = Array.from(document.querySelectorAll('#desktopPhone .chapter-stage'));
+      const navIndicator = document.getElementById('navIndicator');
+      const scrollHintBadge = document.getElementById('scrollHintBadge');
+      const classroomSection = document.getElementById('chapter-classroom');
+
+      let hintTimer = null;
+      let activeChapterIdx = -1;
+      const currentTabByChapter = chapters.map(() => 0);
+      const chapterFeatureItems = chapters.map((c) => Array.from(c.querySelectorAll('.feature-item')));
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function getStickyTop(vh) {
+        const phoneH = desktopPhone ? desktopPhone.offsetHeight || 668 : 668;
+        return Math.max(84, vh * 0.5 - phoneH * 0.5 + 18);
+      }
+
+      // Align master sticky phone rail top to exact heroPhonesRow top at scrollY=0
+      function syncMasterPhoneTop() {
+        if (!heroPhonesRow || !masterPhoneRail) return;
+        const offsetTop = heroPhonesRow.offsetTop;
+        masterPhoneRail.style.top = offsetTop + 'px';
+      }
+
+      function showScrollHintForStage(stageEl) {
+        if (!stageEl) return;
+        const currentSub = stageEl.querySelector('.sub-screen.is-current');
+        const scrollable = currentSub && currentSub.dataset.scrollable === 'true';
+        clearTimeout(hintTimer);
+        if (scrollable) {
+          scrollHintBadge.classList.add('visible');
+          hintTimer = setTimeout(() => {
+            scrollHintBadge.classList.remove('visible');
+          }, 2600);
+        } else {
+          scrollHintBadge.classList.remove('visible');
+        }
+      }
+
+      document.querySelectorAll('#desktopPhone .sub-screen').forEach((sub) => {
+        sub.addEventListener('scroll', () => {
+          if (sub.scrollTop > 12) {
+            scrollHintBadge.classList.remove('visible');
+          }
+        }, { passive: true });
+      });
+
+      /*
+       * Sheet-slide transition when switching sub-screens within a chapter
+       * (with timer cancellation & single-active guarantee so rapid scroll/click never desyncs)
+       */
+      function transitionSubScreen(stageEl, targetScreenKey) {
+        if (!stageEl) return;
+        const nextEl = stageEl.querySelector(`.sub-screen[data-screen="${targetScreenKey}"]`);
+        if (!nextEl) return;
+
+        if (stageEl._animTimer) {
+          clearTimeout(stageEl._animTimer);
+          stageEl._animTimer = null;
+        }
+        if (stageEl._rafAnim) {
+          cancelAnimationFrame(stageEl._rafAnim);
+          stageEl._rafAnim = null;
+        }
+
+        const currentEl = stageEl.querySelector('.sub-screen.is-current');
+        if (nextEl === currentEl) {
+          stageEl.querySelectorAll('.sub-screen').forEach((el) => {
+            if (el !== nextEl) {
+              el.classList.remove('is-current', 'is-entering', 'is-leaving');
+              el.style.cssText = '';
+            }
+          });
+          return;
+        }
+
+        stageEl.querySelectorAll('.sub-screen').forEach((el) => {
+          if (el !== currentEl && el !== nextEl) {
+            el.classList.remove('is-current', 'is-entering', 'is-leaving');
+            el.style.cssText = '';
+          }
+        });
+
+        nextEl.scrollTop = 0;
+        nextEl.classList.remove('is-leaving', 'is-current', 'is-entering');
+        nextEl.style.transition = 'none';
+        nextEl.style.transform = 'translate3d(0, 102%, 0)';
+        nextEl.style.borderRadius = '34px 34px 0 0';
+        nextEl.style.boxShadow = '0 -14px 36px rgba(0, 0, 0, 0.16)';
+        nextEl.style.visibility = 'visible';
+
+        void nextEl.offsetHeight;
+
+        nextEl.style.transition = '';
+        nextEl.classList.add('is-entering');
+        if (currentEl) {
+          currentEl.classList.remove('is-current');
+          currentEl.classList.add('is-leaving');
+        }
+
+        stageEl._rafAnim = requestAnimationFrame(() => {
+          stageEl._rafAnim = null;
+          nextEl.style.transform = 'translate3d(0, 0, 0)';
+          nextEl.style.borderRadius = '0px';
+          nextEl.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+        });
+
+        stageEl._animTimer = setTimeout(() => {
+          stageEl._animTimer = null;
+          stageEl.querySelectorAll('.sub-screen').forEach((el) => {
+            el.classList.remove('is-entering', 'is-leaving');
+            el.classList.toggle('is-current', el === nextEl);
+            el.style.cssText = '';
+          });
+          showScrollHintForStage(stageEl);
+        }, 540);
+      }
+
+      function activateChapterTab(chapterIdx, tabIdx) {
+        const items = chapterFeatureItems[chapterIdx];
+        if (!items || !items[tabIdx]) return;
+        if (currentTabByChapter[chapterIdx] === tabIdx) return;
+
+        currentTabByChapter[chapterIdx] = tabIdx;
+        items.forEach((btn, idx) => {
+          btn.classList.toggle('selected', idx === tabIdx);
+          if (idx !== tabIdx) btn.style.setProperty('--tab-p', '0');
+        });
+
+        const targetKey = items[tabIdx].dataset.targetScreen;
+        transitionSubScreen(stages[chapterIdx], targetKey);
+      }
+
+      /*
+       * Continuous 60fps Lerp Scroll Engine:
+       * 1) Master center phone scales smoothly from 1.15 -> 1.00 as Hero exits.
+       * 2) 4 flanking Hero phones move with layered vertical + horizontal parallax.
+       * 3) Each chapter pauses (sticky) while scrolling cycles through its 3 right-side tabs.
+       * 4) After the last tab, the module scrolls out and the next chapter rises smoothly.
+       */
+      let targetScrollY = window.scrollY;
+      let smoothScrollY = window.scrollY;
+      let rafId = null;
+      let programmaticTargetY = null;
+      let programmaticClearTimer = null;
+
+      function smoothScrollToY(y) {
+        programmaticTargetY = Math.max(0, y);
+        clearTimeout(programmaticClearTimer);
+        programmaticClearTimer = setTimeout(() => {
+          programmaticTargetY = null;
+        }, 1200);
+        window.scrollTo({ top: programmaticTargetY, behavior: 'smooth' });
+      }
+
+      ['wheel', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          programmaticTargetY = null;
+          clearTimeout(programmaticClearTimer);
+        }, { passive: true });
+      });
+
+      function renderFrame() {
+        const diff = targetScrollY - smoothScrollY;
+        if (Math.abs(diff) > 0.25) {
+          smoothScrollY += diff * 0.16;
+          rafId = requestAnimationFrame(renderFrame);
+        } else {
+          smoothScrollY = targetScrollY;
+          rafId = null;
+        }
+
+        if (programmaticTargetY !== null && Math.abs(smoothScrollY - programmaticTargetY) < 4) {
+          programmaticTargetY = null;
+          clearTimeout(programmaticClearTimer);
+        }
+
+        const vh = window.innerHeight || 800;
+        const stickyTop = getStickyTop(vh);
+
+        // 1. Center phone Hero -> Chapter 1 scale-down (1.15 -> 1.00) & 4 side phones parallax
+        if (window.innerWidth > 1080 && chapterTracks[0]) {
+          const heroEndScroll = Math.max(360, chapterTracks[0].offsetTop - stickyTop);
+          const heroP = clamp(smoothScrollY / heroEndScroll, 0, 1);
+          const easedScaleP = easeOutCubic(heroP);
+          const centerScale = 1.15 - 0.15 * easedScaleP;
+          desktopPhone.style.transform = `scale(${centerScale.toFixed(4)})`;
+
+          const parallaxP = clamp(smoothScrollY / Math.max(500, chapterTracks[0].offsetTop + 120), 0, 1.35);
+          sidePhones.forEach((phone) => {
+            const py = Number(phone.dataset.parallaxY || 0) * parallaxP;
+            const px = Number(phone.dataset.parallaxX || 0) * parallaxP;
+            phone.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+          });
+        } else if (desktopPhone) {
+          desktopPhone.style.transform = '';
+          sidePhones.forEach((phone) => { phone.style.transform = ''; });
+        }
+
+        // 2. Inter-chapter sheet-stack transition (measured from stable non-sticky .chapter-track)
+        const startY = vh * 0.90;
+        const endY = stickyTop + 20;
+        const span = Math.max(1, startY - endY);
+
+        const progresses = [1];
+        for (let i = 1; i < chapterTracks.length; i++) {
+          const docTop = chapterTracks[i].offsetTop;
+          const relTop = docTop - smoothScrollY;
+          progresses.push(clamp((startY - relTop) / span, 0, 1));
+        }
+
+        for (let i = 0; i < stages.length; i++) {
+          const stage = stages[i];
+          const pIn = progresses[i];
+          const pNext = i + 1 < progresses.length ? progresses[i + 1] : 0;
+
+          if (i === 0) {
+            const scale = 1 - pNext * 0.048;
+            const ty = -pNext * 14;
+            stage.style.visibility = 'visible';
+            stage.style.transform = `translate3d(0, ${ty}px, 0) scale(${scale})`;
+            stage.style.filter = pNext > 0.002 ? `brightness(${1 - pNext * 0.07})` : 'none';
+            stage.style.borderRadius = '0px';
+            stage.style.boxShadow = 'none';
+            stage.style.pointerEvents = pNext > 0.5 ? 'none' : 'auto';
+          } else if (pIn <= 0.001) {
+            stage.style.visibility = 'hidden';
+            stage.style.transform = 'translate3d(0, 102%, 0)';
+            stage.style.filter = 'none';
+            stage.style.borderRadius = '36px 36px 0 0';
+            stage.style.boxShadow = 'none';
+            stage.style.pointerEvents = 'none';
+          } else {
+            stage.style.visibility = 'visible';
+            if (pIn < 0.999) {
+              const slideY = (1 - pIn) * 100;
+              const corner = Math.round(36 * (1 - Math.pow(pIn, 6)));
+              const shadowAlpha = (0.18 * Math.sin(pIn * Math.PI)).toFixed(3);
+              stage.style.transform = `translate3d(0, ${slideY}%, 0)`;
+              stage.style.borderRadius = `${corner}px ${corner}px 0 0`;
+              stage.style.boxShadow = `0 -16px 40px rgba(0, 0, 0, ${shadowAlpha})`;
+              stage.style.filter = 'none';
+              stage.style.pointerEvents = 'none';
+            } else {
+              const scale = 1 - pNext * 0.048;
+              const ty = -pNext * 14;
+              stage.style.transform = `translate3d(0, ${ty}px, 0) scale(${scale})`;
+              stage.style.borderRadius = '0px';
+              stage.style.boxShadow = 'none';
+              stage.style.filter = pNext > 0.002 ? `brightness(${1 - pNext * 0.07})` : 'none';
+              stage.style.pointerEvents = pNext > 0.5 ? 'none' : 'auto';
+            }
+          }
+        }
+
+        // 3. Intra-chapter sticky dwell: scroll cycles through the 3 right-side tabs
+        if (window.innerWidth > 1080) {
+          for (let i = 0; i < chapterTracks.length; i++) {
+            const track = chapterTracks[i];
+            const row = chapters[i];
+            const items = chapterFeatureItems[i];
+            const count = items.length;
+            if (!count) continue;
+
+            const dwellStart = track.offsetTop - stickyTop;
+            const dwellSpan = Math.max(1, track.offsetHeight - row.offsetHeight);
+            const rawP = clamp((smoothScrollY - dwellStart) / dwellSpan, 0, 1);
+
+            const targetTab = Math.min(count - 1, Math.floor(rawP * count));
+            if (programmaticTargetY === null) {
+              activateChapterTab(i, targetTab);
+            }
+
+            // Update subtle bottom progress bar on active tab
+            const segSize = 1 / count;
+            const segP = clamp((rawP - targetTab * segSize) / segSize, 0, 1);
+            const activeTab = programmaticTargetY === null ? targetTab : currentTabByChapter[i];
+            if (items[activeTab]) {
+              items[activeTab].style.setProperty('--tab-p', segP.toFixed(3));
+            }
+          }
+        }
+
+        // 4. Landscape Interactive Classroom scroll-driven tab cycling
+        if (typeof updateLandscapeScroll === 'function') {
+          updateLandscapeScroll(smoothScrollY, vh);
+        }
+
+        // 5. Update nav indicator & active chapter pill
+        const ch0Top = chapterTracks[0].offsetTop - smoothScrollY;
+        const classroomTop = classroomSection.offsetTop - smoothScrollY;
+
+        if (ch0Top > vh * 0.62) {
+          navIndicator.textContent = '概览';
+          chapters.forEach((c) => c.classList.remove('is-active'));
+          activeChapterIdx = -1;
+        } else if (classroomTop < vh * 0.55) {
+          navIndicator.textContent = '05 互动教室';
+          chapters.forEach((c) => c.classList.remove('is-active'));
+          activeChapterIdx = 4;
+        } else {
+          let domIdx = 0;
+          for (let i = 1; i < progresses.length; i++) {
+            if (progresses[i] >= 0.5) domIdx = i;
+          }
+          if (domIdx !== activeChapterIdx) {
+            activeChapterIdx = domIdx;
+            chapters.forEach((c, idx) => c.classList.toggle('is-active', idx === domIdx));
+            navIndicator.textContent = chapters[domIdx].dataset.chapterLabel;
+            showScrollHintForStage(stages[domIdx]);
+          }
+        }
+      }
+
+      function scheduleRender() {
+        targetScrollY = window.scrollY;
+        if (!rafId) {
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleRender, { passive: true });
+      window.addEventListener('resize', () => {
+        syncMasterPhoneTop();
+        scheduleRender();
+      }, { passive: true });
+      window.addEventListener('load', () => {
+        syncMasterPhoneTop();
+        renderFrame();
+      });
+
+      syncMasterPhoneTop();
+      requestAnimationFrame(renderFrame);
+
+      // Clicking any right-side tab button scrolls smoothly to that tab's dwell zone (and syncs mobile)
+      chapters.forEach((chapter, chapterIdx) => {
+        const items = chapterFeatureItems[chapterIdx];
+        const stageEl = stages[chapterIdx];
+        const mobileImg = chapter.querySelector('.mobile-phone-slot img');
+
+        items.forEach((item, tabIdx) => {
+          item.addEventListener('click', () => {
+            if (window.innerWidth > 1080) {
+              const vh = window.innerHeight || 800;
+              const stickyTop = getStickyTop(vh);
+              const track = chapterTracks[chapterIdx];
+              const dwellStart = track.offsetTop - stickyTop;
+              const dwellSpan = Math.max(1, track.offsetHeight - chapter.offsetHeight);
+              const targetY = dwellStart + dwellSpan * ((tabIdx + 0.18) / items.length);
+              activateChapterTab(chapterIdx, tabIdx);
+              smoothScrollToY(targetY);
+            } else {
+              items.forEach((btn) => btn.classList.remove('selected'));
+              item.classList.add('selected');
+              const targetKey = item.dataset.targetScreen;
+              if (mobileImg && stageEl) {
+                const sourceImg = stageEl.querySelector(`.sub-screen[data-screen="${targetKey}"] img`);
+                if (sourceImg) mobileImg.src = sourceImg.getAttribute('src');
+              }
+            }
+          });
+        });
+      });
+
+      /*
+       * Landscape Interactive Classroom Tabs (scroll-driven sticky dwell + click sync)
+       */
+      const landscapeSectionEl = document.querySelector('.landscape-section');
+      const landscapeTabs = Array.from(document.querySelectorAll('.landscape-tab'));
+      const landscapeSlides = Array.from(document.querySelectorAll('.landscape-slide'));
+      const landscapeCaption = document.getElementById('landscapeCaption');
+      let currentLandscapeIdx = 0;
+      let landscapeAnimTimer = null;
+      let landscapeRafAnim = null;
+
+      function activateLandscapeSlide(nextIdx) {
+        if (!landscapeSlides[nextIdx]) return;
+        if (nextIdx === currentLandscapeIdx) {
+          landscapeSlides.forEach((s, idx) => {
+            s.classList.remove('is-entering', 'is-leaving');
+            s.classList.toggle('is-current', idx === nextIdx);
+            s.style.cssText = '';
+          });
+          return;
+        }
+
+        if (landscapeAnimTimer) {
+          clearTimeout(landscapeAnimTimer);
+          landscapeAnimTimer = null;
+        }
+        if (landscapeRafAnim) {
+          cancelAnimationFrame(landscapeRafAnim);
+          landscapeRafAnim = null;
+        }
+
+        landscapeTabs.forEach((t, idx) => {
+          const active = idx === nextIdx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+          if (!active) t.style.setProperty('--tab-p', '0');
+        });
+
+        const prevSlide = landscapeSlides[currentLandscapeIdx];
+        const nextSlide = landscapeSlides[nextIdx];
+        currentLandscapeIdx = nextIdx;
+
+        if (nextSlide.dataset.caption) {
+          landscapeCaption.textContent = nextSlide.dataset.caption;
+        }
+
+        landscapeSlides.forEach((s) => {
+          if (s !== prevSlide && s !== nextSlide) {
+            s.classList.remove('is-current', 'is-entering', 'is-leaving');
+            s.style.cssText = '';
+          }
+        });
+
+        nextSlide.classList.remove('is-leaving', 'is-current', 'is-entering');
+        nextSlide.style.transition = 'none';
+        nextSlide.style.transform = 'translate3d(0, 102%, 0)';
+        nextSlide.style.borderRadius = '28px 28px 0 0';
+        nextSlide.style.boxShadow = '0 -16px 40px rgba(0, 0, 0, 0.35)';
+        nextSlide.style.visibility = 'visible';
+
+        void nextSlide.offsetHeight;
+
+        nextSlide.style.transition = '';
+        nextSlide.classList.add('is-entering');
+        if (prevSlide) {
+          prevSlide.classList.remove('is-current');
+          prevSlide.classList.add('is-leaving');
+        }
+
+        landscapeRafAnim = requestAnimationFrame(() => {
+          landscapeRafAnim = null;
+          nextSlide.style.transform = 'translate3d(0, 0, 0)';
+          nextSlide.style.borderRadius = '0px';
+          nextSlide.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+        });
+
+        landscapeAnimTimer = setTimeout(() => {
+          landscapeAnimTimer = null;
+          landscapeSlides.forEach((s) => {
+            s.classList.remove('is-entering', 'is-leaving');
+            s.classList.toggle('is-current', s === nextSlide);
+            s.style.cssText = '';
+          });
+        }, 540);
+      }
+
+      function updateLandscapeScroll(scrollY, vh) {
+        if (window.innerWidth <= 1080 || !classroomSection || !landscapeSectionEl) return;
+        const count = landscapeTabs.length;
+        if (!count) return;
+        const sectionH = landscapeSectionEl.offsetHeight || 620;
+        const stickyTop = Math.max(76, vh * 0.5 - sectionH * 0.5 + 14);
+        const dwellStart = classroomSection.offsetTop - stickyTop;
+        const dwellSpan = Math.max(1, classroomSection.offsetHeight - sectionH);
+        const rawP = clamp((scrollY - dwellStart) / dwellSpan, 0, 1);
+
+        const targetIdx = Math.min(count - 1, Math.floor(rawP * count));
+        if (programmaticTargetY === null) {
+          activateLandscapeSlide(targetIdx);
+        }
+
+        const segSize = 1 / count;
+        const segP = clamp((rawP - targetIdx * segSize) / segSize, 0, 1);
+        const activeTabIdx = programmaticTargetY === null ? targetIdx : currentLandscapeIdx;
+        if (landscapeTabs[activeTabIdx]) {
+          landscapeTabs[activeTabIdx].style.setProperty('--tab-p', segP.toFixed(3));
+        }
+      }
+
+      landscapeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const nextIdx = Number(tab.dataset.slide);
+          activateLandscapeSlide(nextIdx);
+          if (window.innerWidth > 1080 && classroomSection && landscapeSectionEl) {
+            const vh = window.innerHeight || 800;
+            const sectionH = landscapeSectionEl.offsetHeight || 620;
+            const stickyTop = Math.max(76, vh * 0.5 - sectionH * 0.5 + 14);
+            const dwellStart = classroomSection.offsetTop - stickyTop;
+            const dwellSpan = Math.max(1, classroomSection.offsetHeight - sectionH);
+            const targetY = dwellStart + dwellSpan * ((nextIdx + 0.18) / landscapeTabs.length);
+            smoothScrollToY(targetY);
+          }
+        });
+      });
+
+      // Floating Nav Dropdown
+      const toggleMenuBtn = document.getElementById('toggleMenuBtn');
+      const navDropdown = document.getElementById('navDropdown');
+
+      toggleMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navDropdown.classList.toggle('open');
+      });
+
+      navDropdown.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => navDropdown.classList.remove('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navDropdown.contains(e.target) && e.target !== toggleMenuBtn) {
+          navDropdown.classList.remove('open');
+        }
+      });
+
+      // Floating bottom-right back-to-top button
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      function updateScrollTopVisibility() {
+        if (!scrollTopBtn) return;
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+      }
+
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+          navDropdown.classList.remove('open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+        updateScrollTopVisibility();
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          navDropdown.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

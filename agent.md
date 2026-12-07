@@ -66,10 +66,11 @@ assets/
 
 ### 作品页（works.html）
 
-- 14 张卡片（4 列，前 2 灰块占位 + 12 真实案例），卡片图区 4:3（`--card-img:270px`）。
+- 14 张卡片（4 列，前 1 灰块占位 + 13 真实案例/演示），卡片图区 4:3（`--card-img:270px`）。
+- 「智学小程序」卡片：跳转交互演示 `assets/works/智学小程序/index.html`（同标签页），从第 2 位「LinkWall AI」占位卡替换而来并移到第 5 位，封面 `assets/works/智学小程序/cover.jpg`（演示页首屏截图裁 16:9），悬停提示「进入演示」；`data-cat="app 0to1"`，标签「移动应用 / 互动教学」。演示目录由 `/Users/vanci/Documents/Personal/LinkWall/智学小程序` 复制（排除 `.DS_Store`，约 49MB，含 5 组设计稿 PNG 与演示视频 `Default/1894x1080.mp4`），17 处本地资源引用全部有效。
 - 「LinkWall OS」卡片：直接跳转完整交互演示 `assets/works/LinkWall OS/index.html`（同标签页），封面 `assets/design-mode-home.jpg`、悬停提示「进入演示」。演示由 `/Users/vanci/Documents/Personal/LinkWall/LinkWallOS/DEMO/LinkWall OS` 复制而来（排除 `.git`/`.DS_Store`，约 195MB，含演示视频），资源引用 41 处全部有效。演示顶栏左侧为「返回」按钮（`../../../works.html`）+ logo 同组靠左（logo 在返回按钮右侧；≥1280px 时该组 `margin-left:-43px`，按钮左边缘约距页面左侧 21px，窄屏仍为 -12px），中间导航绝对居中；≤1200px 收紧间距/字号，≤1100px 与 ≤820px 逐级隐藏末尾导航项避免与 logo 重叠（参考教学中心详情页返回按钮样式）。
 - 演示首屏底层新增 React Bits `<GradientASCII />` 的原生 JS/WebGL2 移植：脚本 `assets/works/LinkWall OS/gradient-ascii.js`，容器 `#hero-gradient-ascii` 为 `.hero` 第一个子元素、`z-index:0`、`opacity:.1`，位于 `.hero-orb`（z-index:0，DOM 在后）与所有文案/三联屏之下。保留 FIELD/HALO/BLUR/COMPOSITE 四套 shader、字形图集、鼠标拖尾与点击 wave 交互；参数为官方默认（colors 四色 / horizon / `cellSize:18` / `density:.8`），仅 `intro:false` 保证首帧可见。脚本必须与 `index.html` 同目录，引用写 `gradient-ascii.js`（不要写成 `assets/gradient-ascii.js`，会 404）。
-- 筛选分类 9 档，按钮顺序：`all` 全部(14) / `0to1` 0-1项目(3) / `rebuild` 重构项目(2) / `b` B端系统(5，含多端互动教学项目) / `app` 移动应用(3) / `brand` 品牌视觉(2) / `assistant` 个人助理(1，LinkWall AI) / `print` 画册物料(2，卓智智慧教室 + 微信宣传长图) / `illust` 插画3D(1，其他作品合集)。新标签是「项目阶段」维度，`assets/pages.js` 筛选已支持卡片 `data-cat` 用空格分隔多个分类：`0to1` 为 LinkWall OS / LinkWall AI / 多端互动教学项目，`rebuild` 为教学中心重构 / 智课堂桌面端重构；每张卡片有真实副标题 + 2 个标签。
+- 筛选分类 9 档，按钮顺序：`all` 全部(14) / `0to1` 0-1项目(3) / `rebuild` 重构项目(2) / `b` B端系统(5，含多端互动教学项目) / `app` 移动应用(4，含智学小程序) / `brand` 品牌视觉(2) / `assistant` 个人助理(0，LinkWall AI 占位卡已被智学小程序替换) / `print` 画册物料(2，卓智智慧教室 + 微信宣传长图) / `illust` 插画3D(1，其他作品合集)。新标签是「项目阶段」维度，`assets/pages.js` 筛选已支持卡片 `data-cat` 用空格分隔多个分类：`0to1` 为 LinkWall OS / 智学小程序 / 多端互动教学项目，`rebuild` 为教学中心重构 / 智课堂桌面端重构；每张卡片有真实副标题 + 2 个标签。
 - 案例弹窗：PDF 案例、拼接长图、图片浏览器（智课堂 40 张 PNG 按自然序）等交互。
 - 「卓智智慧教室整体解决方案」卡片：画册物料分类，弹窗内 23 张画册样机图（`assets/works/卓智智慧教室整体解决方案/`），位于「智课堂桌面端重构」之前。
 - 「微信宣传长图」卡片：画册物料分类，位于「其他作品合集」前；弹窗内 12 张图（`assets/works/微信宣传长图/`）用 `.case-scroll--pair` 双列瀑布流排布，列内图间距 18px、四周留白 18px 22px 22px（移动端 12px/16px）。资源按 A/B 分组命名：**A 组在左列（A01→A06，含 A03-A06 节日海报）、B 组在右列（B01→B06，按序）**；封面用 B01。旧编号路径引用已全部替换。
