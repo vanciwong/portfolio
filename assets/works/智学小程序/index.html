@@ -42,6 +42,42 @@
       overflow-x: clip;
     }
 
+    /* 返回作品集：左上角固定，与胶囊导航同款风格 */
+    .page-back {
+      position: fixed;
+      top: 18px;
+      left: 16px;
+      z-index: 130;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+    .page-back:hover {
+      background: rgba(152, 152, 158, 0.86);
+      transform: translateY(-1px);
+    }
+    .page-back svg { width: 14px; height: 14px; display: block; }
+    @media (max-width: 640px) {
+      .page-back { width: 46px; padding: 0; }
+      .page-back span { display: none; }
+    }
+
     /* ================= Floating Halden Pill Navbar ================= */
     .floating-nav-wrap {
       position: fixed;
@@ -1228,6 +1264,12 @@
   </style>
 </head>
 <body>
+
+  <!-- 返回作品集目录 -->
+  <a href="../../../works.html" class="page-back" aria-label="返回作品集目录">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    <span>返回</span>
+  </a>
 
   <!-- Floating Halden-style Pill Header -->
   <div class="floating-nav-wrap">
