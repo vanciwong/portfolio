@@ -302,7 +302,7 @@
     50%{transform:translate3d(0,calc(-8 * var(--u)),0);}
   }
 
-  /* ===== 精选项目 ===== */
+  /* ===== 精选项目（React Bits ChromaGrid · Light 主题 6 卡片聚光灯网格） ===== */
   .works{background:var(--paper);color:#28282A;padding:calc(96 * var(--u)) calc(200 * var(--u));}
   .works-head{display:flex;justify-content:space-between;align-items:flex-start;}
   .works-head .eyebrow{color:#6B6B6B;letter-spacing:calc(3 * var(--u));}
@@ -313,28 +313,123 @@
   .works-head .works-link{padding-top:calc(123 * var(--u));}
   .works-link .row{display:flex;align-items:center;gap:calc(8 * var(--u));}
   .works-link .underline{height:1px;background:#28282A;}
-  .works-main{display:flex;gap:calc(56 * var(--u));margin-top:calc(48 * var(--u));}
-  .works-main .cover{width:calc(960 * var(--u));aspect-ratio:4/3;height:auto;object-fit:cover;flex:none;}
-  .works-main .case-info{align-self:center;width:calc(504 * var(--u));}
-  .case-meta{font-size:calc(12 * var(--u));letter-spacing:calc(2.4 * var(--u));color:#6B6B6B;}
-  .case-title{font-size:calc(54 * var(--u));font-weight:700;line-height:1.2;margin-top:calc(26 * var(--u));color:#28282A;}
-  .case-desc{font-size:calc(17 * var(--u));line-height:1.85;color:#6B6B6B;margin-top:calc(27 * var(--u));}
-  .tags{display:flex;gap:calc(10 * var(--u));flex-wrap:wrap;margin-top:calc(26 * var(--u));}
-  .tag{font-size:calc(12 * var(--u));color:#28282A;border:1px solid #D5D5CF;padding:calc(8 * var(--u)) calc(14 * var(--u));}
-  .case-link{display:inline-flex;align-items:center;gap:calc(10 * var(--u));margin-top:calc(26 * var(--u));font-size:calc(15 * var(--u));font-weight:500;color:#28282A;}
-  .case-link .arrow{color:var(--red);}
-  .works-sub{display:flex;gap:calc(56 * var(--u));margin-top:calc(48 * var(--u));}
-  .subcase{width:calc(732 * var(--u));}
-  .subcase .cover{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;}
-  .subcase .meta{display:flex;justify-content:space-between;align-items:center;margin-top:calc(22 * var(--u));font-size:calc(12 * var(--u));letter-spacing:calc(2 * var(--u));}
-  .subcase .num{color:var(--red);}
-  .subcase .cat{font-size:calc(11 * var(--u));color:#6B6B6B;}
-  .subcase h3{font-size:calc(32 * var(--u));font-weight:700;margin-top:calc(22 * var(--u));line-height:1.2;color:#28282A;}
-  .subcase .desc{font-size:calc(15 * var(--u));line-height:1.8;color:#6B6B6B;margin-top:calc(22 * var(--u));}
-  .subcase .tags{margin-top:calc(22 * var(--u));gap:calc(8 * var(--u));}
-  .subcase .tag{font-size:calc(11 * var(--u));padding:calc(7 * var(--u)) calc(12 * var(--u));}
-  .subcase .case-link{margin-top:calc(21 * var(--u));}
-  .cover-wrap{overflow:hidden;}
+  .chroma-grid{
+    --chroma-x:-9999px;
+    --chroma-y:-9999px;
+    --chroma-power:0;
+    --chroma-frame:rgba(240,240,243,.8);
+    --chroma-frame-edge:rgba(24,24,27,.07);
+    --chroma-frame-highlight:rgba(255,255,255,.95);
+    --chroma-frame-shadow:0 22px 44px -22px rgba(24,24,27,.3),0 6px 16px -10px rgba(24,24,27,.16);
+    --chroma-tile:linear-gradient(180deg,#ffffff 0%,#f6f6f8 100%);
+    --chroma-tile-edge:rgba(24,24,27,.08);
+    --chroma-tile-highlight:rgba(255,255,255,1);
+    --chroma-tile-shadow:0 4px 10px -5px rgba(24,24,27,.25);
+    --chroma-media-edge:rgba(24,24,27,.06);
+    --chroma-well:rgba(24,24,27,.05);
+    --chroma-ink:#27272a;
+    --chroma-muted:rgba(39,39,42,.55);
+    --chroma-hover:brightness(.97);
+    --chroma-press:brightness(.92);
+    --chroma-cols:3;
+    --chroma-min:calc(240 * var(--u));
+    --chroma-gap:calc(18 * var(--u));
+    --chroma-r:calc(260 * var(--u));
+    --chroma-gray:1;
+    --chroma-dim:.12;
+    --chroma-glow:.5;
+    --chroma-border:1;
+    --chroma-fade:.6s;
+    --chroma-ratio:4 / 3;
+    --chroma-radius:calc(22 * var(--u));
+    position:relative;
+    width:100%;
+    margin-top:calc(48 * var(--u));
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chroma-grid-inner{
+    display:grid;
+    gap:var(--chroma-gap);
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--chroma-min),calc((100% - (var(--chroma-cols) - 1) * var(--chroma-gap)) / var(--chroma-cols)))),1fr));
+  }
+  .chroma-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:calc(12 * var(--u));
+    min-width:0;
+    padding:calc(10 * var(--u));
+    box-sizing:border-box;
+    border-radius:var(--chroma-radius);
+    background:var(--chroma-tile);
+    box-shadow:var(--chroma-tile-shadow);
+    color:var(--chroma-ink);
+    text-decoration:none;
+    overflow:hidden;
+    isolation:isolate;
+    transition:filter .25s ease;
+  }
+  .chroma-card:hover{filter:var(--chroma-hover);}
+  a.chroma-card:active{filter:var(--chroma-press);}
+  a.chroma-card:focus-visible{outline:2px solid var(--chroma-ink);outline-offset:2px;}
+  .chroma-wash,.chroma-color,.chroma-card-glow{
+    -webkit-mask-image:radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)),var(--chroma-stops));
+    mask-image:radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)),var(--chroma-stops));
+  }
+  .chroma-wash{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(130% 70% at 50% 100%,var(--chroma-accent),transparent 72%);
+    opacity:calc(var(--chroma-glow) * var(--chroma-power) * .45);
+  }
+  .chroma-media{
+    position:relative;z-index:1;
+    aspect-ratio:var(--chroma-ratio);
+    border-radius:max(0px,calc(var(--chroma-radius) - 10 * var(--u)));
+    overflow:hidden;
+    background:var(--chroma-well);
+  }
+  .chroma-media img{
+    position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
+    user-select:none;-webkit-user-drag:none;
+  }
+  .chroma-mono{filter:grayscale(var(--chroma-gray)) brightness(calc(1 - var(--chroma-dim)));}
+  .chroma-color{opacity:var(--chroma-power);}
+  .chroma-media-rim{
+    position:absolute;inset:0;border-radius:inherit;
+    box-shadow:inset 0 0 0 1px var(--chroma-media-edge);
+    pointer-events:none;
+  }
+  .chroma-info{
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;gap:calc(4 * var(--u));
+    min-width:0;padding:calc(2 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u));
+  }
+  .chroma-title{
+    overflow:hidden;font-size:calc(18 * var(--u));font-weight:700;line-height:1.3;
+    letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap;color:var(--chroma-ink);
+  }
+  .chroma-subtitle{
+    overflow:hidden;font-size:calc(13 * var(--u));line-height:1.4;
+    color:var(--chroma-muted);text-overflow:ellipsis;white-space:nowrap;
+  }
+  .chroma-card-rim,.chroma-card-glow{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;}
+  .chroma-card-rim{box-shadow:inset 0 0 0 1.5px var(--chroma-tile-edge),inset 0 1px 0 var(--chroma-tile-highlight);}
+  .chroma-card-glow{
+    box-shadow:inset 0 0 0 1.5px var(--chroma-accent),inset 0 0 18px -6px var(--chroma-accent);
+    opacity:calc(var(--chroma-border) * var(--chroma-power));
+  }
+  .chroma-grid[data-reveal='card'] .chroma-wash,
+  .chroma-grid[data-reveal='card'] .chroma-color,
+  .chroma-grid[data-reveal='card'] .chroma-card-glow{
+    -webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity var(--chroma-fade) ease;
+  }
+  .chroma-grid[data-reveal='card'] .chroma-card:hover .chroma-wash{opacity:calc(var(--chroma-glow) * .45);transition-duration:.3s;}
+  .chroma-grid[data-reveal='card'] .chroma-card:hover .chroma-color{opacity:1;transition-duration:.3s;}
+  .chroma-grid[data-reveal='card'] .chroma-card:hover .chroma-card-glow{opacity:var(--chroma-border);transition-duration:.3s;}
+  @media (hover:none) and (pointer:coarse){
+    .chroma-color{opacity:1;-webkit-mask-image:none;mask-image:none;}
+  }
 
   /* ===== 设计工作流 ===== */
   /* 工作流不再 pin：去掉 40vh 的 sticky 固定行程，模块随页面连续下滑 */
@@ -544,15 +639,12 @@
     .works-head h2{margin-top:16px;gap:10px;}
     .works-head .works-link{padding-top:0;}
     .works-desc{font-size:13px;line-height:1.8;}
-    .works-main{flex-direction:column;gap:20px;margin-top:32px;}
-    .works-main .cover{width:100%;aspect-ratio:4/3;height:auto;}
-    .works-main .case-info{width:100%;}
-    .case-title{font-size:30px;margin-top:16px;}
-    .case-desc{font-size:15px;margin-top:14px;}
-    .works-sub{flex-direction:column;gap:40px;margin-top:40px;}
-    .subcase{width:100%;}
-    .subcase .cover{aspect-ratio:4/3;height:auto;}
-    .subcase h3{font-size:24px;}
+    .chroma-grid{--chroma-cols:2;--chroma-min:180px;--chroma-gap:14px;--chroma-r:220px;--chroma-radius:18px;margin-top:32px;}
+    .chroma-card{gap:10px;padding:8px;}
+    .chroma-media{border-radius:10px;}
+    .chroma-info{padding:2px 6px 4px;gap:2px;}
+    .chroma-title{font-size:15px;}
+    .chroma-subtitle{font-size:12px;}
     .method-head{flex-direction:column;align-items:flex-start;gap:52px;}
     .method-title{font-size:34px;}
     .method-head .works-link{padding-top:0;}
@@ -630,11 +722,11 @@
     .works,.method,.concept{padding:40px 16px;}
     .h2,.method-title,.concept-title,.about h2{font-size:30px;}
     .concept-title .red{font-size:22px;}
-    .works-main .cover{aspect-ratio:4/3;height:auto;}
-    .subcase .cover{aspect-ratio:4/3;height:auto;}
-    .case-title{font-size:26px;}
-    .case-desc{font-size:14px;}
-    .works-sub{gap:32px;}
+    .chroma-grid{--chroma-cols:1;--chroma-min:100%;--chroma-gap:14px;--chroma-radius:18px;margin-top:24px;}
+    .chroma-card{gap:10px;padding:8px;}
+    .chroma-media{border-radius:10px;}
+    .chroma-title{font-size:15px;}
+    .chroma-subtitle{font-size:12px;}
     .steps{gap:12px;}
     .step-face{padding:18px;gap:14px;}
     .step-back{gap:10px;}
@@ -663,8 +755,6 @@
           以下为对本断点上半部分已有尺寸的覆盖，>600px 仍走原值 */
     .hero{min-height:0;padding:120px 24px 36px;}
     .hero-side .row .resume-sep{display:inline;}
-    .works-main .cover{aspect-ratio:4/3;height:auto;}
-    .subcase .cover{aspect-ratio:4/3;height:auto;}
     .steps{gap:10px;}
     .step-face{padding:14px;gap:10px;}
     .step-front .flip-title{font-size:30px;}
@@ -751,9 +841,8 @@
     .works,.method,.concept{padding:64px 32px;}
     .h2,.method-title,.concept-title,.about h2{font-size:46px;}
     .concept-title .red{font-size:34px;}
-    .works-main .cover{aspect-ratio:4/3;height:auto;}
-    .works-sub{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-    .subcase .cover{aspect-ratio:4/3;height:auto;}
+    .chroma-grid{--chroma-cols:2;--chroma-min:220px;--chroma-gap:14px;--chroma-r:240px;--chroma-radius:20px;margin-top:36px;}
+    .chroma-media{border-radius:12px;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;}
     .step{min-height:0;}
     .step-face{padding:22px;gap:18px;}
@@ -862,15 +951,11 @@
     .works-head .works-link{padding-top:72px;}
     .method-head .works-link{padding-top:0;}
     .works-desc{font-size:14px;max-width:420px;}
-    .works-main{gap:36px;margin-top:40px;}
-    .works-main .cover{flex:0 0 54%;width:54%;height:auto;aspect-ratio:4/3;}
-    .works-main .case-info{width:auto;flex:1;}
-    .case-title{font-size:38px;margin-top:20px;}
-    .case-desc{font-size:15px;margin-top:18px;}
-    .works-sub{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;}
-    .subcase{width:100%;}
-    .subcase .cover{height:auto;aspect-ratio:4/3;}
-    .subcase h3{font-size:26px;}
+    .chroma-grid{--chroma-cols:3;--chroma-min:220px;--chroma-gap:14px;--chroma-r:260px;--chroma-radius:20px;margin-top:40px;}
+    .chroma-card{gap:10px;padding:8px;}
+    .chroma-media{border-radius:12px;}
+    .chroma-title{font-size:16px;}
+    .chroma-subtitle{font-size:13px;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px;}
     .step{min-height:0;}
     .step-face{padding:24px;gap:22px;}
@@ -935,7 +1020,7 @@
     *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
     .pin{height:auto !important;}
     .stage{position:static;height:auto;overflow:visible;}
-    .hero-copy,.hero-inner,.hero-flow,.method-title,.about h2,.about-inner,.about-bg,.footer-title,.cover-wrap img{transform:none !important;}
+    .hero-copy,.hero-inner,.hero-flow,.method-title,.about h2,.about-inner,.about-bg,.footer-title{transform:none !important;}
     .hero-flow-inner{animation:none !important;}
     .hero-ring{transform:none !important;}
     .hero-late{opacity:1 !important;transform:none !important;}
@@ -1044,34 +1129,98 @@
     <a class="works-link" href="works.html"><span class="row">ALL PROJECTS 全部作品 <span style="color:var(--red)">›</span></span><span class="underline"></span></a>
   </div>
 
-  <div class="works-main">
-    <div class="cover-wrap reveal" data-enter="1.045" data-no-fade="1"><img class="cover" src="assets/cover-linkwall.jpg" alt="LinkWall OS 项目封面"></div>
-    <div class="case-info">
-      <div class="case-meta">B-END · UX · 2025</div>
-      <h3 class="case-title">LinkWall OS</h3>
-      <p class="case-desc">面向 B 端的复杂业务系统，梳理信息架构与权限流程，沉淀可复用组件规范</p>
-      <div class="tags"><span class="tag">B端体验</span><span class="tag">信息架构</span></div>
-      <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
-    </div>
-  </div>
+  <div class="chroma-grid" id="worksChromaGrid" data-reveal="spotlight">
+    <div class="chroma-grid-inner">
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#18d2e0;--chroma-tile:linear-gradient(180deg,#0c262d 0%,#061418 100%);--chroma-tile-edge:rgba(24,210,224,.34);--chroma-tile-highlight:rgba(128,243,252,.22);--chroma-tile-shadow:0 10px 26px -12px rgba(4,16,20,.65);--chroma-media-edge:rgba(24,210,224,.24);--chroma-ink:#eefbfc;--chroma-muted:rgba(205,241,245,.72);--chroma-hover:brightness(1.08);--chroma-press:brightness(.94);" href="assets/works/LinkWall%20OS/index.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/cover-linkwall.jpg" alt="LinkWall OS 项目封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/cover-linkwall.jpg" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">LinkWall OS</span>
+          <span class="chroma-subtitle">B-END · 多屏协同大屏操作系统 · 2025</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
 
-  <div class="works-sub">
-    <article class="subcase">
-      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-teaching.jpg" alt="教学中心重构项目封面"></div>
-      <div class="meta"><span class="num">02</span><span class="cat">WEB · REBUILD</span></div>
-      <h3>教学中心重构</h3>
-      <p class="desc">教学中心 Web 端体验升级，重构信息架构与学习路径，统一视觉语言</p>
-      <div class="tags"><span class="tag">体验重构</span><span class="tag">Web 端</span></div>
-      <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
-    </article>
-    <article class="subcase">
-      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-multi.jpg" alt="多端互动教学项目封面"></div>
-      <div class="meta"><span class="num">03</span><span class="cat">MULTI-END · 2025</span></div>
-      <h3>多端互动教学项目</h3>
-      <p class="desc">覆盖 Web、Pad 与移动端，设计跨终端一致的教学互动体验</p>
-      <div class="tags"><span class="tag">多端适配</span><span class="tag">互动教学</span></div>
-      <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
-    </article>
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#2dbbff;--chroma-tile:linear-gradient(180deg,#125bc4 0%,#0a387d 100%);--chroma-tile-edge:rgba(45,187,255,.4);--chroma-tile-highlight:rgba(165,228,255,.32);--chroma-tile-shadow:0 10px 26px -12px rgba(8,40,94,.55);--chroma-media-edge:rgba(140,218,255,.28);--chroma-ink:#f2f8ff;--chroma-muted:rgba(216,236,255,.76);--chroma-hover:brightness(1.08);--chroma-press:brightness(.94);" href="assets/works/work-teaching-center/index.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/cover-teaching.jpg" alt="教学中心重构项目封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/cover-teaching.jpg" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">教学中心重构</span>
+          <span class="chroma-subtitle">WEB · 体验升级与信息架构重构</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
+
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#0f96a6;--chroma-tile:linear-gradient(180deg,#f5fafb 0%,#e4eff2 100%);--chroma-tile-edge:rgba(15,150,166,.26);--chroma-tile-highlight:rgba(255,255,255,.95);--chroma-tile-shadow:0 8px 20px -10px rgba(15,72,82,.22);--chroma-media-edge:rgba(15,150,166,.16);--chroma-ink:#132b30;--chroma-muted:rgba(19,43,48,.66);--chroma-hover:brightness(.98);--chroma-press:brightness(.94);" href="assets/works/%E5%A4%9A%E7%AB%AF%E4%BA%92%E5%8A%A8%E6%95%99%E5%AD%A6%E9%A1%B9%E7%9B%AE/index.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/cover-multi.jpg" alt="多端互动教学项目封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/cover-multi.jpg" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">多端互动教学项目</span>
+          <span class="chroma-subtitle">MULTI-END · 跨终端一致教学互动 · 2025</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
+
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#0e94a8;--chroma-tile:linear-gradient(180deg,#f8fbfc 0%,#e9f0f2 100%);--chroma-tile-edge:rgba(14,148,168,.24);--chroma-tile-highlight:rgba(255,255,255,.95);--chroma-tile-shadow:0 8px 20px -10px rgba(18,52,62,.2);--chroma-media-edge:rgba(14,148,168,.15);--chroma-ink:#17292e;--chroma-muted:rgba(23,41,46,.65);--chroma-hover:brightness(.98);--chroma-press:brightness(.94);" href="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/index.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/cover.jpg" alt="智学小程序项目封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/cover.jpg" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">智学小程序</span>
+          <span class="chroma-subtitle">MINI-PROGRAM · 课表复盘与横屏互动教室</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
+
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#098c9d;--chroma-tile:linear-gradient(180deg,#f0f8f9 0%,#dceef1 100%);--chroma-tile-edge:rgba(9,140,157,.28);--chroma-tile-highlight:rgba(255,255,255,.95);--chroma-tile-shadow:0 8px 20px -10px rgba(9,74,84,.22);--chroma-media-edge:rgba(9,140,157,.18);--chroma-ink:#102b2f;--chroma-muted:rgba(16,43,47,.66);--chroma-hover:brightness(.98);--chroma-press:brightness(.94);" href="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/index.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/cover.jpg" alt="LinkWall 设计规范封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/cover.jpg" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">LinkWall 设计规范</span>
+          <span class="chroma-subtitle">DESIGN SYSTEM · UI Kit 与组件基线</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
+
+      <a class="chroma-card" data-chroma-area="" style="--chroma-accent:#52c41a;--chroma-tile:linear-gradient(180deg,#262a26 0%,#161816 100%);--chroma-tile-edge:rgba(82,196,26,.34);--chroma-tile-highlight:rgba(155,236,112,.2);--chroma-tile-shadow:0 10px 26px -12px rgba(10,14,10,.65);--chroma-media-edge:rgba(82,196,26,.22);--chroma-ink:#f2f7f1;--chroma-muted:rgba(220,235,218,.72);--chroma-hover:brightness(1.08);--chroma-press:brightness(.94);" href="works.html">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          <img class="chroma-mono" src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E6%A1%8C%E9%9D%A2%E7%AB%AF%E9%87%8D%E6%9E%84/0-%E6%99%BA%E8%AF%BE%E5%A0%82%E6%95%99%E5%B8%88%E6%8E%88%E8%AF%BEPC%E7%89%88-%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%8801.png" alt="智课堂桌面端重构封面" width="1920" height="1440" loading="lazy">
+          <img class="chroma-color" src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E6%A1%8C%E9%9D%A2%E7%AB%AF%E9%87%8D%E6%9E%84/0-%E6%99%BA%E8%AF%BE%E5%A0%82%E6%95%99%E5%B8%88%E6%8E%88%E8%AF%BEPC%E7%89%88-%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%8801.png" alt="" aria-hidden="true" width="1920" height="1440" loading="lazy">
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
+          <span class="chroma-title">智课堂桌面端重构</span>
+          <span class="chroma-subtitle">PC CLIENT · 教师授课全流程体验优化</span>
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>
+      </a>
+    </div>
   </div>
 
   <!-- 390 设计稿：入口移到精选项目区块底部；桌面端隐藏，仍使用顶部的原入口 -->
@@ -2070,6 +2219,95 @@
   }
   mq.addEventListener('change',apply);
   apply();
+})();
+
+/* ===== 精选项目 ChromaGrid 聚光灯交互（React Bits ChromaGrid 原生移植） ===== */
+(function(){
+  var root=document.getElementById('worksChromaGrid');
+  if(!root) return;
+  var clamp=function(v,min,max){return Math.min(max,Math.max(min,v));};
+  var falloffStops=function(softness){
+    var core=clamp(1-softness,0,0.95);
+    var stops=[];
+    for(var i=0;i<=12;i++){
+      var t=i/12;
+      var u=clamp((t-core)/Math.max(0.0001,1-core),0,1);
+      var alpha=1-u*u*u*(u*(u*6-15)+10);
+      stops.push('rgba(0, 0, 0, '+alpha.toFixed(3)+') '+(t*100).toFixed(1)+'%');
+    }
+    return stops.join(', ');
+  };
+  root.style.setProperty('--chroma-stops',falloffStops(0.6));
+
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var damping=0.45;
+  var fadeOut=0.6;
+  var state={x:0,y:0,tx:0,ty:0,power:0,target:0,primed:false};
+  var raf=0, last=0;
+
+  function place(){
+    var box=root.getBoundingClientRect();
+    root.querySelectorAll('[data-chroma-area]').forEach(function(node){
+      var rect=node.getBoundingClientRect();
+      node.style.setProperty('--chroma-ox',(rect.left-box.left)+'px');
+      node.style.setProperty('--chroma-oy',(rect.top-box.top)+'px');
+    });
+  }
+
+  function frame(now){
+    raf=0;
+    var dt=last ? Math.min(0.05,(now-last)/1000) : 1/60;
+    last=now;
+    var follow=reduce ? 1 : 1-Math.exp(-dt/Math.max(0.01,damping*0.32));
+    state.x+=(state.tx-state.x)*follow;
+    state.y+=(state.ty-state.y)*follow;
+    var span=state.target>state.power ? 0.1 : Math.max(0.02,fadeOut*0.35);
+    state.power+=(state.target-state.power)*(reduce ? 1 : 1-Math.exp(-dt/span));
+    root.style.setProperty('--chroma-x',state.x.toFixed(2)+'px');
+    root.style.setProperty('--chroma-y',state.y.toFixed(2)+'px');
+    root.style.setProperty('--chroma-power',state.power.toFixed(4));
+    var settled=Math.abs(state.tx-state.x)<0.1 && Math.abs(state.ty-state.y)<0.1 && Math.abs(state.target-state.power)<0.002;
+    if(settled){
+      state.power=state.target;
+      root.style.setProperty('--chroma-power',state.power.toFixed(4));
+      last=0;
+    }else{
+      raf=requestAnimationFrame(frame);
+    }
+  }
+
+  function wake(){ if(!raf) raf=requestAnimationFrame(frame); }
+
+  function onMove(e){
+    if(root.getAttribute('data-reveal')==='card') return;
+    var box=root.getBoundingClientRect();
+    state.tx=e.clientX-box.left;
+    state.ty=e.clientY-box.top;
+    if(!state.primed || state.power<0.02){
+      state.x=state.tx;
+      state.y=state.ty;
+      state.primed=true;
+    }
+    state.target=1;
+    wake();
+  }
+
+  function onLeave(){
+    state.target=0;
+    wake();
+  }
+
+  if(typeof ResizeObserver!=='undefined'){
+    var ro=new ResizeObserver(place);
+    ro.observe(root);
+  }
+  window.addEventListener('resize',place,{passive:true});
+  window.addEventListener('load',place);
+  root.addEventListener('pointermove',onMove);
+  root.addEventListener('pointerdown',onMove);
+  root.addEventListener('pointerleave',onLeave);
+  root.addEventListener('pointercancel',onLeave);
+  place();
 })();
 </script>
 </body>
