@@ -58,8 +58,12 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 
 ### 理念页（concept.html）
 
-- 首屏英文简介 `.hero-en--concept` 已按用户 2026-12-09 截图要求**调小调暗**：`assets/pages.css` 中 `font-size:calc(11 * var(--u))`（≤600px 为 10px）、`color:#6E6E73`、`line-height:1.8`、`letter-spacing:.3px`、`text-align:justify`，与中文 `.hero-lead` 拉开层级。`contact.html` 的 `.hero-en` 未动。
-- `concept.html` 的 CSS 引用带 `?v=20261209b` 破缓存；改样式后同步升级版本号。截图验证英文明显小于且暗于中文简介，无重叠/截断。
+- 首屏英文简介与联系页共用 `.hero-en--dim`，按用户 2026-12-09 截图要求**调小调暗**：`assets/pages.css` 中 `font-size:calc(11 * var(--u))`（≤600px 为 10px）、`color:#6E6E73`、`line-height:1.8`、`letter-spacing:.3px`、`text-align:justify`，与中文 `.hero-lead` 拉开层级。
+- `concept.html` / `contact.html` 的 CSS 引用均带 `?v=20261209c` 破缓存；改样式后同步升级版本号。截图验证两页英文明显小于且暗于中文简介，无重叠/截断。
+
+### 联系页（contact.html）
+
+- 首屏英文简介已与理念页统一使用 `.hero-en--dim`（11px / `#6E6E73` / 行距 1.8 / ≤600px 10px），保持视觉层级一致；中文标题、中文简介和下方联系卡片未改。
 
 ### 关于页（about.html）
 
