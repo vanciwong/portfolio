@@ -44,16 +44,6 @@
   .qr-close:hover{background:var(--red);}
   @keyframes qrPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
   @media (prefers-reduced-motion: reduce){.qr-dialog{animation:none}}
-  /* 复制成功 toast：屏幕正中央 */
-  .copy-toast{position:fixed;left:50%;top:50%;z-index:300;
-    transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;
-    min-width:calc(220 * var(--u));text-align:center;
-    padding:calc(18 * var(--u)) calc(40 * var(--u));border-radius:999px;
-    background:var(--ink);color:#fff;font-size:calc(18 * var(--u));letter-spacing:1px;
-    box-shadow:0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(17,17,19,.4);
-    transition:opacity .25s ease,transform .25s ease;}
-  .copy-toast.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1);}
-  @media (max-width:900px){.copy-toast{min-width:180px;padding:14px 24px;font-size:15px;letter-spacing:.5px;}}
 </style>
 </head>
 <body>
@@ -132,9 +122,9 @@
         </div>
         <div>
           <h4>联系 / CONTACT</h4>
-          <a href="mailto:vanciwong@foxmail.com">邮箱 vanciwong@foxmail.com</a>
-          <span style="display:block;margin-bottom:14px;font-size:var(--fs-body);line-height:1.2;color:#D8D8D5">微信 vanciwong</span>
-          <a href="tel:15960098748">手机 159 6009 8748</a>
+          <a href="#" data-copy="vanciwong@foxmail.com" data-toast="已复制邮箱地址">邮箱 vanciwong@foxmail.com</a>
+          <a href="#" data-copy="vanciwong" data-toast="已复制微信号">微信 vanciwong</a>
+          <a href="#" data-copy="15960098748" data-toast="已复制手机号">手机 159 6009 8748</a>
         </div>
       </div>
     </div>
@@ -149,8 +139,8 @@
     <img class="qr-img" src="assets/wechat-qr.jpg" alt="微信二维码，扫一扫添加我为好友">
   </div>
 </div>
-<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 <script src="assets/pages.js"></script>
+<script src="assets/copy-toast.js?v=20261209a"></script>
 <script>
 (function(){
   var card=document.getElementById('wechatCard');
@@ -161,38 +151,6 @@
   card.addEventListener('click',open);
   modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',close);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close();});
-})();
-
-(function(){
-  var toast=document.getElementById('copyToast');
-  if(!toast) return;
-  var timer=0;
-  function show(msg){
-    toast.textContent=msg;
-    toast.classList.add('is-visible');
-    clearTimeout(timer);
-    timer=setTimeout(function(){toast.classList.remove('is-visible');},2000);
-  }
-  function copy(text){
-    if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-    return new Promise(function(resolve,reject){
-      var ta=document.createElement('textarea');
-      ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';
-      document.body.appendChild(ta);ta.select();
-      try{
-        var ok=document.execCommand('copy');
-        document.body.removeChild(ta);
-        ok?resolve():reject(new Error('copy failed'));
-      }catch(e){document.body.removeChild(ta);reject(e);}
-    });
-  }
-  document.querySelectorAll('[data-copy]').forEach(function(card){
-    card.addEventListener('click',function(){
-      copy(card.getAttribute('data-copy'))
-        .then(function(){show(card.getAttribute('data-toast')||'已复制');})
-        .catch(function(){show('复制失败，请手动复制');});
-    });
-  });
 })();
 </script>
 </body>
