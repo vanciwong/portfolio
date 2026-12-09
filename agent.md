@@ -46,6 +46,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 
 ### 首屏（index.html）
 
+- **作品模块（`#works`，2026-12-09 更新）**：三张精选卡从 MOTION/PULSE/NOVA 换成 ① LinkWall OS（主卡，封面 `assets/cover-linkwall.jpg`）② 教学中心重构（`assets/cover-teaching.jpg`，编号 02）③ 多端互动教学项目（`assets/cover-multi.jpg`，编号 03）；三张封面均由作品页对应封面经 sips 转成 1920×1440 JPEG。标题/描述/标签与作品页三卡一致。**全部封面（含 12 处响应式断点规则）显示比例统一为 `aspect-ratio:4/3;height:auto`**，替换掉原来的 960×520、732×340 及固定 px 高度。旧图 `cover-motion/pulse/nova.jpg` 已无引用但文件保留。验证：Chrome 探测三张图渲染尺寸 723×542 / 349×261 / 349×261 均为 4:3。
 - **入场动效**：自动播放并锁定终态。`INTRO_MS=1600`，`easeInOutCubic` 缓动；`introDone` + 超时兜底保证 rAF 被节流时也能到位；滚动/回顶不改变 `mp`，终态不可回退。
 - **滚动行程**：`#heroPin{height:100vh}`，滚一屏即进入下一模块（原 183vh 已废除）。
 - **背景**：`assets/bg.svg` 条纹纹理，160s 循环平移（`.hero-flow-inner`）。当前背景色 `#111113`（近黑），条纹线条浅灰 `#9a9a9e` + CSS `opacity:.16`（亮度约为圆环的 50%）。SVG 引用带版本号 `?v=20261203b` 破缓存。

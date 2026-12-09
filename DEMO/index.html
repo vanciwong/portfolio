@@ -314,7 +314,7 @@
   .works-link .row{display:flex;align-items:center;gap:calc(8 * var(--u));}
   .works-link .underline{height:1px;background:#28282A;}
   .works-main{display:flex;gap:calc(56 * var(--u));margin-top:calc(48 * var(--u));}
-  .works-main .cover{width:calc(960 * var(--u));height:calc(520 * var(--u));object-fit:cover;flex:none;}
+  .works-main .cover{width:calc(960 * var(--u));aspect-ratio:4/3;height:auto;object-fit:cover;flex:none;}
   .works-main .case-info{align-self:center;width:calc(504 * var(--u));}
   .case-meta{font-size:calc(12 * var(--u));letter-spacing:calc(2.4 * var(--u));color:#6B6B6B;}
   .case-title{font-size:calc(54 * var(--u));font-weight:700;line-height:1.2;margin-top:calc(26 * var(--u));color:#28282A;}
@@ -325,7 +325,7 @@
   .case-link .arrow{color:var(--red);}
   .works-sub{display:flex;gap:calc(56 * var(--u));margin-top:calc(48 * var(--u));}
   .subcase{width:calc(732 * var(--u));}
-  .subcase .cover{width:100%;height:calc(340 * var(--u));object-fit:cover;}
+  .subcase .cover{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;}
   .subcase .meta{display:flex;justify-content:space-between;align-items:center;margin-top:calc(22 * var(--u));font-size:calc(12 * var(--u));letter-spacing:calc(2 * var(--u));}
   .subcase .num{color:var(--red);}
   .subcase .cat{font-size:calc(11 * var(--u));color:#6B6B6B;}
@@ -545,13 +545,13 @@
     .works-head .works-link{padding-top:0;}
     .works-desc{font-size:13px;line-height:1.8;}
     .works-main{flex-direction:column;gap:20px;margin-top:32px;}
-    .works-main .cover{width:100%;height:220px;}
+    .works-main .cover{width:100%;aspect-ratio:4/3;height:auto;}
     .works-main .case-info{width:100%;}
     .case-title{font-size:30px;margin-top:16px;}
     .case-desc{font-size:15px;margin-top:14px;}
     .works-sub{flex-direction:column;gap:40px;margin-top:40px;}
     .subcase{width:100%;}
-    .subcase .cover{height:200px;}
+    .subcase .cover{aspect-ratio:4/3;height:auto;}
     .subcase h3{font-size:24px;}
     .method-head{flex-direction:column;align-items:flex-start;gap:52px;}
     .method-title{font-size:34px;}
@@ -630,8 +630,8 @@
     .works,.method,.concept{padding:40px 16px;}
     .h2,.method-title,.concept-title,.about h2{font-size:30px;}
     .concept-title .red{font-size:22px;}
-    .works-main .cover{height:190px;}
-    .subcase .cover{height:175px;}
+    .works-main .cover{aspect-ratio:4/3;height:auto;}
+    .subcase .cover{aspect-ratio:4/3;height:auto;}
     .case-title{font-size:26px;}
     .case-desc{font-size:14px;}
     .works-sub{gap:32px;}
@@ -663,8 +663,8 @@
           以下为对本断点上半部分已有尺寸的覆盖，>600px 仍走原值 */
     .hero{min-height:0;padding:120px 24px 36px;}
     .hero-side .row .resume-sep{display:inline;}
-    .works-main .cover{height:160px;}
-    .subcase .cover{height:150px;}
+    .works-main .cover{aspect-ratio:4/3;height:auto;}
+    .subcase .cover{aspect-ratio:4/3;height:auto;}
     .steps{gap:10px;}
     .step-face{padding:14px;gap:10px;}
     .step-front .flip-title{font-size:30px;}
@@ -751,9 +751,9 @@
     .works,.method,.concept{padding:64px 32px;}
     .h2,.method-title,.concept-title,.about h2{font-size:46px;}
     .concept-title .red{font-size:34px;}
-    .works-main .cover{height:320px;}
+    .works-main .cover{aspect-ratio:4/3;height:auto;}
     .works-sub{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-    .subcase .cover{height:210px;}
+    .subcase .cover{aspect-ratio:4/3;height:auto;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;}
     .step{min-height:0;}
     .step-face{padding:22px;gap:18px;}
@@ -863,13 +863,13 @@
     .method-head .works-link{padding-top:0;}
     .works-desc{font-size:14px;max-width:420px;}
     .works-main{gap:36px;margin-top:40px;}
-    .works-main .cover{flex:0 0 54%;width:54%;height:auto;aspect-ratio:960/520;}
+    .works-main .cover{flex:0 0 54%;width:54%;height:auto;aspect-ratio:4/3;}
     .works-main .case-info{width:auto;flex:1;}
     .case-title{font-size:38px;margin-top:20px;}
     .case-desc{font-size:15px;margin-top:18px;}
     .works-sub{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;}
     .subcase{width:100%;}
-    .subcase .cover{height:auto;aspect-ratio:732/340;}
+    .subcase .cover{height:auto;aspect-ratio:4/3;}
     .subcase h3{font-size:26px;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px;}
     .step{min-height:0;}
@@ -1045,31 +1045,31 @@
   </div>
 
   <div class="works-main">
-    <div class="cover-wrap reveal" data-enter="1.045" data-no-fade="1"><img class="cover" src="assets/cover-motion.jpg" alt="MOTION 智能出行项目封面"></div>
+    <div class="cover-wrap reveal" data-enter="1.045" data-no-fade="1"><img class="cover" src="assets/cover-linkwall.jpg" alt="LinkWall OS 项目封面"></div>
     <div class="case-info">
-      <div class="case-meta">PRODUCT · UX · 2024</div>
-      <h3 class="case-title">MOTION 智能出行</h3>
-      <p class="case-desc">为覆盖多终端的智能出行产品重构核心行程流程，让复杂的跨设备信息在驾驶场景中保持清晰、克制且可预判。</p>
-      <div class="tags"><span class="tag">用户研究</span><span class="tag">交互原型</span><span class="tag">可用性验证</span></div>
+      <div class="case-meta">B-END · UX · 2025</div>
+      <h3 class="case-title">LinkWall OS</h3>
+      <p class="case-desc">面向 B 端的复杂业务系统，梳理信息架构与权限流程，沉淀可复用组件规范</p>
+      <div class="tags"><span class="tag">B端体验</span><span class="tag">信息架构</span></div>
       <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
     </div>
   </div>
 
   <div class="works-sub">
     <article class="subcase">
-      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-pulse.jpg" alt="PULSE 健康数据中台项目封面"></div>
-      <div class="meta"><span class="num">02</span><span class="cat">DASHBOARD · 2023</span></div>
-      <h3>PULSE 健康数据中台</h3>
-      <p class="desc">为医院运营团队设计的数据决策中台，把 14 个模块的信息层级重新排布。</p>
-      <div class="tags"><span class="tag">信息架构</span><span class="tag">数据可视化</span></div>
+      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-teaching.jpg" alt="教学中心重构项目封面"></div>
+      <div class="meta"><span class="num">02</span><span class="cat">WEB · REBUILD</span></div>
+      <h3>教学中心重构</h3>
+      <p class="desc">教学中心 Web 端体验升级，重构信息架构与学习路径，统一视觉语言</p>
+      <div class="tags"><span class="tag">体验重构</span><span class="tag">Web 端</span></div>
       <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
     </article>
     <article class="subcase">
-      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-nova.jpg" alt="NOVA 座舱语音助手项目封面"></div>
-      <div class="meta"><span class="num">03</span><span class="cat">VOICE UI · 2023</span></div>
-      <h3>NOVA 座舱语音助手</h3>
-      <p class="desc">在驾驶场景中重新定义人机对话节奏，减少 40% 的视线离开时间。</p>
-      <div class="tags"><span class="tag">对话设计</span><span class="tag">动效原型</span></div>
+      <div class="cover-wrap reveal" data-enter="1.05" data-no-fade="1"><img class="cover" src="assets/cover-multi.jpg" alt="多端互动教学项目封面"></div>
+      <div class="meta"><span class="num">03</span><span class="cat">MULTI-END · 2025</span></div>
+      <h3>多端互动教学项目</h3>
+      <p class="desc">覆盖 Web、Pad 与移动端，设计跨终端一致的教学互动体验</p>
+      <div class="tags"><span class="tag">多端适配</span><span class="tag">互动教学</span></div>
       <a class="case-link" href="works.html">查看案例 <span class="arrow">↗</span></a>
     </article>
   </div>
