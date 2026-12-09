@@ -1279,6 +1279,16 @@
         top: 6px;
       }
     }
+
+    /* 灰色卡片统一背景模糊（半透明底色 + backdrop-filter 才能透出底层点阵） */
+    .bento-card,
+    .landscape-section,
+    .footer-bento,
+    .qr-placeholder {
+      background: rgba(243, 243, 244, 0.72);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
   </style>
 </head>
 <body>
