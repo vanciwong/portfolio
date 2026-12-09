@@ -328,11 +328,11 @@
     --orbit-glow:rgba(24,210,224,.18);
     --orbit-w:calc(440 * var(--u));
     --orbit-h:calc(330 * var(--u));
-    position:relative;
+    position:relative;z-index:1;
     width:100%;
     height:calc(540 * var(--u));
     margin-top:calc(28 * var(--u));
-    overflow:hidden;
+    overflow:visible;
     cursor:grab;
     user-select:none;
     touch-action:pan-y;
@@ -340,10 +340,10 @@
   }
   .orbit-stage.is-dragging{cursor:grabbing;}
   .orbit-ambient{
-    position:absolute;inset:0;pointer-events:none;z-index:0;
+    position:absolute;inset:calc(-96 * var(--u)) 0 calc(-88 * var(--u));pointer-events:none;z-index:0;
     background:
-      radial-gradient(46% 52% at 50% 42%,var(--orbit-glow),transparent 72%),
-      radial-gradient(75% 40% at 50% 96%,rgba(255,255,255,.035),transparent 70%);
+      radial-gradient(46% 48% at 50% 44%,var(--orbit-glow),transparent 70%),
+      radial-gradient(64% 34% at 50% 78%,rgba(255,255,255,.035),transparent 68%);
     transition:background .6s ease;
   }
   .orbit-floor{
@@ -442,7 +442,7 @@
   .orbit-foot{
     position:relative;z-index:2;
     display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(20 * var(--u));
-    margin-top:calc(12 * var(--u));
+    margin-top:calc(28 * var(--u));
     padding:0 calc(200 * var(--u));
     font-family:"Montserrat","Noto Sans SC",sans-serif;
     font-size:calc(11 * var(--u));letter-spacing:.18em;text-transform:uppercase;
@@ -453,12 +453,13 @@
   .orbit-foot-mid{display:flex;align-items:center;gap:calc(12 * var(--u));color:#B8B8C0;}
   .orbit-nav{display:inline-flex;align-items:center;gap:calc(10 * var(--u));justify-self:end;}
   .orbit-btn{
-    width:calc(36 * var(--u));height:calc(36 * var(--u));border-radius:50%;
+    width:calc(36 * var(--u));height:calc(36 * var(--u));border-radius:50%;padding:0;
     border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);
-    color:#fff;font-size:calc(14 * var(--u));line-height:1;
+    color:#fff;font-size:calc(15 * var(--u));line-height:1;letter-spacing:0;
     display:grid;place-items:center;cursor:pointer;
     transition:background .2s ease,border-color .2s ease,transform .2s ease;
   }
+  .orbit-btn svg,.orbit-archive-arrow svg{width:1em;height:1em;display:block;}
   .orbit-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);transform:translateY(-1px);}
   .orbit-btn:focus-visible{outline:2px solid var(--red-bright);outline-offset:2px;}
   .works .works-link.mobile-tail{margin-left:16px;}
@@ -1087,6 +1088,46 @@
   html.auto-intro .dg-fade,
   html.auto-intro .pf-outline{display:inline-block;}
   html.auto-intro .hero{min-height:100svh;}
+
+  /* ===== 案例长图弹窗（与 works.html 保持一致） ===== */
+  .case-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .case-modal[hidden]{display:none;}
+  .case-backdrop{position:absolute;inset:0;background:rgba(17,17,19,.8);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+  .case-dialog{position:relative;display:flex;flex-direction:column;width:min(1000px,92vw);max-height:88vh;
+    background:#151517;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);
+    animation:casePop .25s ease;}
+  @keyframes casePop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+  .case-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 18px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line-light,#E5E5E2);}
+  .case-title{font-size:14px;font-weight:700;letter-spacing:.5px;white-space:nowrap;}
+  .case-title em{font-family:"Montserrat","Noto Sans SC",sans-serif;font-style:normal;font-size:10px;
+    letter-spacing:2px;color:var(--gray);margin-left:10px;}
+  .case-actions{display:flex;align-items:center;gap:12px;flex:none;}
+  .case-tip{font-size:11px;color:var(--gray);letter-spacing:1px;white-space:nowrap;}
+  .case-close{flex:none;width:34px;height:34px;border:none;border-radius:50%;background:var(--ink);
+    color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .2s ease;}
+  .case-close:hover{background:var(--red);}
+  .case-close:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  .case-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;background:#151517;scrollbar-width:thin;}
+  .case-scroll:focus-visible{outline:2px solid var(--red);outline-offset:-2px;}
+  .case-scroll img{display:block;width:100%;height:auto;margin:0;border:0;vertical-align:top;}
+  .case-scroll--pair{display:flex;align-items:flex-start;gap:18px;padding:18px 22px 22px;background:#151517;}
+  .case-scroll--pair__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px;}
+  .case-scroll--pair img{display:block;width:100%;height:auto;background:#151517;margin:0;}
+  @media (max-width:600px){
+    .case-modal{padding:24px 20px;}
+    .case-dialog{width:100%;height:calc(100vh - 48px);height:calc(100dvh - 48px);max-height:none;border-radius:12px;}
+    .case-bar{padding:10px 12px;gap:8px;}
+    .case-title em{font-size:9px;letter-spacing:1px;margin-left:6px;}
+    .case-tip{display:none;}
+    .case-scroll--pair{gap:12px;padding:12px 16px 16px;}
+    .case-scroll--pair__col{gap:12px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .case-dialog{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -1181,7 +1222,7 @@
           <span class="orbit-tags">B端体验 · 多屏协同 · 信息架构</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(45,187,255,.24)" style="--card-accent:rgba(45,187,255,.45);" href="assets/works/work-teaching-center/index.html?from=home">
+      <a class="orbit-card" data-accent="rgba(45,187,255,.24)" style="--card-accent:rgba(45,187,255,.45);" href="assets/works/work-teaching-center/index.html?from=home" data-case="teaching-center" data-modal="caseModalTeaching" data-modal-max-width="1440" aria-haspopup="dialog">
         <img src="assets/cover-teaching.jpg" alt="教学中心重构" loading="eager">
         <div class="orbit-card-top"><span>02 / 16</span><span>WEB REBUILD</span></div>
         <div class="orbit-card-bottom">
@@ -1213,7 +1254,7 @@
           <span class="orbit-tags">UI KIT · 组件基线</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(82,196,26,.22)" style="--card-accent:rgba(82,196,26,.45);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(82,196,26,.22)" style="--card-accent:rgba(82,196,26,.45);" href="works.html" data-case="zkt-desktop" data-modal="caseModalZktDesktop" aria-haspopup="dialog">
         <img src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E6%A1%8C%E9%9D%A2%E7%AB%AF%E9%87%8D%E6%9E%84/0-%E6%99%BA%E8%AF%BE%E5%A0%82%E6%95%99%E5%B8%88%E6%8E%88%E8%AF%BEPC%E7%89%88-%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%8801.png" alt="智课堂桌面端重构" loading="lazy">
         <div class="orbit-card-top"><span>06 / 16</span><span>PC CLIENT</span></div>
         <div class="orbit-card-bottom">
@@ -1221,7 +1262,7 @@
           <span class="orbit-tags">B端体验 · 教师授课重构</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(59,130,246,.22)" style="--card-accent:rgba(59,130,246,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(59,130,246,.22)" style="--card-accent:rgba(59,130,246,.42);" href="works.html" data-case="zhuozhi" data-modal="caseModalZhuozhi" aria-haspopup="dialog">
         <img src="assets/works/%E5%8D%93%E6%99%BA%E6%99%BA%E6%85%A7%E6%95%99%E5%AE%A4%E6%95%B4%E4%BD%93%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/02_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案" loading="lazy">
         <div class="orbit-card-top"><span>07 / 16</span><span>BROCHURE</span></div>
         <div class="orbit-card-bottom">
@@ -1229,7 +1270,7 @@
           <span class="orbit-tags">品牌画册 · 解决方案视觉</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(234,88,12,.22)" style="--card-accent:rgba(234,88,12,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(234,88,12,.22)" style="--card-accent:rgba(234,88,12,.42);" href="works.html" data-case="zhiketang" data-modal="caseModalZhiketang" aria-haspopup="dialog">
         <img src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E5%93%81%E7%89%8CVI%E8%AE%BE%E8%AE%A1/pages/cover.webp" alt="智课堂品牌VI设计" loading="lazy">
         <div class="orbit-card-top"><span>08 / 16</span><span>BRAND VI</span></div>
         <div class="orbit-card-bottom">
@@ -1237,7 +1278,7 @@
           <span class="orbit-tags">视觉识别 · 品牌规范</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(217,119,6,.22)" style="--card-accent:rgba(217,119,6,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(217,119,6,.22)" style="--card-accent:rgba(217,119,6,.42);" href="works.html" data-case="yidongnan" data-modal="caseModal" aria-haspopup="dialog">
         <img src="assets/works/%E8%89%BA%E4%B8%9C%E5%8D%97/1-1.webp" alt="艺东南APP" loading="lazy">
         <div class="orbit-card-top"><span>09 / 16</span><span>MOBILE APP</span></div>
         <div class="orbit-card-bottom">
@@ -1245,7 +1286,7 @@
           <span class="orbit-tags">艺术品商城 · 交互设计</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(220,38,38,.22)" style="--card-accent:rgba(220,38,38,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(220,38,38,.22)" style="--card-accent:rgba(220,38,38,.42);" href="works.html" data-case="huayi" data-modal="caseModalHuayi" aria-haspopup="dialog">
         <img src="assets/works/%E5%8D%8E%E8%89%BAAPP/cover.webp" alt="华艺APP" loading="lazy">
         <div class="orbit-card-top"><span>10 / 16</span><span>BRAND APP</span></div>
         <div class="orbit-card-bottom">
@@ -1253,7 +1294,7 @@
           <span class="orbit-tags">移动应用 · 品牌体验</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(99,102,241,.22)" style="--card-accent:rgba(99,102,241,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(99,102,241,.22)" style="--card-accent:rgba(99,102,241,.42);" href="works.html" data-case="mobile" data-modal="caseModalMobile" aria-haspopup="dialog">
         <img src="assets/works/%E7%A7%BB%E5%8A%A8%E7%AB%AF%20APP%E5%90%88%E9%9B%86/pages/app-cover.jpg" alt="移动端APP合集" loading="lazy">
         <div class="orbit-card-top"><span>11 / 16</span><span>APP COLLECTION</span></div>
         <div class="orbit-card-bottom">
@@ -1261,7 +1302,7 @@
           <span class="orbit-tags">APP合集 · 消费与企业场景</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(16,185,129,.22)" style="--card-accent:rgba(16,185,129,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(16,185,129,.22)" style="--card-accent:rgba(16,185,129,.42);" href="works.html" data-case="pc" data-modal="caseModalPc" aria-haspopup="dialog">
         <img src="assets/works/PC%20%E7%AB%AF%E4%BA%A7%E5%93%81%E5%90%88%E9%9B%86/pages/cover.webp" alt="桌面端产品合集" loading="lazy">
         <div class="orbit-card-top"><span>12 / 16</span><span>PC PRODUCTS</span></div>
         <div class="orbit-card-bottom">
@@ -1269,7 +1310,7 @@
           <span class="orbit-tags">B端产品 · 工具与系统</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(244,63,94,.22)" style="--card-accent:rgba(244,63,94,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(244,63,94,.22)" style="--card-accent:rgba(244,63,94,.42);" href="works.html" data-case="wechat" data-modal="caseModalWechat" aria-haspopup="dialog">
         <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE-%E9%A1%B9%E7%9B%AE%E5%B0%81%E9%9D%A2_1920x1440.png" alt="微信宣传长图" loading="lazy">
         <div class="orbit-card-top"><span>13 / 16</span><span>CAMPAIGN</span></div>
         <div class="orbit-card-bottom">
@@ -1277,7 +1318,7 @@
           <span class="orbit-tags">营销长图 · 品牌海报</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(168,85,247,.22)" style="--card-accent:rgba(168,85,247,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(168,85,247,.22)" style="--card-accent:rgba(168,85,247,.42);" href="works.html" data-case="brand" data-modal="caseModalBrand" aria-haspopup="dialog">
         <img src="assets/works/%E5%93%81%E7%89%8C%26%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1%E5%90%88%E9%9B%86/pages/cover.webp" alt="品牌&amp;平面设计合集" loading="lazy">
         <div class="orbit-card-top"><span>14 / 16</span><span>BRAND &amp; GRAPHIC</span></div>
         <div class="orbit-card-bottom">
@@ -1285,7 +1326,7 @@
           <span class="orbit-tags">标志 · 海报 · 物料视觉</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(245,158,11,.22)" style="--card-accent:rgba(245,158,11,.42);" href="works.html">
+      <a class="orbit-card" data-accent="rgba(245,158,11,.22)" style="--card-accent:rgba(245,158,11,.42);" href="works.html" data-case="illust" data-modal="caseModalIllust" aria-haspopup="dialog">
         <img src="assets/works/%E6%8F%92%E7%94%BB%263D%E4%BD%9C%E5%93%81%E5%90%88%E9%9B%86/pages/cover.webp" alt="插画&amp;3D作品合集" loading="lazy">
         <div class="orbit-card-top"><span>15 / 16</span><span>ILLUST &amp; 3D</span></div>
         <div class="orbit-card-bottom">
@@ -1298,7 +1339,7 @@
         <div class="orbit-archive-body">
           <span class="orbit-title">EXPLORE<br>ALL WORKS</span>
           <span class="orbit-tags">全部精选作品索引</span>
-          <span class="orbit-archive-arrow" aria-hidden="true">↗</span>
+          <span class="orbit-archive-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </a>
     </div>
@@ -1308,8 +1349,8 @@
     <span>15 PROJECTS / 01 ARCHIVE</span>
     <span class="orbit-foot-hint">DRAG · CLICK · EXPLORE</span>
     <div class="orbit-nav">
-      <button class="orbit-btn" id="orbitPrev" type="button" aria-label="上一个作品">←</button>
-      <button class="orbit-btn" id="orbitNext" type="button" aria-label="下一个作品">→</button>
+      <button class="orbit-btn" id="orbitPrev" type="button" aria-label="上一个作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="orbit-btn" id="orbitNext" type="button" aria-label="下一个作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 
@@ -1583,6 +1624,279 @@
     <span>© 2026 Vanci Design</span>
   </div>
 </footer>
+
+<div class="case-modal" id="caseModal" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="艺东南APP 案例长图">
+    <div class="case-bar">
+      <span class="case-title">艺东南APP <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 34 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="艺东南APP 案例长图，可滚动查看">
+        <img src="assets/works/艺东南/merged/part-01.webp" alt="艺东南APP 合并长图 1/6（1-1.webp 起）" width="1200" height="5400" loading="lazy" decoding="async">
+        <img src="assets/works/艺东南/merged/part-02.webp" alt="艺东南APP 合并长图 2/6（3-1.webp 起）" width="1200" height="5400" loading="lazy" decoding="async">
+        <img src="assets/works/艺东南/merged/part-03.webp" alt="艺东南APP 合并长图 3/6（5-1.webp 起）" width="1200" height="5400" loading="lazy" decoding="async">
+        <img src="assets/works/艺东南/merged/part-04.webp" alt="艺东南APP 合并长图 4/6（6-3.webp 起）" width="1200" height="5400" loading="lazy" decoding="async">
+        <img src="assets/works/艺东南/merged/part-05.webp" alt="艺东南APP 合并长图 5/6（7-5.webp 起）" width="1200" height="4770" loading="lazy" decoding="async">
+        <img src="assets/works/艺东南/merged/part-06.webp" alt="艺东南APP 合并长图 6/6（8-6.webp 起）" width="1200" height="3377" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalHuayi" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="华艺APP 品牌设计说明">
+    <div class="case-bar">
+      <span class="case-title">华艺APP <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 42 页</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="华艺APP 品牌设计说明，可滚动查看">
+        <img src="assets/works/华艺APP/merged/part-01.webp" alt="华艺APP 第 1–6 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-02.webp" alt="华艺APP 第 7–12 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-03.webp" alt="华艺APP 第 13–18 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-04.webp" alt="华艺APP 第 19–24 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-05.webp" alt="华艺APP 第 25–30 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-06.webp" alt="华艺APP 第 31–36 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/华艺APP/merged/part-07.webp" alt="华艺APP 第 37–42 页" width="1200" height="4050" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalZhiketang" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="智课堂品牌VI设计 视觉识别手册">
+    <div class="case-bar">
+      <span class="case-title">智课堂品牌VI设计 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 65 页</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="智课堂品牌VI设计 视觉识别手册，三份方案按序号拼接，可滚动查看">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-01.webp" alt="智课堂品牌VI设计 第 1–6 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-02.webp" alt="智课堂品牌VI设计 第 7–12 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-03.webp" alt="智课堂品牌VI设计 第 13–18 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-04.webp" alt="智课堂品牌VI设计 第 19–24 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-05.webp" alt="智课堂品牌VI设计 第 25–30 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-06.webp" alt="智课堂品牌VI设计 第 31–36 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-07.webp" alt="智课堂品牌VI设计 第 37–42 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-08.webp" alt="智课堂品牌VI设计 第 43–48 页" width="1200" height="5088" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-09.webp" alt="智课堂品牌VI设计 第 49–54 页" width="1200" height="4742" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-10.webp" alt="智课堂品牌VI设计 第 55–60 页" width="1200" height="4050" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂品牌VI设计/merged/part-11.webp" alt="智课堂品牌VI设计 第 61–65 页" width="1200" height="3375" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalZhuozhi" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="卓智智慧教室整体解决方案 画册设计">
+    <div class="case-bar">
+      <span class="case-title">卓智智慧教室整体解决方案 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 23 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="卓智智慧教室整体解决方案，23 张图片可滚动查看">
+        <img src="assets/works/卓智智慧教室整体解决方案/02_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案 02_Magazine Mock up 2 _ Horizontal" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/04_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案 04_Magazine Mock up 2 _ Horizontal" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/05_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案 05_Magazine Mock up 2 _ Horizontal" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/07_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案 07_Magazine Mock up 2 _ Horizontal" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal2.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal2" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal3.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal3" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal4.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal4" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal6.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal6" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal7.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal7" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal8.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal8" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal9.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal9" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal10.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal10" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal11.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal11" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal12.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal12" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal13.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal13" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal15.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal15" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal16.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal16" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal17.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal17" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal18.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal18" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal19.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal19" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal20.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal20" width="3000" height="2008" loading="lazy" decoding="async">
+        <img src="assets/works/卓智智慧教室整体解决方案/08_Magazine%20Mock%20up%202%20_%20Horizontal21.png" alt="卓智智慧教室整体解决方案 08_Magazine Mock up 2 _ Horizontal21" width="3000" height="2008" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalZktDesktop" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="智课堂桌面端重构 用户体验优化方案">
+    <div class="case-bar">
+      <span class="case-title">智课堂桌面端重构 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 40 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="智课堂桌面端重构 用户体验优化方案，40 张图片可滚动查看">
+        <img src="assets/works/智课堂桌面端重构/merged/part-01.webp" alt="智课堂桌面端重构 合并长图 1/7（0-智课堂教师授课PC版-用户体验优化方案01.png 起）" width="1920" height="6480" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-02.webp" alt="智课堂桌面端重构 合并长图 2/7（0-智课堂教师授课PC版-用户体验优化方案07.png 起）" width="1920" height="6480" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-03.webp" alt="智课堂桌面端重构 合并长图 3/7（0-智课堂教师授课PC版-用户体验优化方案13.png 起）" width="2200" height="13468" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-04.webp" alt="智课堂桌面端重构 合并长图 4/7（3.1.4-智课堂-教师授课PC端-课程中心-内容预览-开始上课.png 起）" width="2200" height="14666" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-05.webp" alt="智课堂桌面端重构 合并长图 5/7（4.1-智课堂-教师授课PC端-课堂工具-画板&amp;批注&amp;截图.png 起）" width="2200" height="12037" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-06.webp" alt="智课堂桌面端重构 合并长图 6/7（5.1-智课堂-教师授课PC端-师生互动-点名.png 起）" width="2200" height="10957" loading="lazy" decoding="async">
+        <img src="assets/works/智课堂桌面端重构/merged/part-07.webp" alt="智课堂桌面端重构 合并长图 7/7（5.6.2-智课堂-教师授课PC端-师生互动-查看分组.png 起）" width="2200" height="13804" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalMobile" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="移动端 APP合集 作品长图">
+    <div class="case-bar">
+      <span class="case-title">移动端 APP合集 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 13 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="移动端 APP合集 作品长图，可滚动查看">
+        <img src="assets/works/移动端 APP合集/pages/p01.webp" alt="移动端 APP合集 第 1 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p02.webp" alt="移动端 APP合集 第 2 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p03.webp" alt="移动端 APP合集 第 3 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p04.webp" alt="移动端 APP合集 第 4 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p05.webp" alt="移动端 APP合集 第 5 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p06.webp" alt="移动端 APP合集 第 6 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p07.webp" alt="移动端 APP合集 第 7 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p08.webp" alt="移动端 APP合集 第 8 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p09.webp" alt="移动端 APP合集 第 9 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p10.webp" alt="移动端 APP合集 第 10 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p11.webp" alt="移动端 APP合集 第 11 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p12.webp" alt="移动端 APP合集 第 12 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/移动端 APP合集/pages/p13.webp" alt="移动端 APP合集 第 13 张" width="1200" height="675" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalPc" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="桌面端产品合集 作品长图">
+    <div class="case-bar">
+      <span class="case-title">桌面端产品合集 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 9 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="桌面端产品合集 作品长图，可滚动查看">
+        <img src="assets/works/PC 端产品合集/pages/p01.webp" alt="PC 端产品合集 第 1 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p02.webp" alt="PC 端产品合集 第 2 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p03.webp" alt="PC 端产品合集 第 3 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p04.webp" alt="PC 端产品合集 第 4 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p05.webp" alt="PC 端产品合集 第 5 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p06.webp" alt="PC 端产品合集 第 6 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p07.webp" alt="PC 端产品合集 第 7 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p08.webp" alt="PC 端产品合集 第 8 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/PC 端产品合集/pages/p09.webp" alt="PC 端产品合集 第 9 张" width="1200" height="675" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalBrand" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="品牌&amp;平面设计合集 作品长图">
+    <div class="case-bar">
+      <span class="case-title">品牌&amp;平面设计合集 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 21 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="品牌&amp;平面设计合集 作品长图，可滚动查看">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p01.webp" alt="品牌&amp;平面设计合集 第 1 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p02.webp" alt="品牌&amp;平面设计合集 第 2 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p03.webp" alt="品牌&amp;平面设计合集 第 3 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p04.webp" alt="品牌&amp;平面设计合集 第 4 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p05.webp" alt="品牌&amp;平面设计合集 第 5 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p06.webp" alt="品牌&amp;平面设计合集 第 6 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p07.webp" alt="品牌&amp;平面设计合集 第 7 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p08.webp" alt="品牌&amp;平面设计合集 第 8 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p09.webp" alt="品牌&amp;平面设计合集 第 9 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p10.webp" alt="品牌&amp;平面设计合集 第 10 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p11.webp" alt="品牌&amp;平面设计合集 第 11 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p12.webp" alt="品牌&amp;平面设计合集 第 12 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p13.webp" alt="品牌&amp;平面设计合集 第 13 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p14.webp" alt="品牌&amp;平面设计合集 第 14 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p15.webp" alt="品牌&amp;平面设计合集 第 15 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p16.webp" alt="品牌&amp;平面设计合集 第 16 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p17.webp" alt="品牌&amp;平面设计合集 第 17 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p18.webp" alt="品牌&amp;平面设计合集 第 18 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p19.webp" alt="品牌&amp;平面设计合集 第 19 张" width="1000" height="1930" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p20.webp" alt="品牌&amp;平面设计合集 第 20 张" width="1000" height="2330" loading="lazy" decoding="async">
+        <img src="assets/works/品牌&amp;平面设计合集/pages/p21.webp" alt="品牌&amp;平面设计合集 第 21 张" width="1000" height="4038" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalWechat" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="微信宣传长图 营销长图与海报">
+    <div class="case-bar">
+      <span class="case-title">微信宣传长图 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 12 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll case-scroll--pair" tabindex="0" aria-label="微信宣传长图，A 组在左列、B 组在右列瀑布流排布，可滚动查看">
+      <div class="case-scroll--pair__col">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A01-LinkWall%E4%BA%A7%E5%93%81%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE%EF%BC%88%E6%B7%B1%E8%89%B2%EF%BC%89.png" alt="微信宣传长图 A01 LinkWall产品宣传长图（深色）" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A02-26-05-26%E6%96%B0%E5%93%81%E4%B8%8A%E5%B8%82%EF%BD%9C%E5%8F%8C%E5%B1%8F%E8%A7%A6%E6%91%B8%E4%B8%80%E4%BD%93%E6%9C%BA.jpg" alt="微信宣传长图 A02 新品上市｜双屏触摸一体机" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A03-26-04-17%E5%8A%B3%E5%8A%A8%E8%8A%82.jpg" alt="微信宣传长图 A03 劳动节海报" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A04-2026%E7%AB%AF%E5%8D%88%E8%8A%823.jpg" alt="微信宣传长图 A04 端午节海报" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A05-2026%E5%9B%BD%E5%BA%86%E8%8A%82.jpg" alt="微信宣传长图 A05 国庆节海报" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/A06-2026%E4%B8%AD%E7%A7%8B%E8%8A%82.jpg" alt="微信宣传长图 A06 中秋节海报" loading="lazy" decoding="async">
+      </div>
+      <div class="case-scroll--pair__col">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B01-26-04-13AI%20%E7%9C%8B%E5%BE%97%E8%A7%81%E6%AF%8F%E4%B8%80%E4%BD%8D%E5%AD%A6%E7%94%9F%E8%90%A5%E9%94%80%E9%95%BF%E5%9B%BE.jpg" alt="微信宣传长图 B01 AI 看得见每一位学生营销长图" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B02-26-07-01%E5%8D%93%E6%99%BA%E6%95%99%E8%82%B2%20AI%20%E6%95%99%E5%AD%A6%E7%9D%A3%E5%AF%BC%E6%8A%A5%E5%91%8A%20%E5%85%A8%E6%96%B0%E9%87%8D%E7%A3%85%E4%B8%8A%E7%BA%BF-%E8%90%A5%E9%94%80%E9%95%BF%E5%9B%BE.jpg" alt="微信宣传长图 B02 卓智教育 AI 教学督导报告全新重磅上线" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B03-26-06-08LinkWall%20%E6%99%BA%E6%85%A7%E6%95%99%E5%AE%A4%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E6%8E%A5%E5%85%A5SCC800%3A1000.jpg" alt="微信宣传长图 B03 LinkWall 智慧教室运维平台接入 SCC800:1000" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B04-211216_%E6%8B%9B%E8%81%98%E6%B5%B7%E6%8A%A5V1.2.1.png" alt="微信宣传长图 B04 全城寻人招聘海报" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B05-210129_%E6%8B%9B%E8%81%98%E6%B5%B7%E6%8A%A5.jpg" alt="微信宣传长图 B05 招聘海报" loading="lazy" decoding="async">
+        <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/B06-20260408%E8%90%A5%E9%94%80%E9%95%BF%E5%9B%BE.jpg" alt="微信宣传长图 B06 营销长图" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalIllust" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="其他作品合集 作品长图">
+    <div class="case-bar">
+      <span class="case-title">其他作品合集 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看 · 共 4 张</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="其他作品合集 作品长图，可滚动查看">
+        <img src="assets/works/插画&amp;3D作品合集/pages/p01.webp" alt="插画&amp;3D作品合集 第 1 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/插画&amp;3D作品合集/pages/p02.webp" alt="插画&amp;3D作品合集 第 2 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/插画&amp;3D作品合集/pages/p03.webp" alt="插画&amp;3D作品合集 第 3 张" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/works/插画&amp;3D作品合集/pages/p04.webp" alt="插画&amp;3D作品合集 第 4 张" width="1200" height="675" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+<div class="case-modal" id="caseModalTeaching" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-dialog" role="dialog" aria-modal="true" aria-label="教学中心重构 案例长图">
+    <div class="case-bar">
+      <span class="case-title">教学中心重构 <em>WORK DISPLAY</em></span>
+      <div class="case-actions">
+        <span class="case-tip">向下滚动查看完整案例</span>
+        <button class="case-close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="case-scroll" tabindex="0" aria-label="教学中心重构 案例长图，可滚动查看">
+        <img src="assets/works/教学中心重构/mobile-long.png?v=20261201" alt="教学中心重构 案例长图" width="1920" height="20286" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2470,6 +2784,63 @@
   measureOrbit();
   layout();
   requestAnimationFrame(tick);
+})();
+
+/* 首页案例长图弹窗（与 works.html 保持一致；拖拽或点击非前景卡片时不误触发） */
+(function(){
+  function setup(card){
+    var modal=document.getElementById(card.getAttribute('data-modal'));
+    if(!modal) return;
+    var scroll=modal.querySelector('.case-scroll');
+    var closeBtn=modal.querySelector('.case-close');
+    var prefetched=false;
+    function prefetch(){
+      if(prefetched) return;
+      prefetched=true;
+      var imgs=[].slice.call(scroll.querySelectorAll('img'));
+      var i=0;
+      (function next(){
+        if(i>=imgs.length) return;
+        var el=imgs[i++];
+        var pre=new Image();
+        pre.onload=pre.onerror=function(){
+          el.setAttribute('data-prefetched','1');
+          setTimeout(next,0);
+        };
+        pre.src=el.getAttribute('src');
+      })();
+    }
+    function open(){
+      modal.hidden=false;
+      document.body.style.overflow='hidden';
+      scroll.scrollTop=0;
+      closeBtn.focus();
+      prefetch();
+    }
+    function close(){
+      modal.hidden=true;
+      document.body.style.overflow='';
+      card.focus();
+    }
+    var maxW=parseInt(card.getAttribute('data-modal-max-width'),10);
+    function locked(){return maxW>0 && window.innerWidth>maxW;}
+    card.addEventListener('click',function(e){
+      if(e.defaultPrevented || locked()) return;
+      e.preventDefault();
+      open();
+    });
+    card.addEventListener('keydown',function(e){
+      if(locked()) return;
+      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){
+        if(!card.classList.contains('is-front')) return;
+        e.preventDefault();
+        open();
+      }
+    });
+    modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close();});
+  }
+  document.querySelectorAll('[data-case][data-modal]').forEach(setup);
 })();
 </script>
 </body>
