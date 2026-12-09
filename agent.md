@@ -10,26 +10,26 @@
 - **主目录（唯一可信工作目录）**：`/Users/vanci/Documents/Personal/PortfolioDEMO`
 - **线上仓库**：https://github.com/vanciwong/portfolio （public，默认分支 `main`）
 - **线上地址**：https://vanciwong.github.io/portfolio/
-- **本地预览**：`python3 -m http.server 8901 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO`，访问 `http://127.0.0.1:8901/index.html`。
+- **本地预览（站点已迁至 DEMO/）**：`python3 -m http.server 8902 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO/DEMO`，访问 `http://127.0.0.1:8902/index.html`。根目录已无可运行站点（HTML 已移走），务必用 8902 + DEMO 目录预览。
+- **站点位置（2026-12-09 迁移）**：全部被使用文件与 HTML 已 git mv 到 `DEMO/`，保持原相对目录结构，引用路径无需修改；未使用的 573 个素材/缓存保留在原位。见第 8 节。
 - **站点性质**：纯静态作品集，无构建步骤；桌面为 1920 设计稿等比缩放，移动端走流式响应式。
 - **设计品牌**：無白設計 / EXTREME BLACK；作者王家彬（vanciwong），邮箱 vanciwong@foxmail.com。
 
 ### 目录结构（关键）
 
 ```
-index.html                     首页（首屏动效、条纹背景，单文件内联全部 CSS/JS）
-works.html                     作品页（13 张卡片 + 弹窗/图片浏览器）
-concept.html / about.html / contact.html   三个子页面
-assets/works/work-teaching-center/
-  index.html                   教学中心重构独立详情页（纯 HTML/CSS，严格按 Figma）
-  assets/img/                  该页用的高清图（Figma 导出）
-  prototype/                   LinkWall 高保真原型（入口 hi-fi-courses.html）
-  design-spec/                 原 SmartClass 设计规范页（index.html/原型仍在，设计规范.html 正文已清空为空白骨架）
-assets/
-  bg.svg                       首屏条纹纹理（1840 无缝平铺）
-  pages.css / pages.js         子页面共用样式与交互
-  fonts/                       字体（含子集化 woff2）
-  works/                       各案例封面与长图（部分 PDF 按 .gitignore 规则不入库）
+DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁移，527 个文件）
+  index.html                   首页（首屏动效、条纹背景，单文件内联全部 CSS/JS）
+  works.html                   作品页（15 张卡片 + 弹窗/图片浏览器）
+  concept.html / about.html / contact.html   三个子页面
+  assets/                      共用资源（bg.svg / pages.css / pages.js / fonts / logo / 人像等）
+  assets/works/                各案例页与被使用的封面/长图/演示页，保持原相对结构
+    work-teaching-center/      教学中心详情页 + prototype/ + design-spec/（含 44 个动态图标）
+    LinkWall OS/ / 智学小程序/ / 设计规范/ / 多端互动教学项目/ 等演示页
+根目录（原位）                 ← 仅剩 573 个未使用素材/缓存，无 HTML，不可直接访问站点
+  agent.md / .git / .figma-agent/ .workbuddy/ 等
+  未使用的大素材：智学小程序设计稿 314 张、智课堂品牌VI原图 65 张、
+  智课堂桌面端原图 39 张、各合集 cover-original.jpg、portrait.png、hero-texture.png 等
 ```
 
 ### Git 约定（重要）
@@ -180,7 +180,20 @@ assets/
 
 1. 确认工作目录为**主目录** `/Users/vanci/Documents/Personal/PortfolioDEMO`，不是任何副本。
 2. `git status` 检查工作区；动手前先按规则 commit。
-3. 需要本地预览时启动 8901 端口服务（见第 1 节）。
+3. 需要本地预览时启动 **8902 端口、指向 `DEMO/` 目录**（见第 1 节）；旧的 8901/根目录已无站点。
 4. 改静态资源记得加版本号破缓存；改 `index.html` 注意桌面/移动端两处断点都要同步。
 5. 验证用 headless Chrome / CDP，参考第 3 节的坑；调色先截图采样像素。
 6. 详细逐日记录见 `.workbuddy/memory/*.md`（被 gitignore，但本地保留）。
+
+---
+
+## 8. 站点迁移到 DEMO/（2026-12-09）
+
+- 用户要求：梳理页面实际使用的文件，把有用的内容和 HTML 迁到 `DEMO/`，没用的保留原位；确认采用**移动**（原位删除）而非复制。
+- 做法：写依赖分析脚本扫描全部 HTML/CSS/JS 的 `src/href`、`url()`、`@import`、带扩展名字符串、常见资源目录名，并递归传播；URL 解码 + `html.unescape`（处理 `&amp;`）。得到 482 个使用文件（含 82 个 HTML），按原相对结构 `git mv` 到 `DEMO/`。
+- **补迁的两个坑（重要）**：
+  1. design-spec 页用 `"assets/"+e.path` 拼接 44 个图标路径，`e.path` 来自内嵌 JSON 的 `path` 字段——静态正则只抓到裸文件名，误判为未使用。须按 JSON path 补迁 `design-spec/assets/*.png`（44 个）。`"@mipmap/"` 只是生成 Android 代码文本，不是文件引用。
+  2. `assets/about-halftone.js` 里的 `assets/portrait-cutout.png?v=...` 是**相对页面**解析而非相对 JS 文件；按 JS 目录会算成 `assets/assets/...` 而漏判。须补迁 `assets/portrait-cutout.png`。
+- 结果：DEMO 共 527 个文件（482 + 44 图标 + 1 抠图），全部 git rename；原位保留 573 个未使用素材（智学设计稿、品牌VI原图、合集原图、`portrait.png`、`hero-texture.png` 等）。
+- 验证：精确验证脚本 847 处引用仅 3 条误报（JS 变量/meta）；works.html 131 张图零断链；headless Chrome 截图确认首页/作品页/关于页/design-spec 渲染正常；8902 服务各关键页 HTTP 200。
+- **预览命令改了**：`python3 -m http.server 8902 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO/DEMO`。根目录无 HTML，勿再用 8901。
