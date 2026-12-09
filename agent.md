@@ -65,6 +65,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 
 - 首屏英文简介已与理念页统一使用 `.hero-en--dim`（11px / `#6E6E73` / 行距 1.8 / ≤600px 10px），保持视觉层级一致；中文标题与中文简介未改。
 - 邮箱与手机卡片已从 `mailto:` / `tel:` 链接改为 `<button class="contact-card contact-card--copy" data-copy="...">` 点击复制：复制邮箱为 `vanciwong@foxmail.com`（toast「已复制邮箱地址」），手机为 `15960098748`（toast「已复制手机号」）。微信二维码卡片与页脚链接保持原样。
+- 页脚「微信 vanciwong」是 `<span>`（不可点，仅展示微信号），曾因内联 `font-size:inherit` 落到浏览器默认 16px、比两侧链接大；已改为 `font-size:var(--fs-body)`，与 `.footer-links a` 一致（桌面 14px、≤600px 13px）。验证：页脚联系三行计算字号均为 14px。
 - 复制实现在页面底部内联脚本：优先 `navigator.clipboard.writeText`，失败回退 `document.execCommand('copy')`；`#copyToast` 为 `role="status" aria-live="polite"` 的**屏幕正中央** toast，沿用原黑色胶囊样式 `var(--ink)` 背景 + `#fff` 文字（用户 2026-12-09 要求保留黑色，不要浅色），桌面 18px / 内边距 18px 40px、≤900px 15px，2 秒后自动淡出；`node --check` 已验证脚本语法。注意 headless Chrome 截图中 CSS transition 可能停在 opacity 0，预览时需临时关掉 transition 才能看到最终状态。
 
 ### 关于页（about.html）
