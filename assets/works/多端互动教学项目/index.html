@@ -1,0 +1,4813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINKWALL 多端互动教学系统 — 教·学·管·评·测 全流程智慧教学方案</title>
+  <meta name="description" content="LinkWall 多端互动教学系统，软硬云一体，打通大屏端、教学中心、小程序、小组屏、督导中心、数据中心、资源中心与在线学习门户，助力高校从经验驱动迈向数据驱动。" />
+  <style>
+    :root {
+      /* Unified Light & Dark Surface Tokens */
+      --bg-white: #FFFFFF;
+      --bg-subtle: #F4F8F9;
+      --bg-card: #FFFFFF;
+      --dark-deep: #0B111A;
+      --dark-surface: #121A26;
+
+      /* Unified Ink Hierarchy (Light + Dark) */
+      --ink-primary: #0B1324;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --ink-on-dark: #FFFFFF;
+      --ink-on-dark-secondary: rgba(255, 255, 255, 0.72);
+      --ink-on-dark-muted: rgba(255, 255, 255, 0.52);
+
+      /* Unified Hairline Borders */
+      --border-light: rgba(11, 19, 36, 0.08);
+      --border-medium: rgba(11, 19, 36, 0.14);
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      /* Official LINKWALL Brand Teal */
+      --brand-main: #098C9D;
+      --brand-hover: #007C91;
+      --brand-click: #006980;
+      --brand-highlight: #2DCCD3;
+      --brand-10: #098C9D1A;
+      --brand-20: #098C9D33;
+      --brand-50: #098C9D80;
+      --brand-start: #098C9D;
+      --brand-end: #007C91;
+      --brand-sky: #2DCCD3;
+      --brand-blue: #098C9D;
+      --brand-soft: #098C9D1A;
+      --brand-soft-border: #098C9D33;
+
+      /* Unified Global Typography Scale */
+      --type-display: clamp(44px, 6vw, 72px);
+      --type-h2: clamp(36px, 4.8vw, 56px);
+      --type-h3: clamp(24px, 2.6vw, 30px);
+      --type-h4: 16px;
+      --type-subtitle: 20px;
+      --type-body: 14.5px;
+      --type-caption: 13.5px;
+      --type-eyebrow: 13px;
+
+      --shadow-sm: 0 2px 10px rgba(11, 19, 36, 0.04);
+      --shadow-md: 0 12px 32px rgba(11, 19, 36, 0.07);
+      --shadow-lg: 0 24px 64px rgba(11, 19, 36, 0.12);
+      --shadow-window: 0 28px 70px -16px rgba(11, 19, 36, 0.18), 0 0 0 1px rgba(11, 19, 36, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --font-serif: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "思源黑体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "思源黑体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "思源黑体", "PingFang SC", sans-serif;
+      --container-max: 1200px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg-white);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: clip;
+      background: var(--bg-white);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-soft-border);
+      color: var(--brand-end);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-highlight);
+      box-shadow: 0 0 0 3px var(--brand-20);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto 56px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink-primary);
+      margin: 16px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-subtle {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-main);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(9, 140, 157, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--brand-hover);
+      box-shadow: 0 12px 28px rgba(0, 124, 145, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      background: var(--brand-click);
+      box-shadow: 0 4px 14px rgba(0, 105, 128, 0.30);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      color: var(--ink-primary);
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--border-medium);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-50);
+      background: var(--brand-10);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: none;
+      height: 86px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      pointer-events: auto;
+    }
+
+    .navbar .brand {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 20px rgba(11, 19, 36, 0.06);
+    }
+
+    .nav-back-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 7px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 20px rgba(11, 19, 36, 0.06);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      pointer-events: auto;
+      transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-back-btn:hover {
+      border-color: var(--brand-20);
+      color: var(--brand-main);
+      box-shadow: 0 10px 26px rgba(9, 140, 157, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .brand-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .footer .brand-logo {
+      height: 22px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-medium);
+      letter-spacing: 0;
+    }
+
+    /* Floating Central Capsule Menu (White Glass) */
+    .menu-central {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: 320px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(11, 19, 36, 0.09);
+      border-radius: 20px;
+      color: var(--ink-primary);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(11, 19, 36, 0.08), 0 2px 8px rgba(11, 19, 36, 0.04);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+
+    .menu-central:hover {
+      border-color: var(--brand-20);
+    }
+
+    .menu-central.open {
+      width: min(440px, calc(100vw - 32px));
+      border-color: var(--brand-20);
+      box-shadow: 0 24px 60px rgba(11, 19, 36, 0.14), 0 4px 14px rgba(11, 19, 36, 0.06);
+    }
+
+    .menu-head {
+      height: 54px;
+      padding: 0 18px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .menu-dots-2x2 {
+      width: 10px;
+      height: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 4px);
+      gap: 2px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-central.open .menu-dots-2x2 {
+      transform: rotate(45deg);
+    }
+
+    .menu-dots-2x2 span {
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--ink-primary);
+      transition: background 0.2s ease;
+    }
+
+    .menu-central.open .menu-dots-2x2 span {
+      background: var(--brand-main);
+    }
+
+    .menu-status {
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-central.open .menu-dropdown {
+      max-height: 540px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: background 0.2s ease, padding-left 0.2s ease, color 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--brand-10);
+      padding-left: 26px;
+      color: var(--brand-main);
+    }
+
+    .menu-item.active {
+      background: var(--brand-10);
+      color: var(--brand-main);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--brand-main);
+    }
+
+    .menu-item span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-main);
+    }
+
+    .hero {
+      padding: 120px 0 88px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .hero-top {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 44px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5.2vw, 58px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink-primary);
+      margin: 22px 0 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(120deg, var(--brand-start), var(--brand-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll-runway {
+      position: relative;
+      height: 640vh;
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 80px;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-top: 8px;
+    }
+
+    /* Panoramic Triple-Screen LinkWall Hardware Mockup (Edge-to-Edge Full Browser Width) */
+    .triple-board-stage {
+      position: relative;
+      z-index: 2;
+      width: 105vw;
+      max-width: none;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 4px;
+    }
+
+    .triple-board-stage[hidden],
+    .single-board-stage[hidden],
+    .mac-window[hidden] {
+      display: none !important;
+    }
+
+    .single-board-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1060px;
+      margin: -20px auto 0;
+    }
+
+    .single-board-wrap {
+      position: relative;
+      width: 100%;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .single-board-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 28px 54px rgba(11, 19, 36, 0.14));
+    }
+
+    .single-board-ui {
+      position: absolute;
+      left: 7.55%;
+      top: 7.15%;
+      width: 85.35%;
+      height: 73.45%;
+      z-index: 2;
+      object-fit: cover;
+      display: block;
+      border-radius: 1px;
+    }
+
+    .triple-board-wrap {
+      position: relative;
+      width: 100%;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .triple-board-ui {
+      position: absolute;
+      left: 4.55%;
+      top: 6.85%;
+      width: 90.90%;
+      height: 72.75%;
+      z-index: 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .triple-board-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 28px 54px rgba(11, 19, 36, 0.16));
+    }
+
+    .triple-board-caption {
+      max-width: 1060px;
+      margin: 12px auto 0;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cloud-halo {
+      position: absolute;
+      inset: -36px -60px -48px -60px;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 52% 46% at 24% 38%, rgba(9, 140, 157, 0.28), transparent 70%),
+        radial-gradient(ellipse 48% 50% at 76% 42%, rgba(0, 124, 145, 0.24), transparent 72%),
+        radial-gradient(ellipse 62% 44% at 50% 68%, rgba(45, 204, 211, 0.22), transparent 74%);
+      filter: blur(44px);
+      animation: cloudBreathe 9s ease-in-out infinite;
+    }
+
+    @keyframes cloudBreathe {
+      0%, 100% {
+        transform: scale(1) translateY(0px);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.045) translateY(-8px);
+        opacity: 1;
+      }
+    }
+
+    .hand-hint {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      color: var(--brand-end);
+      font-family: var(--font-hand);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hand-hint svg {
+      transform: translateY(4px);
+      color: var(--brand-start);
+    }
+
+    .hero-tabs {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-self: center;
+      width: fit-content;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 19, 36, 0.08);
+      box-shadow: 0 8px 26px rgba(11, 19, 36, 0.07);
+      margin: 0 auto 22px;
+    }
+
+    .hero-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .hero-tab:hover {
+      color: var(--ink-primary);
+      background: rgba(11, 19, 36, 0.04);
+    }
+
+    .hero-tab.active {
+      background: var(--brand-main);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(9, 140, 157, 0.26);
+    }
+
+    .hero-tab.active:hover {
+      background: var(--brand-hover);
+    }
+
+    .hero-tab.active:active {
+      background: var(--brand-click);
+    }
+
+    .mac-window {
+      position: relative;
+      z-index: 2;
+      border-radius: 18px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-window);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .mac-topbar {
+      height: 44px;
+      padding: 0 16px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+      border-bottom: 1px solid rgba(11, 19, 36, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mac-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .mac-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .mac-dot.red { background: #FF5F56; }
+    .mac-dot.yellow { background: #FFBD2E; }
+    .mac-dot.green { background: #27C93F; }
+
+    .mac-url {
+      flex: 1;
+      max-width: 460px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(11, 19, 36, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 0 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .mac-zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(11, 19, 36, 0.08);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .mac-zoom-btn:hover {
+      color: var(--brand-end);
+      border-color: var(--brand-soft-border);
+      background: #FFFFFF;
+    }
+
+    .mac-viewport {
+      position: relative;
+      background: #FFFFFF;
+      max-height: 580px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      cursor: zoom-in;
+    }
+
+    #heroViewport {
+      max-height: min(620px, calc(100vh - 280px));
+      overscroll-behavior: auto;
+      scroll-behavior: auto;
+    }
+
+    .mac-viewport::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .mac-viewport::-webkit-scrollbar-track {
+      background: rgba(11, 19, 36, 0.03);
+    }
+
+    .mac-viewport::-webkit-scrollbar-thumb {
+      background: rgba(9, 140, 157, 0.30);
+      border-radius: 9999px;
+    }
+
+    .mac-viewport::-webkit-scrollbar-thumb:hover {
+      background: rgba(9, 140, 157, 0.55);
+    }
+
+    .mac-viewport img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.28s ease;
+    }
+
+    .scroll-cue {
+      position: sticky;
+      bottom: 14px;
+      float: right;
+      margin-top: -42px;
+      margin-right: 16px;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 19, 36, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(11, 19, 36, 0.22);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .scroll-cue:hover {
+      background: var(--brand-main);
+    }
+
+    .mac-viewport.is-scrollable .scroll-cue {
+      display: inline-flex;
+    }
+
+    .mac-viewport.has-scrolled .scroll-cue {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+    }
+
+    .mac-caption-bar {
+      padding: 14px 20px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mac-caption-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .mac-caption-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .metrics-strip {
+      padding: 40px 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .metric-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brand-end);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .metric-value span {
+      color: var(--ink-primary);
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Dark Editorial Loop Section (Midu Header on #050505 + EEO Lifecycle on #14171B) */
+    .eeo-loop-band {
+      padding: 120px 0 0;
+      background: #050505;
+      color: #FFFFFF;
+    }
+
+    .eeo-wrap {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .midu-editorial-box {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-bottom: 96px;
+    }
+
+    .eeo-lifecycle-band {
+      background: #14171B;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 96px 0 112px;
+    }
+
+    /* EEO-Style Dark Governance Comparison + Swiss 4x4 Grid */
+    .eeo-compare-band {
+      padding: 108px 0;
+      background: #111316;
+      color: #FFFFFF;
+    }
+
+    .compare-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 64px;
+    }
+
+    .compare-col {
+      padding: 40px 40px 40px 0;
+    }
+
+    .compare-col + .compare-col {
+      padding: 40px 0 40px 48px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .compare-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .compare-col.is-new .compare-tag {
+      color: var(--brand-highlight);
+    }
+
+    .compare-col h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .compare-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .compare-ul li {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.68);
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .compare-ul li strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .compare-ul li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .compare-col.is-new .compare-ul li::before {
+      content: "✓";
+      color: var(--brand-highlight);
+      font-weight: 700;
+    }
+
+    .swiss-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .swiss-cell {
+      padding: 20px 22px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .swiss-cell:hover {
+      background: rgba(9, 140, 157, 0.14);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1080px) {
+      .compare-table {
+        grid-template-columns: 1fr;
+      }
+      .compare-col,
+      .compare-col + .compare-col {
+        padding: 32px 0;
+        border-left: none;
+      }
+      .compare-col + .compare-col {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .swiss-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .eeo-compare-band {
+        padding: 72px 0;
+      }
+      .swiss-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .midu-big-headline {
+      font-size: clamp(36px, 5.4vw, 76px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: rgba(255, 255, 255, 0.48);
+      margin-bottom: 56px;
+    }
+
+    .midu-big-headline strong {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .midu-two-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 860px;
+      margin-bottom: 40px;
+    }
+
+    .midu-two-col .lead {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .midu-two-col .lead strong {
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .midu-two-col .sub {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .midu-btn-blur {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .midu-btn-blur:hover {
+      background: var(--brand-main);
+      border-color: var(--brand-highlight);
+      transform: translateY(-2px);
+    }
+
+    .eeo-band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .eeo-band-head-left {
+      max-width: 660px;
+    }
+
+    .eeo-band-eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-highlight);
+      margin-bottom: 12px;
+    }
+
+    .eeo-band-title {
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .eeo-band-desc {
+      max-width: 440px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .editorial-cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px;
+    }
+
+    .ed-col {
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ed-num {
+      font-size: 44px;
+      font-weight: 300;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.24);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .ed-col h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .ed-col p {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 20px;
+    }
+
+    .ed-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ed-list li {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.86);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .ed-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      background: var(--brand-highlight);
+    }
+
+    @media (max-width: 1080px) {
+      .editorial-cols-3 {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .eeo-loop-band {
+        padding: 72px 0;
+      }
+      .eeo-wrap {
+        padding: 0 20px;
+      }
+    }
+
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .loop-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .loop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-soft-border);
+    }
+
+    .loop-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-end);
+      background: var(--brand-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+
+    .loop-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-10);
+      border: 1px solid var(--brand-20);
+      color: var(--brand-end);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .loop-card h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink-primary);
+    }
+
+    .loop-card p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .loop-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .loop-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .loop-points li svg {
+      flex-shrink: 0;
+      color: var(--brand-start);
+      margin-top: 3px;
+    }
+
+    .role-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .role-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .role-btn:hover {
+      border-color: var(--brand-start);
+      color: var(--ink-primary);
+    }
+
+    .role-btn.active {
+      background: var(--brand-main);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(9, 140, 157, 0.26);
+    }
+
+    .role-btn.active:hover {
+      background: var(--brand-hover);
+    }
+
+    .role-btn.active:active {
+      background: var(--brand-click);
+    }
+
+    .role-count {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 19, 36, 0.06);
+      color: var(--ink-muted);
+    }
+
+    .role-btn.active .role-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .role-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .role-step-item {
+      text-align: left;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-step-item:hover {
+      border-color: var(--brand-50);
+      transform: translateX(3px);
+    }
+
+    .role-step-item.active {
+      border-color: var(--brand-main);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F8F9 100%);
+      box-shadow: 0 10px 28px rgba(9, 140, 157, 0.11);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .role-step-item.active .step-num {
+      background: var(--brand-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(9, 140, 157, 0.25);
+    }
+
+    .step-body h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .step-terminals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .step-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-soft);
+      color: var(--brand-end);
+    }
+
+    .workbench-preview {
+      position: sticky;
+      top: 92px;
+    }
+
+    .workbench-preview-wrap {
+      position: relative;
+    }
+
+    .workbench-halo {
+      position: absolute;
+      inset: -18px -20px -22px -20px;
+      background: radial-gradient(ellipse 68% 60% at 50% 50%, rgba(9, 140, 157, 0.20), transparent 72%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .space-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .space-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-soft-border);
+    }
+
+    .space-visual {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      border-radius: 14px;
+      background: #E2E8F0;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .space-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .space-card:hover .space-visual img {
+      transform: scale(1.04);
+    }
+
+    .space-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink-primary);
+    }
+
+    .space-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .space-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .space-tags span {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: none;
+    }
+
+    .modules-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 88px;
+    }
+
+    .module-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .module-row.reverse {
+      grid-template-columns: 1.25fr 1fr;
+    }
+
+    .module-row.reverse .module-info {
+      order: 2;
+    }
+
+    .module-row.reverse .module-media {
+      order: 1;
+    }
+
+    .module-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-end);
+      margin-bottom: 12px;
+    }
+
+    .module-index-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-soft-border);
+      font-size: 12px;
+    }
+
+    .module-info h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.26;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .module-info .module-lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .module-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .module-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .module-features li svg {
+      flex-shrink: 0;
+      color: var(--brand-start);
+      margin-top: 3px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-tab {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab:hover {
+      border-color: var(--brand-start);
+      color: var(--brand-end);
+    }
+
+    .sub-tab.active {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .module-media {
+      position: relative;
+    }
+
+    .module-glow {
+      position: absolute;
+      inset: -16px;
+      background: radial-gradient(ellipse 64% 58% at 50% 50%, rgba(9, 140, 157, 0.18), transparent 72%);
+      filter: blur(26px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mobile-stage {
+      background: linear-gradient(145deg, #F1F8F9 0%, #098C9D1A 55%, #F8FAFA 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+      padding: 28px;
+      cursor: zoom-in;
+    }
+
+    .phone-bezel {
+      width: 44%;
+      max-width: 240px;
+      background: #0B1324;
+      border-radius: 26px;
+      padding: 7px;
+      box-shadow: 0 20px 44px rgba(11, 19, 36, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      position: relative;
+      transition: transform var(--transition), opacity var(--transition), box-shadow var(--transition);
+      cursor: zoom-in;
+    }
+
+    .phone-bezel:hover {
+      transform: translateY(-4px);
+    }
+
+    .phone-screen {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      background: #FFFFFF;
+    }
+
+    .phone-screen::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .phone-screen::-webkit-scrollbar-thumb {
+      background: rgba(9, 140, 157, 0.30);
+      border-radius: 9999px;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .phone-bezel.secondary-phone {
+      opacity: 0.72;
+      transform: scale(0.92);
+    }
+
+    .phone-bezel.secondary-phone:hover {
+      opacity: 1;
+      transform: scale(0.96) translateY(-3px);
+    }
+
+    .phone-bezel.active-phone {
+      opacity: 1;
+      transform: scale(1.02);
+      box-shadow: 0 24px 54px rgba(9, 140, 157, 0.24), 0 0 0 2px var(--brand-main);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      border: 1px solid var(--border-light);
+    }
+
+    .compare-before {
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-after {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F1F8F9 100%);
+      border-color: var(--brand-20);
+      box-shadow: 0 18px 44px rgba(9, 140, 157, 0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .compare-before .compare-badge {
+      background: #F1F5F9;
+      color: var(--ink-muted);
+    }
+
+    .compare-after .compare-badge {
+      background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+      color: #FFFFFF;
+    }
+
+    .compare-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: var(--ink-primary);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .compare-list li strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .compare-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .compare-before .compare-icon {
+      background: #F1F5F9;
+      color: #94A3B8;
+    }
+
+    .compare-after .compare-icon {
+      background: var(--brand-10);
+      color: var(--brand-main);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .cap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .cap-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-50);
+      color: var(--brand-hover);
+      box-shadow: 0 8px 20px rgba(9, 140, 157, 0.10);
+    }
+
+    .cap-pill .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-highlight);
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--brand-soft-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .faq-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 0.28s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--brand-soft);
+      color: var(--brand-end);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-content {
+      padding: 0 24px 22px;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+    }
+
+    .cta-section {
+      padding: 88px 0 96px;
+    }
+
+    .cta-banner {
+      position: relative;
+      border-radius: 28px;
+      padding: 68px 40px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid var(--brand-20);
+      box-shadow: 0 24px 64px rgba(9, 140, 157, 0.10);
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background:
+        radial-gradient(ellipse 46% 58% at 18% 25%, rgba(9, 140, 157, 0.22), transparent 70%),
+        radial-gradient(ellipse 48% 54% at 84% 75%, rgba(0, 124, 145, 0.20), transparent 70%),
+        radial-gradient(ellipse 56% 46% at 52% 95%, rgba(45, 204, 211, 0.18), transparent 72%);
+      filter: blur(36px);
+      z-index: 0;
+      pointer-events: none;
+      animation: cloudBreathe 10s ease-in-out infinite;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 16px 0 14px;
+      color: var(--ink-primary);
+    }
+
+    .cta-banner p {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      margin-bottom: 30px;
+    }
+
+    .footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--brand-end);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(11, 19, 36, 0.86);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .lightbox-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .lightbox-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-left: 10px;
+    }
+
+    .lightbox-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .lightbox-img-wrap {
+      max-width: 1280px;
+      max-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+      border-radius: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+      background: #0F172A;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(11, 19, 36, 0.54);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 28px 70px rgba(11, 19, 36, 0.24);
+      position: relative;
+      transform: translateY(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: #E2E8F0;
+      color: var(--ink-primary);
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-card .modal-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-medium);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--brand-main);
+      box-shadow: 0 0 0 3px var(--brand-20);
+    }
+
+    .modal-success {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--brand-main);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 28px rgba(9, 140, 157, 0.26);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .metrics-grid,
+      .spaces-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workbench-preview {
+        position: static;
+      }
+
+      .module-row,
+      .module-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .module-row.reverse .module-info,
+      .module-row.reverse .module-media {
+        order: unset;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .navbar .brand {
+        display: none;
+      }
+      .nav-inner {
+        height: 70px;
+        padding: 0 18px;
+      }
+      .nav-back-btn {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-sub {
+        display: none;
+      }
+
+      .menu-central {
+        width: min(310px, calc(100vw - 24px));
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding: 100px 0 64px;
+      }
+
+      .hero-scroll-runway {
+        height: auto;
+      }
+
+      .hero-stage {
+        position: relative;
+        top: auto;
+        min-height: auto;
+        display: block;
+      }
+
+      .loop-grid,
+      .compare-grid,
+      .metrics-grid,
+      .spaces-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-tabs {
+        border-radius: 18px;
+        width: 100%;
+      }
+
+      .hero-tab {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .mac-url {
+        display: none;
+      }
+
+      .mobile-stage {
+        padding: 18px 14px;
+        gap: 14px;
+      }
+
+      .cta-banner {
+        padding: 48px 22px;
+      }
+    }
+
+    /* === Global Typography, Color & Container Unification === */
+    /* 1. Unified Container Width & Section Rhythm */
+    .container,
+    .eeo-wrap,
+    .midu-editorial-box {
+      max-width: var(--container-max);
+    }
+
+    .eeo-wrap {
+      padding: 0 24px;
+    }
+
+    .eeo-loop-band {
+      background: var(--dark-deep);
+      padding: 104px 0 0;
+    }
+
+    .midu-editorial-box {
+      padding-bottom: 88px;
+    }
+
+    .eeo-lifecycle-band,
+    .eeo-compare-band {
+      background: var(--dark-surface);
+      padding: 96px 0;
+    }
+
+    .eeo-lifecycle-band {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* 2. Unified Display / Section Main Titles (主标题) */
+    .hero-title {
+      font-size: var(--type-display);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .midu-big-headline {
+      font-family: var(--font-sans);
+      font-size: var(--type-display);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 36px;
+    }
+
+    .midu-big-headline strong {
+      font-weight: 700;
+      color: var(--ink-on-dark);
+    }
+
+    .section-title,
+    .eeo-band-title,
+    .cta-banner h2 {
+      font-family: var(--font-sans);
+      font-size: var(--type-h2);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title,
+    .cta-banner h2 {
+      color: var(--ink-primary);
+    }
+
+    .eeo-band-title {
+      color: var(--ink-on-dark);
+    }
+
+    /* 3. Unified Eyebrows (眉标) */
+    .eyebrow,
+    .eeo-band-eyebrow {
+      font-size: var(--type-eyebrow);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .eyebrow {
+      color: var(--brand-main);
+    }
+
+    .eeo-band-eyebrow {
+      color: var(--brand-highlight);
+      margin-bottom: 14px;
+    }
+
+    /* 4. Unified Subtitles / Leads (副标题与导语) */
+    .hero-subtitle {
+      font-size: 21px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .section-desc,
+    .cta-banner p {
+      font-size: var(--type-subtitle);
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .eeo-band-desc {
+      font-size: var(--type-subtitle);
+      line-height: 1.75;
+      color: var(--ink-on-dark-secondary);
+    }
+
+    .midu-two-col .lead {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.7;
+      letter-spacing: 0;
+      color: var(--ink-on-dark-secondary);
+    }
+
+    .midu-two-col .lead strong {
+      font-weight: 600;
+      color: var(--ink-on-dark);
+    }
+
+    .midu-two-col .sub {
+      font-size: var(--type-body);
+      line-height: 1.75;
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* 5. Unified Card / Module Headings (模块与卡片标题 H3/H4) */
+    .module-info h3 {
+      font-family: var(--font-sans);
+      font-size: clamp(24px, 2.6vw, 30px);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .compare-col h3 {
+      font-family: var(--font-sans);
+      font-size: var(--type-h3);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--ink-on-dark);
+    }
+
+    .ed-col h3 {
+      font-family: var(--font-sans);
+      font-size: clamp(18px, 1.6vw, 21px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--ink-on-dark);
+      white-space: nowrap;
+    }
+
+    .space-card h3 {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    .step-body h4,
+    .faq-trigger {
+      font-size: var(--type-h4);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    /* 6. Unified Body Copy & Lists (正文与要点列表) */
+    .module-info .module-lead,
+    .module-features li,
+    .space-card p,
+    .faq-content {
+      font-size: var(--type-body);
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .ed-col p,
+    .compare-ul li {
+      font-size: var(--type-body);
+      line-height: 1.75;
+      color: var(--ink-on-dark-secondary);
+    }
+
+    .ed-list li {
+      font-size: var(--type-caption);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .step-body p,
+    .footer-brand p,
+    .footer-col a {
+      font-size: var(--type-caption);
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* 7. Unified Hairlines & Dark Surface Borders */
+    .ed-col,
+    .compare-table,
+    .compare-col + .compare-col,
+    .swiss-grid,
+    .swiss-cell {
+      border-color: var(--border-dark);
+    }
+
+    .compare-tag {
+      font-size: var(--type-eyebrow);
+      letter-spacing: 0.06em;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .compare-col.is-new .compare-tag {
+      color: var(--brand-highlight);
+    }
+
+    .swiss-cell {
+      font-size: var(--type-body);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .midu-btn-blur {
+      border-radius: var(--radius-pill);
+      padding: 12px 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .eeo-loop-band {
+        padding: 72px 0 0;
+      }
+      .midu-editorial-box {
+        padding-bottom: 56px;
+      }
+      .eeo-lifecycle-band,
+      .eeo-compare-band {
+        padding: 68px 0;
+      }
+      .eeo-wrap {
+        padding: 0 20px;
+      }
+    }
+
+    /* Scroll-Pinned Sticky Tab Runways (Role Workbench + Multi-Tab Modules) */
+    .navbar .nav-inner {
+      max-width: none;
+      width: 100%;
+      padding: 0 28px;
+    }
+
+    #roles > .container {
+      max-width: 1320px;
+    }
+
+    .role-scroll-runway {
+      position: relative;
+      height: 1100vh;
+    }
+
+    .role-scroll-sticky {
+      position: sticky;
+      top: 80px;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .role-scroll-sticky .role-switcher {
+      margin-bottom: 20px;
+    }
+
+    .role-scroll-sticky .workbench-grid {
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .role-scroll-sticky .role-steps {
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+      gap: 8px;
+    }
+
+    .role-scroll-sticky .role-step-item {
+      padding: 11px 14px;
+      gap: 11px;
+      border-radius: 12px;
+    }
+
+    .role-scroll-sticky .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .role-scroll-sticky .step-body h4 {
+      font-size: 14.5px;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .role-scroll-sticky .step-body p {
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .role-scroll-sticky .step-terminals {
+      margin-top: 5px;
+    }
+
+    .role-scroll-sticky .step-tag {
+      font-size: 11px;
+      padding: 1px 8px;
+    }
+
+    .role-scroll-sticky .workbench-preview {
+      position: relative;
+      top: auto;
+    }
+
+    #roleViewport {
+      height: auto;
+      max-height: min(560px, calc(100vh - 260px));
+      overflow-y: auto;
+      overscroll-behavior: auto;
+      scroll-behavior: auto;
+      font-size: 0;
+      line-height: 0;
+    }
+
+    .role-landscape-phones {
+      position: relative;
+      z-index: 2;
+      min-height: auto;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .role-landscape-phones[hidden] {
+      display: none !important;
+    }
+
+    .landscape-phone-bezel {
+      position: relative;
+      width: min(560px, 96%);
+      padding: 8px 10px 8px 18px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #27303F 0%, #0E131D 52%, #1C2330 100%);
+      box-shadow:
+        0 16px 36px rgba(11, 19, 36, 0.22),
+        0 0 0 1px rgba(11, 19, 36, 0.45),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+      cursor: zoom-in;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .landscape-phone-bezel::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #05070B;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+
+    .landscape-phone-bezel::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 30px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .landscape-phone-bezel:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 22px 46px rgba(9, 140, 157, 0.22),
+        0 0 0 1.5px var(--brand-main),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+    }
+
+    .landscape-phone-screen {
+      width: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: #0B0F17;
+    }
+
+    .landscape-phone-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #modules[hidden],
+    .menu-item[hidden] {
+      display: none !important;
+    }
+
+    #modules > .container {
+      max-width: 1480px;
+    }
+
+    .modules-scroll-runway {
+      position: relative;
+      height: 1600vh;
+    }
+
+    .modules-scroll-sticky {
+      position: sticky;
+      top: 80px;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 22px;
+      padding: 12px 0 0;
+    }
+
+    .modules-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 24px rgba(11, 19, 36, 0.06);
+    }
+
+    .mod-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .mod-pill:hover {
+      color: var(--ink-primary);
+      background: rgba(11, 19, 36, 0.04);
+    }
+
+    .mod-pill.active {
+      background: var(--brand-main);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(9, 140, 157, 0.24);
+    }
+
+    .mod-pill-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .mod-pill.active .mod-pill-num {
+      opacity: 0.92;
+    }
+
+    .modules-pinned-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    #modInfoPanel {
+      padding-top: 12px;
+      transition: opacity 0.18s ease;
+    }
+
+    #modViewport {
+      height: auto;
+      max-height: min(620px, calc(100vh - 230px));
+      overflow-y: auto;
+      overscroll-behavior: auto;
+      scroll-behavior: auto;
+      font-size: 0;
+      line-height: 0;
+    }
+
+    #modViewport[hidden],
+    #modMobileStage[hidden] {
+      display: none !important;
+    }
+
+    #modMobileStage {
+      height: auto;
+      padding: 26px 32px;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #modMobileStage .phone-bezel {
+      width: min(560px, 94%);
+      max-width: none;
+      padding: 8px 10px 8px 18px;
+      border-radius: 26px;
+    }
+
+    #modMobileStage .phone-screen {
+      max-height: none;
+      border-radius: 17px;
+    }
+
+    @media (max-width: 1024px) {
+      .modules-scroll-runway {
+        height: auto !important;
+      }
+
+      .modules-scroll-sticky {
+        position: relative;
+        top: auto;
+        min-height: auto;
+      }
+
+      .modules-pinned-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      #modViewport,
+      #modMobileStage {
+        height: auto;
+        max-height: 520px;
+      }
+
+      .role-scroll-runway {
+        height: auto !important;
+      }
+
+      .role-scroll-sticky {
+        position: relative;
+        top: auto;
+        min-height: auto;
+      }
+
+      .role-scroll-sticky .role-steps {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
+    /* 返回按钮与居中 Menu 胶囊在窄屏错开，避免重叠 */
+    @media (max-width: 520px) {
+      .nav-inner {
+        padding: 0 14px;
+      }
+      .nav-back-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      .nav-back-btn span {
+        display: none;
+      }
+      .menu-central {
+        left: auto;
+        right: 12px;
+        transform: none;
+        width: calc(100vw - 76px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../../../works.html" class="nav-back-btn" aria-label="返回作品集目录">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        <span>返回</span>
+      </a>
+      <a href="#" class="brand" aria-label="LINKWALL 首页">
+        <img class="brand-logo" src="Default/LinkWall_LOGO_V1_1.png" alt="LINKWALL" />
+        <span class="brand-sub">多端互动教学系统</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="menu-central" id="menuCentral" aria-label="主导航">
+    <div class="menu-head" id="menuToggle" role="button" tabindex="0" aria-expanded="false">
+      <div class="menu-btn-left">
+        <div class="menu-dots-2x2" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span>Menu</span>
+      </div>
+      <span class="menu-status" id="menuStatus">首页</span>
+    </div>
+    <div class="menu-dropdown">
+      <a class="menu-item" href="#"><span>01</span>首页</a>
+      <a class="menu-item" href="#loop"><span>02</span>教学闭环</a>
+      <a class="menu-item" href="#roles"><span>03</span>角色工作台</a>
+      <a class="menu-item" href="#spaces"><span>04</span>智慧空间</a>
+      <a class="menu-item" href="#modules" hidden><span>05</span>八大终端</a>
+      <a class="menu-item" href="#compare"><span>05</span>价值对比</a>
+      <a class="menu-item" href="#faq"><span>06</span>常见问题</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            教 · 学 · 管 · 评 · 测 · 软硬云一体
+          </span>
+          <h1 class="hero-title">
+            让每一间教室，成为<br />
+            <span class="highlight">数据驱动</span>的多端互动课堂
+          </h1>
+          <p class="hero-subtitle">
+            LINKWALL 多端互动教学系统打通大屏端、教学中心、小程序、小组屏、督导与数据中心，
+            以备授课一体化、常态化无感录播与 AI 智能督导，助力高校课堂从“经验驱动”迈向“数据驱动”。
+          </p>
+          <div class="hero-cta">
+            <a href="#roles" class="btn-primary">
+              <span>探索三大角色工作台</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-scroll-runway" id="heroScrollRunway">
+        <div class="hero-stage" id="heroStage">
+          <div class="cloud-halo" aria-hidden="true"></div>
+
+          <div class="hand-hint">
+            <span>下滑或点击切换各端实景 :-)</span>
+            <svg width="26" height="20" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4c8 1 16 6 20 15"></path>
+              <path d="M18 17l6 3 2-7"></path>
+            </svg>
+          </div>
+
+          <div class="hero-tabs" role="tablist" aria-label="多端实景切换">
+            <button class="hero-tab active" role="tab" aria-selected="true" data-hero-tab="0">大屏端授课</button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-hero-tab="1">教学中心备课</button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-hero-tab="2">小组屏研讨</button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-hero-tab="3">AI 督导巡课</button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-hero-tab="4">智慧数据看板</button>
+          </div>
+
+          <div class="triple-board-stage" id="heroTripleStage">
+            <div class="triple-board-wrap" id="heroTripleWrap" title="点击放大查看三屏原图">
+              <img
+                class="triple-board-ui"
+                src="Default/01-开始讲演.png"
+                alt="LinkWall 三屏全景开始讲演界面"
+              />
+              <img
+                class="triple-board-frame"
+                src="Default/01-LinkWall三屏 2.png"
+                alt="LinkWall 三屏硬件样机"
+              />
+            </div>
+            <div class="triple-board-caption">
+              <div>
+                <span class="mac-caption-title">01 大屏端 · LinkWall 三屏全景互动授课</span>
+                <span class="mac-caption-desc" style="margin-left: 10px;">三屏联动无界协同，课前一键开始讲演，融合课件、板书与多端互动。</span>
+              </div>
+              <button class="mac-zoom-btn" id="heroTripleZoom" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35M11 8v6M8 11h6"></path>
+                </svg>
+                <span>全屏预览</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="single-board-stage" id="heroGroupStage" hidden>
+            <div class="single-board-wrap" id="heroGroupWrap" title="点击放大查看小组屏原图">
+              <img
+                class="single-board-frame"
+                src="Default/大屏样机.png"
+                alt="LinkWall 大屏样机"
+              />
+              <img
+                class="single-board-ui"
+                src="Default/小组屏.png"
+                alt="LinkWall 小组研讨屏界面"
+              />
+            </div>
+            <div class="triple-board-caption">
+              <div>
+                <span class="mac-caption-title">04 小组屏 · 多屏协同分组研讨</span>
+                <span class="mac-caption-desc" style="margin-left: 10px;">分组任务下发至各研讨桌小组屏，支持成员在线协同、课件共享与实时互动。</span>
+              </div>
+              <button class="mac-zoom-btn" id="heroGroupZoom" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35M11 8v6M8 11h6"></path>
+                </svg>
+                <span>全屏预览</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mac-window" id="heroMacWindow" hidden>
+            <div class="mac-topbar">
+              <div class="mac-dots" aria-hidden="true">
+                <span class="mac-dot red"></span>
+                <span class="mac-dot yellow"></span>
+                <span class="mac-dot green"></span>
+              </div>
+              <div class="mac-url" id="heroWindowUrl">linkwall.edu.cn/teaching-center/my-courses</div>
+              <button class="mac-zoom-btn" id="heroZoomBtn" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35M11 8v6M8 11h6"></path>
+                </svg>
+                <span>全屏预览</span>
+              </button>
+            </div>
+            <div class="mac-viewport" id="heroViewport">
+              <img
+                id="heroWindowImg"
+                src="02教学中心/2.1.1.1_我的课程_我创建的_列表（1920）.png"
+                alt="教学中心课程列表实景"
+              />
+            </div>
+            <div class="mac-caption-bar">
+              <div>
+                <div class="mac-caption-title" id="heroCaptionTitle">02 教学中心 · 备授课与课程主页</div>
+                <div class="mac-caption-desc" id="heroCaptionDesc">统一管理课程大纲、课节课件、课堂表现与学情报告，备课成果无缝同步至教室大屏。</div>
+              </div>
+              <span class="eyebrow" style="font-size: 12px; padding: 4px 12px;">点击画面可放大查看原图</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="eeo-loop-band" id="loop">
+      <div class="eeo-wrap">
+        <div class="midu-editorial-box reveal">
+          <h2 class="midu-big-headline">
+            <strong>全流程数字化闭环。</strong><br />让教、学、管、评、测自然沉淀。
+          </h2>
+
+          <div class="midu-two-col">
+            <p class="lead">
+              <strong>从经验驱动迈向数据驱动。</strong> LINKWALL 将课前备课分发、课中多端互动与<br />常态化无感录播融为一体，<strong>让每一堂课都有反馈、可回溯、能复用。</strong>
+            </p>
+            <p class="sub">
+              支持标准数字教室、小组研讨教室、智慧阶梯教室与线上线下混合空间，统一软件底座覆盖全校教学全周期。
+            </p>
+          </div>
+
+          <a href="#roles" class="midu-btn-blur">
+            <span>↗</span>
+            <span>查看三大角色业务闭环</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="eeo-lifecycle-band">
+        <div class="eeo-wrap">
+          <div class="eeo-band-head reveal">
+            <div class="eeo-band-head-left">
+              <div class="eeo-band-eyebrow">TEACHING LIFECYCLE</div>
+              <h2 class="eeo-band-title">课前、课中、课后<br />全流程数字化教学闭环</h2>
+            </div>
+            <p class="eeo-band-desc">以真实高校课堂节奏为主线，串联备授课一体化、多屏实时互动、常态化无感录播与校本资源库建设，让每一次授课自然沉淀。</p>
+          </div>
+
+          <div class="editorial-cols-3 reveal">
+            <div class="ed-col">
+              <div class="ed-num">01</div>
+              <h3>课前 · 备授课一体化与资料分发</h3>
+              <p>教师在教学中心按课节编排课件、随堂题库与研讨任务，课前资料一键分发至学生小程序，教室登录大屏即刻开讲。</p>
+              <ul class="ed-list">
+                <li>云端备课直达教室大屏，告别 U 盘拷贝</li>
+                <li>预习资料一键推送，提前掌握学情基线</li>
+              </ul>
+            </div>
+
+            <div class="ed-col">
+              <div class="ed-num">02</div>
+              <h3>课中 · 多屏互动与无感录播</h3>
+              <p>大屏随堂推题统计、小程序弹幕签到、小组屏图文协同研讨；全程无感录制课堂实况，板书笔记课后扫码带走。</p>
+              <ul class="ed-list">
+                <li>随堂测验秒级可视化，精准定位知识盲区</li>
+                <li>AI 感知到课率与抬头率，无感支撑教学督导</li>
+              </ul>
+            </div>
+
+            <div class="ed-col">
+              <div class="ed-num">03</div>
+              <h3>课后 · 专属报告与资源沉淀</h3>
+              <p>自动生成学情统计与课堂表现报告；优质录播与课件经资源中心审核，一键发布至在线资源学习门户持续复用。</p>
+              <ul class="ed-list">
+                <li>作业布置、提交、批阅与回放复习一站闭环</li>
+                <li>教学成果自动汇入校级数据中心辅助决策</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="roles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>三大核心角色业务链路</span>
+          <h2 class="section-title">教师、学生、管理者各得其所</h2>
+          <p class="section-desc">
+            下滑或点击切换角色与业务步骤，直观查看 LINKWALL 如何将教师 5 步教学闭环、学生 3 步学习闭环与管理者 2 大中心串联成有机整体。
+          </p>
+        </div>
+
+        <div class="role-scroll-runway" id="roleScrollRunway">
+          <div class="role-scroll-sticky" id="roleScrollSticky">
+            <div class="role-switcher reveal" role="tablist" aria-label="角色切换">
+              <button class="role-btn active" role="tab" aria-selected="true" data-role="teacher">
+                <span>教师工作台</span>
+                <span class="role-count">5 步闭环</span>
+              </button>
+              <button class="role-btn" role="tab" aria-selected="false" data-role="student">
+                <span>学生学习端</span>
+                <span class="role-count">3 步闭环</span>
+              </button>
+              <button class="role-btn" role="tab" aria-selected="false" data-role="admin">
+                <span>学校管理员</span>
+                <span class="role-count">2 大中心</span>
+              </button>
+            </div>
+
+            <div class="workbench-grid reveal">
+              <div class="role-steps" id="roleStepsList"></div>
+
+              <div class="workbench-preview">
+                <div class="workbench-preview-wrap">
+                  <div class="workbench-halo" aria-hidden="true"></div>
+                  <div class="role-landscape-phones" id="roleLandscapePhones" hidden></div>
+                  <div class="mac-window" id="roleMacWindow">
+                    <div class="mac-topbar">
+                      <div class="mac-dots" aria-hidden="true">
+                        <span class="mac-dot red"></span>
+                        <span class="mac-dot yellow"></span>
+                        <span class="mac-dot green"></span>
+                      </div>
+                      <div class="mac-url" id="roleWindowUrl">linkwall.edu.cn/teaching-center</div>
+                      <button class="mac-zoom-btn" id="roleZoomBtn" type="button">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8"></circle>
+                          <path d="m21 21-4.35-4.35M11 8v6M8 11h6"></path>
+                        </svg>
+                        <span>放大查看</span>
+                      </button>
+                    </div>
+                    <div class="mac-viewport" id="roleViewport">
+                      <img id="roleWindowImg" src="02教学中心/2.1.2.1_我的课程_我创建的_课节安排.png" alt="角色工作台界面实景" />
+                    </div>
+                    <div class="mac-caption-bar">
+                      <div>
+                        <div class="mac-caption-title" id="roleCaptionTitle">步骤 1 · 教学中心备课</div>
+                        <div class="mac-caption-desc" id="roleCaptionDesc">按周次与课节组织课件、题库与互动环节，支持一键复用历史课程。</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="spaces">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>多形态智慧教学空间适配</span>
+          <h2 class="section-title">一套系统，灵活覆盖全校各类教室</h2>
+          <p class="section-desc">
+            无论是常态化标准数字教室、强调协作的小组研讨教室，还是百人级阶梯教室与跨校区混合空间，均可按需组合终端，统一管理底座。
+          </p>
+        </div>
+
+        <div class="spaces-grid">
+          <article class="space-card reveal">
+            <div class="space-visual" title="点击放大查看实景">
+              <img src="Default/教室类型-标准数字教室.jpg" alt="标准数字教室实景" />
+            </div>
+            <h3>标准数字教室</h3>
+            <p>满足日常通识课与专业课高频教学，大屏一键调取备课资料，课堂板书与音视频无感录制，学生扫码带走笔记。</p>
+            <div class="space-tags">
+              <span>大屏端</span>
+              <span>教学中心</span>
+              <span>小程序</span>
+            </div>
+          </article>
+
+          <article class="space-card reveal">
+            <div class="space-visual" title="点击放大查看实景">
+              <img src="Default/教室类型-小组研讨教室.jpg" alt="小组研讨教室实景" />
+            </div>
+            <h3>小组研讨教室</h3>
+            <p>主屏与多块小组屏实时联动，支持分组题库推题、小程序同步图文答案与跨组作品投屏点评，激发探究式学习。</p>
+            <div class="space-tags">
+              <span>大屏端</span>
+              <span>多台小组屏</span>
+              <span>分组研讨</span>
+            </div>
+          </article>
+
+          <article class="space-card reveal">
+            <div class="space-visual" title="点击放大查看实景">
+              <img src="Default/教室类型-智慧阶梯教室.png" alt="智慧阶梯教室实景" />
+            </div>
+            <h3>智慧阶梯教室</h3>
+            <p>针对百人级公共大课，提供高并发扫码签到、实时弹幕互动与随堂测验统计，让后排学生同样深度参与课堂。</p>
+            <div class="space-tags">
+              <span>大屏端</span>
+              <span>小程序弹幕</span>
+              <span>AI 巡课</span>
+            </div>
+          </article>
+
+          <article class="space-card reveal">
+            <div class="space-visual" title="点击放大查看实景">
+              <img src="Default/教室类型-线上线下混合空间.jpg" alt="线上线下混合空间实景" />
+            </div>
+            <h3>线上线下混合空间</h3>
+            <p>课堂内容同步沉淀至资源中心，一键上架校本在线学习门户，实现跨校区同上一堂课与课后异步深度学习。</p>
+            <div class="space-tags">
+              <span>无感录播</span>
+              <span>资源中心</span>
+              <span>在线门户</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="modules" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>八大协同终端核心能力</span>
+          <h2 class="section-title">八端一体协同，覆盖教学全场景</h2>
+          <p class="section-desc">
+            从教室大屏授课、教学中心备课、小程序互动与小组屏研讨，到 AI 督导巡课、数据驾驶舱、校本资源库与在线学习门户，八大终端数据互通、各司其职，构建软硬云一体的智慧教学底座。
+          </p>
+        </div>
+
+        <div class="modules-scroll-runway" id="modulesScrollRunway">
+          <div class="modules-scroll-sticky" id="modulesScrollSticky">
+            <div class="modules-switcher" id="modulesSwitcher" role="tablist" aria-label="八大终端切换"></div>
+
+            <div class="modules-pinned-grid">
+              <div class="module-info" id="modInfoPanel">
+                <div class="module-index">
+                  <span class="module-index-num" id="modIndexNum">01</span>
+                  <span id="modIndexLabel">教室大屏端</span>
+                </div>
+                <h3 id="modTitle">高互动课堂主屏，让讲解与反馈同频</h3>
+                <p class="module-lead" id="modLead">专为教室智慧黑板与交互大屏打造，集课件批注、随堂推题统计、实时分组与无感录播控制于一体，大幅降低教师操作负担。</p>
+                <ul class="module-features" id="modFeatures"></ul>
+                <div class="sub-tabs" id="modSubTabs"></div>
+              </div>
+
+              <div class="module-media">
+                <div class="module-glow" aria-hidden="true"></div>
+                <div class="mac-window">
+                  <div class="mac-topbar">
+                    <div class="mac-dots"><span class="mac-dot red"></span><span class="mac-dot yellow"></span><span class="mac-dot green"></span></div>
+                    <div class="mac-url" id="modWindowUrl">linkwall.edu.cn/bigscreen/quiz-stats</div>
+                    <button class="mac-zoom-btn" id="modZoomBtn" type="button">放大</button>
+                  </div>
+                  <div class="mac-viewport" id="modViewport">
+                    <img id="modWindowImg" src="01大屏端/5.6.4.3_工具_题目全屏_统计（已结束）.png" alt="01 大屏端 随堂推题统计" data-title="01 大屏端 · 随堂推题全屏统计" />
+                  </div>
+                  <div class="mobile-stage" id="modMobileStage" hidden>
+                    <div class="phone-bezel active-phone" data-phone-idx="0" data-lightbox-src="02小程序端/9.1.1.1_听讲人听课主页.png" data-lightbox-title="03 移动端小程序 · 听讲人听课主页">
+                      <div class="phone-screen">
+                        <img src="02小程序端/9.1.1.1_听讲人听课主页.png" alt="小程序 听讲人听课主页" />
+                      </div>
+                    </div>
+                    <div class="phone-bezel secondary-phone" data-phone-idx="1" data-lightbox-src="02小程序端/9.2.1_听讲人听课主页_弹幕.png" data-lightbox-title="03 移动端小程序 · 课堂弹幕互动">
+                      <div class="phone-screen">
+                        <img src="02小程序端/9.2.1_听讲人听课主页_弹幕.png" alt="小程序 课堂弹幕互动" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="eeo-compare-band" id="compare">
+      <div class="eeo-wrap">
+        <div class="eeo-band-head reveal">
+          <div class="eeo-band-head-left">
+            <div class="eeo-band-eyebrow">DATA-DRIVEN GOVERNANCE</div>
+            <h2 class="eeo-band-title">从“经验驱动”向“数据驱动”跨越</h2>
+          </div>
+          <p class="eeo-band-desc">打破传统教室设备孤岛，让每一次互动、板书与督导都沉淀为可衡量的校级教学数字资产。</p>
+        </div>
+
+        <div class="compare-table reveal">
+          <div class="compare-col">
+            <span class="compare-tag">BEFORE · 传统经验驱动课堂</span>
+            <h3>终端割裂，过程难以量化沉淀</h3>
+            <ul class="compare-ul">
+              <li><strong>备授课割裂：</strong>U 盘拷贝课件、多软件切换繁琐，课前预习与课堂互动脱节。</li>
+              <li><strong>单向灌输：</strong>大班课难以全员作答统计，学生参与度仅凭主观印象。</li>
+              <li><strong>资产流失：</strong>下课即清屏，板书讲解无法沉淀，校本资源难以积累复用。</li>
+              <li><strong>督导低效：</strong>人工推门听课覆盖率低，缺乏持续客观的过程性数据依据。</li>
+            </ul>
+          </div>
+
+          <div class="compare-col is-new">
+            <span class="compare-tag">AFTER · LINKWALL 多端互动课堂</span>
+            <h3>软硬云一体，教学成果自然沉淀</h3>
+            <ul class="compare-ul">
+              <li><strong>备授课一体化：</strong>教学中心云端备课、一键分发，进教室登录即刻授课。</li>
+              <li><strong>全员高频互动：</strong>大屏推题、小程序弹幕、小组屏图文研讨毫秒级联动。</li>
+              <li><strong>无感沉淀复用：</strong>常态化录播 + 板书扫码带走，一键归档并上架门户。</li>
+              <li><strong>AI 督导与决策：</strong>巡课墙 + AI 到课率/抬头率报告，校级驾驶舱全局洞察。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="swiss-grid reveal">
+          <div class="swiss-cell">备授课一体化</div>
+          <div class="swiss-cell">课前资料一键分发</div>
+          <div class="swiss-cell">常态化无感录播</div>
+          <div class="swiss-cell">板书扫码带走</div>
+          <div class="swiss-cell">随堂推题秒级统计</div>
+          <div class="swiss-cell">分组研讨图文同步</div>
+          <div class="swiss-cell">小程序免安装互动</div>
+          <div class="swiss-cell">课堂弹幕实时上墙</div>
+          <div class="swiss-cell">专属课堂学情报告</div>
+          <div class="swiss-cell">多路高清实时巡课墙</div>
+          <div class="swiss-cell">AI 到课率 / 抬头率</div>
+          <div class="swiss-cell">AI 智能督导报告</div>
+          <div class="swiss-cell">校本资源库审核管理</div>
+          <div class="swiss-cell">在线学习门户发布</div>
+          <div class="swiss-cell">云端 / 本地 / 混合部署</div>
+          <div class="swiss-cell">私有化数据不出校</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>常见问题解答</span>
+          <h2 class="section-title">高校信息化落地前，您可能关心的问题</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>系统支持哪些部署方式？能否满足高校“数据不出校”的安全要求？</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel" style="max-height: 240px;">
+              <div class="faq-content">
+                LINKWALL 支持公有云、校内本地化私有部署及混合云三种架构。选择本地部署时，所有课堂录播视频、教学资源、学情数据与 AI 督导分析均存储在校园数据中心内网，严格满足等保合规与“数据不出校”要求。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>学生使用课堂互动功能需要下载专门的 App 吗？</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                完全不需要。学生直接使用微信小程序扫码即可进入当前课程的听课主页，完成签到、随堂答题、弹幕互动、拍照上传小组答案以及课后查看作业与板书回放，零安装门槛。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>已建成的普通多媒体教室能否逐步平滑升级，无需一次性推倒重建？</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                可以。系统采用模块化软硬云一体设计：普通教室可先通过部署大屏端软件 + 教学中心 + 小程序快速实现备授课一体化与互动教学；研讨教室再按需增配多台小组屏，全校统一接入督导中心、数据中心与资源门户。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>常态化无感录播与“板书扫码带走”需要教师课前手动调试吗？</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                无需手动调试。系统与教务课表自动联动，上课铃响自动开启无感录制，下课自动切片归档至对应课节与资源中心；教师书写的所有大屏板书自动生成带二维码的笔记页面，学生扫码即可保存复习。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>AI 督导报告包含哪些核心指标？如何辅助教学质量提升？</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-content">
+                AI 督导报告自动汇总课堂到课率、学生抬头率趋势、师生问答与推题互动频次等客观过程数据，并与督导专家的在线打分评语融合呈现，帮助教务与教师精准复盘课堂节奏，推动教学持续改进。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-inner">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>开启高校智慧教学新范式</span>
+            <h2>准备好体验 LINKWALL<br />多端互动课堂了吗？</h2>
+            <p>深入浏览八大协同终端与三大角色闭环，获取契合贵校教室形态与部署规范的智慧教学方案。</p>
+            <div class="hero-cta">
+              <a href="#roles" class="btn-primary">探索三大角色流程</a>
+              <a href="#spaces" class="btn-secondary">查看智慧教学空间</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand" aria-label="LINKWALL 首页">
+            <img class="brand-logo" src="Default/LinkWall_LOGO_V1_1.png" alt="LINKWALL" />
+          </a>
+          <p>多端互动教学系统 · 覆盖教、学、管、评、测全流程数字化，软硬云一体赋能高等教育高质量发展。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>核心终端</h4>
+          <ul>
+            <li><a href="#roles" data-jump-role="teacher" data-jump-step="1">教室大屏端</a></li>
+            <li><a href="#roles" data-jump-role="teacher" data-jump-step="0">教学中心</a></li>
+            <li><a href="#roles" data-jump-role="student" data-jump-step="1">移动端小程序</a></li>
+            <li><a href="#heroStage" data-jump-hero="2">小组研讨屏</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>管理与资源</h4>
+          <ul>
+            <li><a href="#roles" data-jump-role="admin" data-jump-step="0">AI 督导中心</a></li>
+            <li><a href="#roles" data-jump-role="admin" data-jump-step="1">校级数据中心</a></li>
+            <li><a href="#roles" data-jump-role="teacher" data-jump-step="3">校本资源中心</a></li>
+            <li><a href="#roles" data-jump-role="teacher" data-jump-step="4">在线学习门户</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>方案与部署</h4>
+          <ul>
+            <li><a href="#spaces">多形态智慧教室</a></li>
+            <li><a href="#compare">经验驱动 → 数据驱动</a></li>
+            <li><a href="#faq">本地化与安全部署</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LINKWALL 多端互动教学系统. All rights reserved.</span>
+        <span>支持云端 / 本地 / 混合部署 · 数据不出校</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片全屏预览">
+    <div class="lightbox-bar">
+      <div>
+        <span class="lightbox-title" id="lightboxTitle">界面实景预览</span>
+        <span class="lightbox-sub">按 ESC 或点击空白处关闭</span>
+      </div>
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="全屏预览图" />
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="demoModalClose" type="button" aria-label="关闭弹窗">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div id="demoFormWrap">
+        <h3 id="demoModalTitle">预约 LINKWALL 产品演示</h3>
+        <p class="modal-desc">留下您的联系信息，解决方案专家将在 1 个工作日内为您安排多端实景演示。</p>
+        <form id="demoForm">
+          <div class="form-group">
+            <label for="demoName">您的姓名</label>
+            <input id="demoName" type="text" placeholder="例如：张老师" required />
+          </div>
+          <div class="form-group">
+            <label for="demoOrg">学校 / 机构名称</label>
+            <input id="demoOrg" type="text" placeholder="例如：XX 大学教务处 / 信息中心" required />
+          </div>
+          <div class="form-group">
+            <label for="demoPhone">联系电话</label>
+            <input id="demoPhone" type="tel" placeholder="请输入 11 位手机号" required />
+          </div>
+          <div class="form-group">
+            <label for="demoScene">重点关注场景</label>
+            <select id="demoScene">
+              <option value="全套多端互动教学方案">全套多端互动教学方案（教·学·管·评·测）</option>
+              <option value="标准教室与小组研讨教室建设">标准教室与小组研讨教室建设</option>
+              <option value="AI 督导中心与校级数据中心">AI 督导中心与校级数据中心</option>
+              <option value="校本资源库与在线学习门户">校本资源库与在线学习门户</option>
+            </select>
+          </div>
+          <button class="btn-primary" type="submit" style="width: 100%; margin-top: 8px;">提交预约申请</button>
+        </form>
+      </div>
+
+      <div id="demoSuccessWrap" class="modal-success" hidden>
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <h3>预约已收到</h3>
+        <p class="modal-desc" style="margin-top: 8px;">感谢关注 LINKWALL 多端互动教学系统！我们的高校解决方案顾问将尽快与您联系并安排专属演示。</p>
+        <button class="btn-secondary" id="demoSuccessDone" type="button" style="margin-top: 8px;">返回浏览页面</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const menuCentral = document.getElementById('menuCentral');
+      const menuToggle = document.getElementById('menuToggle');
+
+      function toggleFloatingMenu(force) {
+        const open = typeof force === 'boolean' ? force : !menuCentral.classList.contains('open');
+        menuCentral.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+      }
+
+      menuToggle.addEventListener('click', () => toggleFloatingMenu());
+      menuToggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFloatingMenu();
+        }
+      });
+
+      const menuStatus = document.getElementById('menuStatus');
+      const menuItems = Array.from(menuCentral.querySelectorAll('.menu-item:not([hidden])'));
+      const menuSections = menuItems.map((el) => {
+        const href = el.getAttribute('href');
+        const clone = el.cloneNode(true);
+        const numSpan = clone.querySelector('span');
+        if (numSpan) numSpan.remove();
+        const label = clone.textContent.trim();
+        return { el, label, target: href && href.startsWith('#') && href.length > 1 ? document.querySelector(href) : null };
+      });
+
+      function setActiveMenuByIndex(activeIdx) {
+        menuItems.forEach((item, i) => item.classList.toggle('active', i === activeIdx));
+        if (menuStatus && menuSections[activeIdx]) {
+          menuStatus.textContent = menuSections[activeIdx].label;
+        }
+      }
+
+      function updateActiveMenuItem() {
+        const triggerY = window.innerHeight * 0.35;
+        let activeIdx = 0;
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          activeIdx = menuSections.length - 1;
+        } else {
+          for (let i = menuSections.length - 1; i >= 1; i--) {
+            const sec = menuSections[i].target;
+            if (sec && sec.getBoundingClientRect().top <= triggerY) {
+              activeIdx = i;
+              break;
+            }
+          }
+        }
+        setActiveMenuByIndex(activeIdx);
+      }
+
+      let menuSpyRaf = false;
+      window.addEventListener('scroll', () => {
+        if (!menuSpyRaf) {
+          menuSpyRaf = true;
+          requestAnimationFrame(() => {
+            menuSpyRaf = false;
+            updateActiveMenuItem();
+          });
+        }
+      }, { passive: true });
+      updateActiveMenuItem();
+
+      menuItems.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          setActiveMenuByIndex(idx);
+          toggleFloatingMenu(false);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (menuCentral.classList.contains('open') && !menuCentral.contains(e.target)) {
+          toggleFloatingMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuCentral.classList.contains('open')) {
+          toggleFloatingMenu(false);
+        }
+      });
+
+      const heroSlides = [
+        {
+          isTriple: true,
+          url: 'linkwall.edu.cn/classroom/triple-screen',
+          src: 'Default/01-开始讲演.png',
+          title: '01 大屏端 · LinkWall 三屏全景互动授课',
+          desc: '三屏联动无界协同，课前一键开始讲演，融合课件、板书与多端互动。'
+        },
+        {
+          url: 'linkwall.edu.cn/teaching-center/my-courses',
+          src: '02教学中心/2.1.1.1_我的课程_我创建的_列表（1920）.png',
+          title: '02 教学中心 · 备授课与课程主页',
+          desc: '统一管理课程大纲、课节课件、课堂表现与学情报告，备课成果无缝同步至教室大屏。'
+        },
+        {
+          isGroupBoard: true,
+          url: 'linkwall.edu.cn/group-screen/collab-quiz',
+          src: 'Default/小组屏.png',
+          title: '04 小组屏 · 多屏协同分组研讨',
+          desc: '分组任务下发至各研讨桌小组屏，支持成员在线协同、课件共享与实时互动。'
+        },
+        {
+          url: 'linkwall.edu.cn/supervision/ai-report-detail',
+          src: '04督导中心/2.3.2_结果统计_督导记录详情页（有AI）（AI优先级高）.png',
+          title: '05 督导中心 · AI 智能督导记录详情页',
+          desc: 'AI 实时统计到课率、抬头率与课堂互动频次，结合专家评语输出客观可追溯的智能督导报告（支持框内滚动浏览完整长页）。'
+        },
+        {
+          url: 'linkwall.edu.cn/data-center/course-building',
+          src: '05数据中心/课程建设.png',
+          title: '06 数据中心 · 智慧教学实时数据看板',
+          desc: '校级全景驾驶舱实时汇聚开课率、互动频次与教学资产沉淀，辅助学校科学决策。'
+        }
+      ];
+
+      const heroTabBtns = document.querySelectorAll('[data-hero-tab]');
+      const heroTripleStage = document.getElementById('heroTripleStage');
+      const heroGroupStage = document.getElementById('heroGroupStage');
+      const heroMacWindow = document.getElementById('heroMacWindow');
+      const heroImg = document.getElementById('heroWindowImg');
+      const heroUrl = document.getElementById('heroWindowUrl');
+      const heroCapTitle = document.getElementById('heroCaptionTitle');
+      const heroCapDesc = document.getElementById('heroCaptionDesc');
+      let currentHeroIdx = 0;
+
+      function switchHeroTab(idx) {
+        currentHeroIdx = idx;
+        const item = heroSlides[idx];
+        heroTabBtns.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        if (item.isTriple) {
+          heroTripleStage.hidden = false;
+          heroGroupStage.hidden = true;
+          heroMacWindow.hidden = true;
+          return;
+        }
+        if (item.isGroupBoard) {
+          heroTripleStage.hidden = true;
+          heroGroupStage.hidden = false;
+          heroMacWindow.hidden = true;
+          return;
+        }
+        heroTripleStage.hidden = true;
+        heroGroupStage.hidden = true;
+        heroMacWindow.hidden = false;
+        heroImg.style.opacity = '0.35';
+        setTimeout(() => {
+          heroImg.src = item.src;
+          heroImg.alt = item.title;
+          heroUrl.textContent = item.url;
+          heroCapTitle.textContent = item.title;
+          heroCapDesc.textContent = item.desc;
+          heroImg.style.opacity = '1';
+        }, 120);
+      }
+
+      const heroScrollRunway = document.getElementById('heroScrollRunway');
+      const heroStageEl = document.getElementById('heroStage');
+      const heroViewportEl = document.getElementById('heroViewport');
+      const heroTabRanges = [
+        [0.00, 0.16],
+        [0.16, 0.32],
+        [0.32, 0.48],
+        [0.48, 0.84],
+        [0.84, 1.00]
+      ];
+      let heroScrollRaf = false;
+      let isManualTabScroll = false;
+      let manualScrollTimer = null;
+      let pendingSupervisionSub = null;
+
+      function applySupervisionScroll(sub) {
+        if (!heroViewportEl) return;
+        const maxInner = heroViewportEl.scrollHeight - heroViewportEl.clientHeight;
+        if (maxInner > 0) {
+          heroViewportEl.scrollTop = Math.round(sub * maxInner);
+        }
+      }
+
+      heroImg.addEventListener('load', () => {
+        if (currentHeroIdx === 3 && pendingSupervisionSub !== null) {
+          requestAnimationFrame(() => applySupervisionScroll(pendingSupervisionSub));
+        }
+      });
+
+      function syncHeroTabFromScroll() {
+        heroScrollRaf = false;
+        if (isManualTabScroll || window.innerWidth <= 768 || !heroScrollRunway || !heroStageEl) return;
+        const rect = heroScrollRunway.getBoundingClientRect();
+        const stickyTop = 80;
+        const totalTravel = heroScrollRunway.offsetHeight - heroStageEl.offsetHeight;
+        if (totalTravel <= 0) return;
+
+        const scrolled = stickyTop - rect.top;
+        if (scrolled <= 0) {
+          pendingSupervisionSub = null;
+          if (currentHeroIdx !== 0) switchHeroTab(0);
+          return;
+        }
+        if (scrolled >= totalTravel) {
+          pendingSupervisionSub = null;
+          if (currentHeroIdx !== heroSlides.length - 1) switchHeroTab(heroSlides.length - 1);
+          return;
+        }
+
+        const progress = scrolled / totalTravel;
+        const heroSafeBand = 0.028;
+        const curRange = heroTabRanges[currentHeroIdx];
+        let targetIdx = currentHeroIdx;
+        if (!curRange || progress > curRange[1] + heroSafeBand || progress < curRange[0] - heroSafeBand) {
+          targetIdx = heroSlides.length - 1;
+          for (let i = 0; i < heroTabRanges.length; i++) {
+            if (progress < heroTabRanges[i][1]) {
+              targetIdx = i;
+              break;
+            }
+          }
+        }
+
+        if (targetIdx === 3) {
+          const [start, end] = heroTabRanges[3];
+          const raw = (progress - start) / (end - start);
+          const pad = 0.14;
+          const sub = raw <= pad ? 0 : raw >= 1 - pad ? 1 : (raw - pad) / (1 - pad * 2);
+          pendingSupervisionSub = sub;
+          if (currentHeroIdx !== 3) {
+            switchHeroTab(3);
+          } else {
+            applySupervisionScroll(sub);
+          }
+        } else {
+          pendingSupervisionSub = null;
+          if (currentHeroIdx !== targetIdx) {
+            switchHeroTab(targetIdx);
+          }
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!heroScrollRaf) {
+          heroScrollRaf = true;
+          requestAnimationFrame(syncHeroTabFromScroll);
+        }
+      }, { passive: true });
+
+      heroTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.heroTab);
+          pendingSupervisionSub = idx === 3 ? 0 : null;
+          switchHeroTab(idx);
+          if (window.innerWidth > 768 && heroScrollRunway && heroStageEl) {
+            const totalTravel = heroScrollRunway.offsetHeight - heroStageEl.offsetHeight;
+            if (totalTravel > 0) {
+              const runwayDocTop = heroScrollRunway.getBoundingClientRect().top + window.scrollY;
+              const [start, end] = heroTabRanges[idx];
+              const targetProgress = start + (end - start) * 0.08;
+              const targetY = runwayDocTop - 80 + targetProgress * totalTravel;
+              isManualTabScroll = true;
+              clearTimeout(manualScrollTimer);
+              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+              manualScrollTimer = setTimeout(() => { isManualTabScroll = false; }, 650);
+            }
+          }
+        });
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, title) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title || '产品实景放大预览';
+        lightboxTitle.textContent = title || '产品实景放大预览';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.querySelectorAll('.space-visual img').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img.src, img.alt));
+      });
+
+      document.getElementById('heroTripleWrap').addEventListener('click', () => {
+        openLightbox(heroSlides[0].src, heroSlides[0].title);
+      });
+      document.getElementById('heroTripleZoom').addEventListener('click', () => {
+        openLightbox(heroSlides[0].src, heroSlides[0].title);
+      });
+      document.getElementById('heroGroupWrap').addEventListener('click', () => {
+        openLightbox(heroSlides[2].src, heroSlides[2].title);
+      });
+      document.getElementById('heroGroupZoom').addEventListener('click', () => {
+        openLightbox(heroSlides[2].src, heroSlides[2].title);
+      });
+      document.getElementById('heroViewport').addEventListener('click', () => {
+        const item = heroSlides[currentHeroIdx];
+        openLightbox(item.src, item.title);
+      });
+      document.getElementById('heroZoomBtn').addEventListener('click', () => {
+        const item = heroSlides[currentHeroIdx];
+        openLightbox(item.src, item.title);
+      });
+
+      const roleData = {
+        teacher: [
+          {
+            title: '教学中心备课',
+            desc: '按课节编排课件、随堂测验与研讨题库，课前资料一键分发，同步直达教室大屏。',
+            tags: ['教学中心'],
+            url: 'linkwall.edu.cn/teaching-center/lesson-plan',
+            src: '02教学中心/2.1.2.1_我的课程_我创建的_课节安排.png',
+            caption: '教师闭环 1/5 · 教学中心备课与课节安排'
+          },
+          {
+            title: '大屏端授课',
+            desc: '教室大屏一键开启互动教学，支持随堂推题秒级统计、分组研讨与常态化无感录播。',
+            tags: ['大屏端'],
+            url: 'linkwall.edu.cn/bigscreen/whiteboard',
+            src: 'Default/5.6.3.1_板书.png',
+            caption: '教师闭环 2/5 · 大屏端板书与互动授课'
+          },
+          {
+            title: '查看上课情况、布置作业',
+            desc: '课后在教学中心与小程序即时查看专属课堂报告、学生课堂表现，并在线布置批阅作业。',
+            tags: ['教学中心', '小程序'],
+            url: 'linkwall.edu.cn/teaching-center/class-performance',
+            src: '02教学中心/2.1.2.9.1.1_我的课程_我创建的_开课记录_课堂表现.png',
+            caption: '教师闭环 3/5 · 开课记录、课堂表现与作业布置'
+          },
+          {
+            title: '资源中心管理课程资源',
+            desc: '将优质课件、常态化课堂录播视频归档至资源中心，进行分类管理与校本资源审核。',
+            tags: ['资源中心'],
+            url: 'linkwall.edu.cn/resource-center/files',
+            src: '06资源中心/2.1资源中心-文件资源管理.png',
+            caption: '教师闭环 4/5 · 资源中心管理与审核课程资源'
+          },
+          {
+            title: '在线学习门户发布线上内容',
+            desc: '审核通过的精品课程与微课一键上架在线资源学习门户网站，支持全校师生线上深度学习。',
+            tags: ['在线学习门户'],
+            url: 'portal.linkwall.edu.cn',
+            src: '07在线资源学习门户网站/1.1_资源门户首页.png',
+            caption: '教师闭环 5/5 · 在线资源学习门户发布线上学习内容'
+          }
+        ],
+        student: [
+          {
+            title: '教室使用大屏端听课',
+            desc: '在大屏端清晰观看课件批注、推题解析与分组进度，课后板书与录播扫码即可带走复习。',
+            tags: ['大屏端'],
+            url: 'linkwall.edu.cn/bigscreen/presentation',
+            src: 'Default/01-开始讲演_单屏.png',
+            caption: '学生闭环 1/3 · 教室大屏端沉浸式听课'
+          },
+          {
+            title: '小程序、小组屏参与互动',
+            desc: '通过微信小程序免安装扫码签到、发弹幕、答测验，并与研讨桌小组屏同步提交图文研讨成果。',
+            tags: ['小程序', '小组屏'],
+            url: 'linkwall.edu.cn/miniprogram/interactive-quiz',
+            src: 'Default/9.5.2.5_听讲人_抢答5.png',
+            landscapePhones: [
+              { src: 'Default/9.5.2.5_听讲人_抢答5.png', title: '学生闭环 2/3 · 小程序横屏抢答互动' },
+              { src: 'Default/9.6.2.3_听讲人_推题弹窗_未选（列表仅有一题）.png', title: '学生闭环 2/3 · 小程序横屏随堂推题作答' }
+            ],
+            caption: '学生闭环 2/3 · 小程序与小组屏联动参与课堂互动'
+          },
+          {
+            title: '查看上课情况、完成作业',
+            desc: '课后登录教学中心或小程序回看课堂学情详情、板书录播，并按时提交线上作业巩固知识。',
+            tags: ['教学中心', '小程序'],
+            url: 'linkwall.edu.cn/teaching-center/learning-details',
+            src: 'Default/2.2.2.1_我的课程_我参与的_课节安排.png',
+            caption: '学生闭环 3/3 · 查看个人学情详情与完成课后作业'
+          }
+        ],
+        admin: [
+          {
+            title: '督导中心督导教师课程',
+            desc: '通过实时巡课墙一屏掌握全校开课动态，结合 AI 到课率、抬头率与智能督导报告开展客观评价。',
+            tags: ['督导中心'],
+            url: 'linkwall.edu.cn/supervision/live-wall',
+            src: 'Default/1.1.3实时巡课-巡课墙全屏模式2.png',
+            caption: '管理员中心 1/2 · 督导中心实时巡课与 AI 智能督导'
+          },
+          {
+            title: '数据中心沉淀教学成果、查看分析资料',
+            desc: '全局统筹全校课程开设、互动活跃度与教学成果沉淀，支持多维度下钻分析与大屏汇报展示。',
+            tags: ['数据中心'],
+            url: 'linkwall.edu.cn/data-center/overview',
+            src: '05数据中心/1.1首页.png',
+            caption: '管理员中心 2/2 · 数据中心沉淀教学成果与全景分析'
+          }
+        ]
+      };
+
+      const roleBtns = document.querySelectorAll('[data-role]');
+      const roleStepsList = document.getElementById('roleStepsList');
+      const roleWindowUrl = document.getElementById('roleWindowUrl');
+      const roleWindowImg = document.getElementById('roleWindowImg');
+      const roleCaptionTitle = document.getElementById('roleCaptionTitle');
+      const roleCaptionDesc = document.getElementById('roleCaptionDesc');
+      let currentRole = 'teacher';
+      let currentStepIdx = 0;
+
+      function renderRoleSteps(roleKey) {
+        currentRole = roleKey;
+        currentStepIdx = 0;
+        const steps = roleData[roleKey];
+        roleStepsList.innerHTML = steps.map((step, i) => `
+          <button type="button" class="role-step-item ${i === 0 ? 'active' : ''}" data-step-idx="${i}">
+            <span class="step-num">${i + 1}</span>
+            <div class="step-body">
+              <h4>${step.title}</h4>
+              <p>${step.desc}</p>
+              <div class="step-terminals">
+                ${step.tags.map((t) => `<span class="step-tag">${t}</span>`).join('')}
+              </div>
+            </div>
+          </button>
+        `).join('');
+
+        roleStepsList.querySelectorAll('.role-step-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectRoleStep(Number(btn.dataset.stepIdx));
+          });
+        });
+
+        updateRolePreview(0);
+      }
+
+      function selectRoleStep(idx) {
+        currentStepIdx = idx;
+        roleStepsList.querySelectorAll('.role-step-item').forEach((el, i) => {
+          el.classList.toggle('active', i === idx);
+        });
+        updateRolePreview(idx);
+      }
+
+      const roleLandscapePhones = document.getElementById('roleLandscapePhones');
+      const roleMacWindow = document.getElementById('roleMacWindow');
+
+      function updateRolePreview(idx) {
+        const step = roleData[currentRole][idx];
+        if (step.landscapePhones && step.landscapePhones.length) {
+          roleMacWindow.hidden = true;
+          roleLandscapePhones.hidden = false;
+          roleLandscapePhones.innerHTML = step.landscapePhones.map((p, pIdx) => `
+            <div class="landscape-phone-bezel" data-phone-item="${pIdx}" title="点击放大查看">
+              <div class="landscape-phone-screen">
+                <img src="${p.src}" alt="${p.title}" />
+              </div>
+            </div>
+          `).join('');
+          roleLandscapePhones.querySelectorAll('.landscape-phone-bezel').forEach((el, pIdx) => {
+            el.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const p = step.landscapePhones[pIdx];
+              openLightbox(p.src, p.title);
+            });
+          });
+          return;
+        }
+        roleLandscapePhones.hidden = true;
+        roleMacWindow.hidden = false;
+        roleWindowImg.style.opacity = '0.35';
+        setTimeout(() => {
+          roleWindowImg.src = step.src;
+          roleWindowImg.alt = step.caption;
+          roleWindowUrl.textContent = step.url;
+          roleCaptionTitle.textContent = step.caption;
+          roleCaptionDesc.textContent = step.desc;
+          roleWindowImg.style.opacity = '1';
+        }, 110);
+      }
+
+      const roleScrollRunway = document.getElementById('roleScrollRunway');
+      const roleScrollSticky = document.getElementById('roleScrollSticky');
+      const roleTimeline = [];
+      ['teacher', 'student', 'admin'].forEach((rk) => {
+        roleData[rk].forEach((_, sIdx) => roleTimeline.push({ role: rk, step: sIdx }));
+      });
+      let isManualRoleScroll = false;
+      let manualRoleTimer = null;
+
+      function setRoleButtonUI(roleKey) {
+        roleBtns.forEach((b) => {
+          const active = b.dataset.role === roleKey;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function scrollToRoleTimelineIndex(flatIdx) {
+        if (window.innerWidth <= 1024 || !roleScrollRunway || !roleScrollSticky) {
+          const rolesSec = document.getElementById('roles');
+          if (rolesSec) rolesSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const totalTravel = roleScrollRunway.offsetHeight - roleScrollSticky.offsetHeight;
+        if (totalTravel <= 0) return;
+        const runwayTop = roleScrollRunway.getBoundingClientRect().top + window.scrollY;
+        const targetY = runwayTop - 80 + ((flatIdx + 0.22) / roleTimeline.length) * totalTravel;
+        isManualRoleScroll = true;
+        clearTimeout(manualRoleTimer);
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        manualRoleTimer = setTimeout(() => { isManualRoleScroll = false; }, 1200);
+      }
+
+      function applyRoleTimelineState(roleKey, stepIdx, syncScroll) {
+        if (roleKey !== currentRole) {
+          setRoleButtonUI(roleKey);
+          renderRoleSteps(roleKey);
+        }
+        if (stepIdx !== currentStepIdx) {
+          selectRoleStep(stepIdx);
+        }
+        const activeItem = roleStepsList.querySelector('.role-step-item.active');
+        if (activeItem && roleStepsList.scrollHeight > roleStepsList.clientHeight) {
+          const itemTop = activeItem.offsetTop;
+          const itemBottom = itemTop + activeItem.offsetHeight;
+          if (itemTop < roleStepsList.scrollTop || itemBottom > roleStepsList.scrollTop + roleStepsList.clientHeight) {
+            roleStepsList.scrollTo({ top: Math.max(0, itemTop - 16), behavior: 'smooth' });
+          }
+        }
+        if (syncScroll) {
+          const flatIdx = roleTimeline.findIndex((t) => t.role === roleKey && t.step === stepIdx);
+          if (flatIdx >= 0) scrollToRoleTimelineIndex(flatIdx);
+        }
+      }
+
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyRoleTimelineState(btn.dataset.role, 0, true);
+        });
+      });
+
+      roleStepsList.addEventListener('click', (e) => {
+        const stepBtn = e.target.closest('.role-step-item');
+        if (!stepBtn) return;
+        const sIdx = Number(stepBtn.dataset.stepIdx);
+        const flatIdx = roleTimeline.findIndex((t) => t.role === currentRole && t.step === sIdx);
+        if (flatIdx >= 0) scrollToRoleTimelineIndex(flatIdx);
+      });
+
+      document.querySelectorAll('[data-jump-role]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const roleKey = link.dataset.jumpRole;
+          const stepIdx = Number(link.dataset.jumpStep || 0);
+          applyRoleTimelineState(roleKey, stepIdx, true);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-hero]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const idx = Number(link.dataset.jumpHero || 0);
+          pendingSupervisionSub = idx === 3 ? 0 : null;
+          switchHeroTab(idx);
+          if (window.innerWidth > 768 && heroScrollRunway && heroStageEl) {
+            const totalTravel = heroScrollRunway.offsetHeight - heroStageEl.offsetHeight;
+            if (totalTravel > 0) {
+              const runwayDocTop = heroScrollRunway.getBoundingClientRect().top + window.scrollY;
+              const [start, end] = heroTabRanges[idx];
+              const targetY = runwayDocTop - 80 + (start + (end - start) * 0.22) * totalTravel;
+              isManualTabScroll = true;
+              clearTimeout(manualScrollTimer);
+              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+              manualScrollTimer = setTimeout(() => { isManualTabScroll = false; }, 1200);
+              return;
+            }
+          }
+          if (heroStageEl) heroStageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.getElementById('roleViewport').addEventListener('click', () => {
+        const step = roleData[currentRole][currentStepIdx];
+        if (step.landscapePhones && step.landscapePhones.length) return;
+        openLightbox(step.src, step.caption);
+      });
+      document.getElementById('roleZoomBtn').addEventListener('click', () => {
+        const step = roleData[currentRole][currentStepIdx];
+        openLightbox(step.src, step.caption);
+      });
+
+      renderRoleSteps('teacher');
+
+      const modulesData = [
+        {
+          num: '01',
+          shortName: '大屏端',
+          label: '教室大屏端',
+          title: '高互动课堂主屏，让讲解与反馈同频',
+          lead: '专为教室智慧黑板与交互大屏打造，集课件批注、随堂推题统计、实时分组与无感录播控制于一体，大幅降低教师操作负担。',
+          features: [
+            '随堂全屏推题与答案分布秒级统计，学情当堂可视化',
+            '一键发起多组分组研讨视图，与教室小组屏实时同步'
+          ],
+          tabs: [
+            { label: '随堂推题统计', src: '01大屏端/5.6.4.3_工具_题目全屏_统计（已结束）.png', url: 'linkwall.edu.cn/bigscreen/quiz-stats', title: '01 大屏端 · 随堂推题全屏统计' },
+            { label: '分组讨论视图', src: 'Default/4.5.2.1_工具条_分组讨论_分组样式（2组）.png', url: 'linkwall.edu.cn/bigscreen/group-view', title: '01 大屏端 · 分组讨论视图' }
+          ]
+        },
+        {
+          num: '02',
+          shortName: '教学中心',
+          label: '教学中心',
+          title: '备授课与学情中枢，全周期掌控每门课',
+          lead: '面向一线教师的一站式 Web 工作台，覆盖课程创建、课节备课编排、开课记录回溯、课堂表现追踪与多维学情统计。',
+          features: [
+            '课程列表与课节安排清晰直观，课件、作业一键关联',
+            '自动生成专属课堂报告与每位学生的精细化学习详情'
+          ],
+          tabs: [
+            { label: '课程列表主页', src: '02教学中心/2.1.1.1_我的课程_我创建的_列表（1920）.png', url: 'linkwall.edu.cn/teaching/courses', title: '02 教学中心 · 课程列表主页' },
+            { label: '备课与课节安排', src: '02教学中心/2.1.2.1_我的课程_我创建的_课节安排.png', url: 'linkwall.edu.cn/teaching/schedule', title: '02 教学中心 · 备课与课节安排' },
+            { label: '课堂表现记录', src: '02教学中心/2.1.2.9.1.1_我的课程_我创建的_开课记录_课堂表现.png', url: 'linkwall.edu.cn/teaching/performance', title: '02 教学中心 · 课堂表现与开课记录' },
+            { label: '学情统计详情', src: '02教学中心/2.1.6.1.1_我的课程_我创建的_学情统计_学习详情.png', url: 'linkwall.edu.cn/teaching/analytics', title: '02 教学中心 · 学情统计与学习详情' }
+          ]
+        },
+        {
+          num: '03',
+          shortName: '小程序',
+          label: '移动端小程序',
+          isMobile: true,
+          title: '微信扫码即用，把课堂互动装进口袋',
+          lead: '学生无需下载独立 App，扫码即进入当前课堂主页，支持快速签到、发弹幕提问、拍照上传研讨成果与课后查看回放作业。',
+          features: [
+            '听讲人听课主页集成签到、课件同步与随堂作答入口',
+            '课堂弹幕实时上大屏，打破大班授课沉默壁垒'
+          ],
+          tabs: [
+            { label: '签到与听课主页', src: '02小程序端/9.1.1.1_听讲人听课主页.png', url: 'WeChat Mini Program · LINKWALL 课堂助手', title: '03 移动端小程序 · 听讲人听课主页' },
+            { label: '课堂弹幕互动', src: '02小程序端/9.2.1_听讲人听课主页_弹幕.png', url: 'WeChat Mini Program · LINKWALL 课堂助手', title: '03 移动端小程序 · 课堂弹幕互动' }
+          ]
+        },
+        {
+          num: '04',
+          shortName: '小组屏',
+          label: '小组研讨屏',
+          title: '多屏协同研讨，让团队思考清晰可见',
+          lead: '面向研讨型智慧教室打造，自动承接教师大屏推送的分组任务，支持组内成员通过小程序同步提交图文答案并实时上屏展示。',
+          features: [
+            '分组题库一键下发，支持简答、手绘拍照与图文混排答案',
+            '小程序与小组屏毫秒级同步，教师可随时调度优秀小组投主屏'
+          ],
+          tabs: [
+            { label: '分组推题与图文同步', src: '03小组屏/3.3.4.5_分组题库推题_简答（已结束-小程序同步答案有图）.png', url: 'linkwall.edu.cn/group-screen/collab-answer', title: '04 小组屏 · 分组推题与小程序同步图文答案' }
+          ]
+        },
+        {
+          num: '05',
+          shortName: '督导中心',
+          label: '督导中心',
+          title: '实时巡课墙 + AI 智能督导报告',
+          lead: '让教学督导告别“推门听课”的时空限制，支持多路教室高清巡课墙实时监看，并结合 AI 课堂行为分析自动生成客观督导报告。',
+          features: [
+            '巡课墙一屏掌握全校开课实况，支持在线打分与实时批注',
+            'AI 自动统计到课率、抬头率与师生互动频次，输出量化评估'
+          ],
+          tabs: [
+            { label: '实时巡课墙', src: '04督导中心/1.1.3实时巡课-巡课墙模式.png', url: 'linkwall.edu.cn/supervision/live-wall', title: '05 督导中心 · 实时巡课墙模式' },
+            { label: 'AI 督导报告', src: '04督导中心/2.3.2_结果统计_督导记录详情页（AI督导报告）.png', url: 'linkwall.edu.cn/supervision/ai-report', title: '05 督导中心 · AI 智能督导报告' }
+          ]
+        },
+        {
+          num: '06',
+          shortName: '数据中心',
+          label: '数据中心',
+          title: '校级教学驾驶舱，沉淀全校教学资产',
+          lead: '面向教务处与校领导提供双形态数据视图：日常办公可用浅色全景分析首页深度下钻，汇报展示可一键切换深色实时数据大屏。',
+          features: [
+            '汇聚学院、课程、教室利用率与互动活跃度等核心运行指标',
+            '为学科评估、本科教学质量报告提供可追溯的数据底座'
+          ],
+          tabs: [
+            { label: '浅色全景分析', src: '05数据中心/1.1首页.png', url: 'linkwall.edu.cn/data-center/overview', title: '06 数据中心 · 浅色全景分析首页' },
+            { label: '深色实时大屏', src: '05数据中心/智慧教学实时数据看板.png', url: 'linkwall.edu.cn/data-center/realtime-dashboard', title: '06 数据中心 · 智慧教学实时数据看板' }
+          ]
+        },
+        {
+          num: '07',
+          shortName: '资源中心',
+          label: '资源中心',
+          title: '校本资源库建设，让优质内容可管可复用',
+          lead: '统一纳管教师备课课件、常态化课堂录播视频与优秀研讨案例，支持分类编目、权限控制与规范化审核上架流程。',
+          features: [
+            '多格式教学文件集中管理，按学科与课程目录精准检索',
+            '一键审核发布至在线学习门户，加速校本数字资源沉淀'
+          ],
+          tabs: [
+            { label: '文件资源管理', src: '06资源中心/2.1资源中心-文件资源管理.png', url: 'linkwall.edu.cn/resources/files', title: '07 资源中心 · 文件资源管理与审核上架' }
+          ]
+        },
+        {
+          num: '08',
+          shortName: '在线门户',
+          label: '在线资源学习门户网站',
+          title: '开放式校本学习门户，延伸课堂边界',
+          lead: '面向全校师生及跨校共享打造的精品在线学习门户，集中展示公开课、录播回放与专题微课，支持随时随地自主研修。',
+          features: [
+            '与资源中心无缝对接，教师一键发布线上学习课程',
+            '沉淀学校特色名师金课，赋能线上线下混合式教学改革'
+          ],
+          tabs: [
+            { label: '在线学习门户首页', src: '07在线资源学习门户网站/1.1_资源门户首页.png', url: 'portal.linkwall.edu.cn', title: '08 在线资源学习门户网站 · 门户首页' }
+          ]
+        }
+      ];
+
+      const modulesTimeline = [];
+      modulesData.forEach((m, mIdx) => {
+        m.tabs.forEach((_, tIdx) => modulesTimeline.push({ modIdx: mIdx, tabIdx: tIdx }));
+      });
+
+      const modulesScrollRunway = document.getElementById('modulesScrollRunway');
+      const modulesScrollSticky = document.getElementById('modulesScrollSticky');
+      const modulesSwitcher = document.getElementById('modulesSwitcher');
+      const modIndexNum = document.getElementById('modIndexNum');
+      const modIndexLabel = document.getElementById('modIndexLabel');
+      const modTitle = document.getElementById('modTitle');
+      const modLead = document.getElementById('modLead');
+      const modFeatures = document.getElementById('modFeatures');
+      const modSubTabs = document.getElementById('modSubTabs');
+      const modWindowUrl = document.getElementById('modWindowUrl');
+      const modViewport = document.getElementById('modViewport');
+      const modWindowImg = document.getElementById('modWindowImg');
+      const modMobileStage = document.getElementById('modMobileStage');
+      const modZoomBtn = document.getElementById('modZoomBtn');
+      const phoneBezels = modMobileStage ? Array.from(modMobileStage.querySelectorAll('.phone-bezel')) : [];
+
+      let currentModIdx = -1;
+      let currentModTabIdx = -1;
+      let isManualModulesScroll = false;
+      let manualModulesTimer = null;
+      let pendingModSub = null;
+
+      modulesSwitcher.innerHTML = modulesData.map((m, i) => `
+        <button type="button" class="mod-pill ${i === 0 ? 'active' : ''}" role="tab" aria-selected="${i === 0}" data-mod-idx="${i}">
+          <span class="mod-pill-num">${m.num}</span>
+          <span>${m.shortName}</span>
+        </button>
+      `).join('');
+
+      const modPills = Array.from(modulesSwitcher.querySelectorAll('.mod-pill'));
+
+      function scrollToModulesTimelineIndex(flatIdx) {
+        if (window.innerWidth <= 1024 || !modulesScrollRunway || !modulesScrollSticky) return;
+        const totalTravel = modulesScrollRunway.offsetHeight - modulesScrollSticky.offsetHeight;
+        if (totalTravel <= 0) return;
+        const runwayTop = modulesScrollRunway.getBoundingClientRect().top + window.scrollY;
+        const targetY = runwayTop - 80 + ((flatIdx + 0.08) / modulesTimeline.length) * totalTravel;
+        isManualModulesScroll = true;
+        clearTimeout(manualModulesTimer);
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        manualModulesTimer = setTimeout(() => { isManualModulesScroll = false; }, 650);
+      }
+
+      function renderModuleView(modIdx, tabIdx) {
+        const mod = modulesData[modIdx];
+        if (!mod) return;
+        const tab = mod.tabs[tabIdx] || mod.tabs[0];
+        const modChanged = modIdx !== currentModIdx;
+        const tabChanged = tabIdx !== currentModTabIdx;
+        if (!modChanged && !tabChanged) return;
+
+        currentModIdx = modIdx;
+        currentModTabIdx = tabIdx;
+
+        modPills.forEach((pill, i) => {
+          const active = i === modIdx;
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-selected', String(active));
+        });
+
+        if (modChanged) {
+          modIndexNum.textContent = mod.num;
+          modIndexLabel.textContent = mod.label;
+          modTitle.textContent = mod.title;
+          modLead.textContent = mod.lead;
+          modFeatures.innerHTML = mod.features.map((f) => `
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>${f}</span>
+            </li>
+          `).join('');
+          modSubTabs.innerHTML = mod.tabs.map((t, i) => `
+            <button type="button" class="sub-tab ${i === tabIdx ? 'active' : ''}" data-sub-idx="${i}">${t.label}</button>
+          `).join('');
+        } else {
+          modSubTabs.querySelectorAll('.sub-tab').forEach((btn, i) => {
+            btn.classList.toggle('active', i === tabIdx);
+          });
+        }
+
+        modWindowUrl.textContent = tab.url;
+
+        if (mod.isMobile) {
+          modViewport.hidden = true;
+          modMobileStage.hidden = false;
+          phoneBezels.forEach((p, i) => {
+            p.classList.toggle('active-phone', i === tabIdx);
+            p.classList.toggle('secondary-phone', i !== tabIdx);
+          });
+          return;
+        }
+
+        modMobileStage.hidden = true;
+        modViewport.hidden = false;
+        modWindowImg.style.opacity = '0.35';
+        setTimeout(() => {
+          modWindowImg.src = tab.src;
+          modWindowImg.alt = tab.title;
+          modWindowImg.dataset.title = tab.title;
+          modWindowImg.style.opacity = '1';
+        }, 90);
+      }
+
+      modPills.forEach((pill) => {
+        pill.addEventListener('click', () => { 
+          const mIdx = Number(pill.dataset.modIdx);
+          pendingModSub = 0;
+          renderModuleView(mIdx, 0);
+          const flatIdx = modulesTimeline.findIndex((t) => t.modIdx === mIdx && t.tabIdx === 0);
+          if (flatIdx >= 0) scrollToModulesTimelineIndex(flatIdx);
+        });
+      });
+
+      modSubTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sub-tab');
+        if (!btn) return;
+        const tIdx = Number(btn.dataset.subIdx);
+        pendingModSub = 0;
+        renderModuleView(currentModIdx, tIdx);
+        const flatIdx = modulesTimeline.findIndex((t) => t.modIdx === currentModIdx && t.tabIdx === tIdx);
+        if (flatIdx >= 0) scrollToModulesTimelineIndex(flatIdx);
+      });
+
+      phoneBezels.forEach((phone) => {
+        phone.addEventListener('click', () => {
+          const idx = Number(phone.dataset.phoneIdx);
+          renderModuleView(currentModIdx, idx);
+          openLightbox(phone.dataset.lightboxSrc, phone.dataset.lightboxTitle);
+        });
+      });
+
+      modViewport.addEventListener('click', () => {
+        const mod = modulesData[currentModIdx];
+        if (!mod || mod.isMobile) return;
+        const tab = mod.tabs[currentModTabIdx] || mod.tabs[0];
+        openLightbox(tab.src, tab.title);
+      });
+
+      modZoomBtn.addEventListener('click', () => {
+        const mod = modulesData[currentModIdx];
+        if (!mod) return;
+        const tab = mod.tabs[currentModTabIdx] || mod.tabs[0];
+        openLightbox(tab.src, tab.title);
+      });
+
+      if (modWindowImg && modViewport) {
+        modWindowImg.addEventListener('load', () => {
+          if (pendingModSub !== null) {
+            requestAnimationFrame(() => {
+              const maxInner = modViewport.scrollHeight - modViewport.clientHeight;
+              if (maxInner > 0) modViewport.scrollTop = Math.round(pendingModSub * maxInner);
+            });
+          }
+        });
+      }
+
+      renderModuleView(0, 0);
+
+      const roleViewportEl = document.getElementById('roleViewport');
+      let pendingRoleSub = null;
+      if (roleWindowImg && roleViewportEl) {
+        roleWindowImg.addEventListener('load', () => {
+          if (pendingRoleSub !== null) {
+            requestAnimationFrame(() => {
+              const maxInner = roleViewportEl.scrollHeight - roleViewportEl.clientHeight;
+              if (maxInner > 0) roleViewportEl.scrollTop = Math.round(pendingRoleSub * maxInner);
+            });
+          }
+        });
+      }
+
+      function resolveIndexWithSafeZone(slicePos, currentIdx, totalCount, deadband = 0.18) {
+        const clamped = Math.min(totalCount - 0.0001, Math.max(0, slicePos));
+        if (currentIdx < 0 || currentIdx >= totalCount) return Math.floor(clamped);
+        if (clamped > currentIdx + 1 + deadband) {
+          return Math.min(totalCount - 1, Math.floor(clamped));
+        }
+        if (clamped < currentIdx - deadband) {
+          return Math.max(0, Math.floor(clamped));
+        }
+        return currentIdx;
+      }
+
+      function mapInnerScrollWithSafeZone(slicePos, activeIdx, pad = 0.16) {
+        const local = slicePos - activeIdx;
+        if (local <= pad) return 0;
+        if (local >= 1 - pad) return 1;
+        return (local - pad) / (1 - pad * 2);
+      }
+
+      let tabScrollRaf = false;
+      function syncAllScrollTabs() {
+        tabScrollRaf = false;
+        if (window.innerWidth <= 1024) return;
+
+        if (!isManualRoleScroll && roleScrollRunway && roleScrollSticky) {
+          const rect = roleScrollRunway.getBoundingClientRect();
+          const totalTravel = roleScrollRunway.offsetHeight - roleScrollSticky.offsetHeight;
+          if (totalTravel > 0) {
+            const scrolled = 80 - rect.top;
+            if (scrolled <= 0) {
+              pendingRoleSub = 0;
+              if (currentRole !== 'teacher' || currentStepIdx !== 0) {
+                applyRoleTimelineState('teacher', 0, false);
+              } else if (roleViewportEl) {
+                roleViewportEl.scrollTop = 0;
+              }
+            } else if (scrolled >= totalTravel) {
+              const last = roleTimeline[roleTimeline.length - 1];
+              pendingRoleSub = 1;
+              if (currentRole !== last.role || currentStepIdx !== last.step) {
+                applyRoleTimelineState(last.role, last.step, false);
+              } else if (roleViewportEl) {
+                const maxInner = roleViewportEl.scrollHeight - roleViewportEl.clientHeight;
+                if (maxInner > 0) roleViewportEl.scrollTop = maxInner;
+              }
+            } else {
+              const slice = (scrolled / totalTravel) * roleTimeline.length;
+              const curFlatIdx = roleTimeline.findIndex((t) => t.role === currentRole && t.step === currentStepIdx);
+              const flatIdx = resolveIndexWithSafeZone(slice, curFlatIdx, roleTimeline.length, 0.18);
+              const sub = mapInnerScrollWithSafeZone(slice, flatIdx, 0.16);
+              const target = roleTimeline[flatIdx];
+              pendingRoleSub = sub;
+              if (target.role !== currentRole || target.step !== currentStepIdx) {
+                applyRoleTimelineState(target.role, target.step, false);
+              } else if (roleViewportEl) {
+                const maxInner = roleViewportEl.scrollHeight - roleViewportEl.clientHeight;
+                if (maxInner > 0) roleViewportEl.scrollTop = Math.round(sub * maxInner);
+              }
+            }
+          }
+        }
+
+        if (!isManualModulesScroll && modulesScrollRunway && modulesScrollSticky) {
+          const rect = modulesScrollRunway.getBoundingClientRect();
+          const totalTravel = modulesScrollRunway.offsetHeight - modulesScrollSticky.offsetHeight;
+          if (totalTravel > 0) {
+            const scrolled = 80 - rect.top;
+            if (scrolled <= 0) {
+              pendingModSub = 0;
+              if (currentModIdx !== 0 || currentModTabIdx !== 0) {
+                renderModuleView(0, 0);
+              } else if (modViewport && !modViewport.hidden) {
+                modViewport.scrollTop = 0;
+              }
+            } else if (scrolled >= totalTravel) {
+              const last = modulesTimeline[modulesTimeline.length - 1];
+              pendingModSub = 1;
+              if (currentModIdx !== last.modIdx || currentModTabIdx !== last.tabIdx) {
+                renderModuleView(last.modIdx, last.tabIdx);
+              } else if (modViewport && !modViewport.hidden) {
+                const maxInner = modViewport.scrollHeight - modViewport.clientHeight;
+                if (maxInner > 0) modViewport.scrollTop = maxInner;
+              }
+            } else {
+              const slice = (scrolled / totalTravel) * modulesTimeline.length;
+              const curFlatIdx = modulesTimeline.findIndex((t) => t.modIdx === currentModIdx && t.tabIdx === currentModTabIdx);
+              const flatIdx = resolveIndexWithSafeZone(slice, curFlatIdx, modulesTimeline.length, 0.18);
+              const sub = mapInnerScrollWithSafeZone(slice, flatIdx, 0.16);
+              const target = modulesTimeline[flatIdx];
+              pendingModSub = sub;
+              if (target.modIdx !== currentModIdx || target.tabIdx !== currentModTabIdx) {
+                renderModuleView(target.modIdx, target.tabIdx);
+              } else if (modViewport && !modViewport.hidden) {
+                const maxInner = modViewport.scrollHeight - modViewport.clientHeight;
+                if (maxInner > 0) modViewport.scrollTop = Math.round(sub * maxInner);
+              }
+            }
+          }
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!tabScrollRaf) {
+          tabScrollRaf = true;
+          requestAnimationFrame(syncAllScrollTabs);
+        }
+      }, { passive: true });
+
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.faq-panel');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          faqItems.forEach((other) => {
+            other.classList.remove('open');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-panel').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+
+      const demoModal = document.getElementById('demoModal');
+      const demoModalClose = document.getElementById('demoModalClose');
+      const demoForm = document.getElementById('demoForm');
+      const demoFormWrap = document.getElementById('demoFormWrap');
+      const demoSuccessWrap = document.getElementById('demoSuccessWrap');
+      const demoSuccessDone = document.getElementById('demoSuccessDone');
+
+      function openDemoModal(e) {
+        if (e) e.preventDefault();
+        demoFormWrap.hidden = false;
+        demoSuccessWrap.hidden = true;
+        demoForm.reset();
+        demoModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDemoModal() {
+        demoModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-demo]').forEach((btn) => {
+        btn.addEventListener('click', openDemoModal);
+      });
+      demoModalClose.addEventListener('click', closeDemoModal);
+      demoSuccessDone.addEventListener('click', closeDemoModal);
+      demoModal.addEventListener('click', (e) => {
+        if (e.target === demoModal) closeDemoModal();
+      });
+
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        demoFormWrap.hidden = true;
+        demoSuccessWrap.hidden = false;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('open')) closeLightbox();
+          if (demoModal.classList.contains('open')) closeDemoModal();
+        }
+      });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* Inner scroll cues for tall page screenshots */
+      const viewports = document.querySelectorAll('.mac-viewport');
+      viewports.forEach((vp) => {
+        const img = vp.querySelector('img');
+        if (!img) return;
+
+        const cue = document.createElement('button');
+        cue.type = 'button';
+        cue.className = 'scroll-cue';
+        cue.textContent = '↓ 向下滚动浏览长页';
+        cue.addEventListener('click', (e) => {
+          e.stopPropagation();
+          vp.scrollBy({ top: 340, behavior: 'smooth' });
+        });
+        vp.appendChild(cue);
+
+        const updateCue = () => {
+          const scrollable = vp.scrollHeight > vp.clientHeight + 12;
+          vp.classList.toggle('is-scrollable', scrollable);
+          vp.classList.toggle('has-scrolled', vp.scrollTop > 16);
+        };
+
+        img.addEventListener('load', () => {
+          vp.scrollTop = 0;
+          requestAnimationFrame(updateCue);
+        });
+        vp.addEventListener('scroll', () => {
+          vp.classList.toggle('has-scrolled', vp.scrollTop > 16);
+        }, { passive: true });
+        window.addEventListener('resize', updateCue, { passive: true });
+
+        if (img.complete) requestAnimationFrame(updateCue);
+      });
+    })();
+  </script>
+</body>
+</html>
