@@ -29,7 +29,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 根目录（原位）                 ← 仅剩 573 个未使用素材/缓存，无 HTML，不可直接访问站点
   agent.md / .git / .figma-agent/ .workbuddy/ 等
   未使用的大素材：智学小程序设计稿 314 张、智课堂品牌VI原图 65 张、
-  智课堂桌面端原图 39 张、各合集 cover-original.jpg、portrait.png、hero-texture.png 等
+  智课堂桌面端原图 39 张、各合集 cover-original.jpg、hero-texture.png 等
 ```
 
 ### Git 约定（重要）
@@ -57,13 +57,10 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 
 ### 关于页（about.html）
 
-- 首屏人像素材：`assets/portrait-cutout.png`（由 `assets/portrait.png` 经 AI matting 抠出的透明背景版，原图保留）。
-- `assets/about-halftone.js` 已按官方 React Bits `<HalftoneReveal />` 源码**原样移植为原生 JS（WebGL2）**：包含 VERTEX/MASK/VIEW 三套 GLSL shader、mask ping-pong 纹理拖尾、印刷网点算法、点击涟漪、intro 生长。参数为示例值：`mode=mono` / `shape=dot` / `cellSize=6` / `angle=45` / `inkColor=#f4f1ea` / `paperColor=#111113` / `revealRadius=160` / `linger=1.2`。为稳定起见 `intro:false`；`frameRect` 按黑色首屏高度铺满并靠右，让人像底边与黑色区块边缘齐平。
-- 静态时是 45° 斜向浅色印刷网点人像；光标/触摸附近的网点显影为彩色真实照片，边缘柔和过渡，移开后按 linger 渐隐；点击产生彩色涟漪。
-- 人像 canvas 覆盖 `.page-head--about` 右半边（`.about-halftone` 宽 50%），左侧用 CSS mask 渐变淡出；中文简介 `.about-hero-bio` 限制 60vw，英文简介 `.hero-en` 已按用户要求删除；canvas 与静态兜底图统一 `opacity:.3`（≤1200px 宽 56%、≤600px 宽 100%，透明度都保持 .3）。canvas 需可接收 pointer 事件（不加 `pointer-events:none`）。
-- 亮度不做 shader/`inkColor` 改动，只用 CSS 透明度控制：这样 hover 显影、静态网点和兜底图一起变暗，且不会破坏官方 shader。
-- WebGL2 不可用时保留静态兜底图 `<img id="aboutHalftoneStatic">`（`assets/portrait-halftone.png`，`object-position:right bottom`）；初始化成功后由脚本隐藏。预览面板缓存问题：CSS/JS/兜底图引用带 `?v=20261208f`（JS 仍为 c 内容，仅 CSS 版本号因透明度调整升级），改样式后务必同步更新版本号。
-- 验证须用**不加 `--disable-gpu` 的无头 Chrome**（加了会禁用 WebGL2，导致退回兜底图、误判为失效）。
+- **当前版本：右侧矩形照片版（2026-12-09 按用户截图回退）**。首屏用 `assets/portrait.png`（336×461，白衬衫黑领带深灰底原图，已从根目录移入 `DEMO/assets/`），`<img class="portrait">` 放在 `.about-hero-grid` 右列；英文简介 `.hero-en` 保持删除状态。
+- `assets/pages.css` 的关于页规则已恢复旧网格：`.about-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--portrait-w);gap:calc(160 * var(--u));align-items:center}`；`.about-hero-grid .portrait{width:100%;height:auto;object-fit:cover}`；≤900px gap 40、≤600px 单列且照片 `max-width:170px`。`--portrait-w` 仍有 336/240/170px 三档。
+- halftone reveal 相关代码已从 `about.html` 移除（不再加载 `about-halftone.js`，无 canvas/静态兜底图 img，也无 `.about-halftone`/`.page-head--about` 样式）；`assets/about-halftone.js`、`assets/portrait-halftone.png`、`assets/portrait-cutout.png` 保留在 DEMO 但当前无引用，不要误当作现行效果。
+- CSS/照片引用带 `?v=20261209a` 破缓存；改样式后同步升级版本号。桌面/390 移动端截图均已验证照片与文字无重叠、无破图。
 
 ### 作品页（works.html）
 - **当前卡片顺序（15 张，2026-12-09 重排）**：1 LinkWall OS → 2 教学中心重构 → 3 多端互动教学项目 → 4 智学小程序 → 5 LinkWall 设计规范 → 6 卓智智慧教室整体解决方案 → 7 智课堂品牌VI设计 → 8 智课堂桌面端重构 → 9 艺东南APP → 10 华艺APP → 11 移动端APP合集 → 12 桌面端产品合集 → 13 微信宣传长图 → 14 品牌&平面设计合集 → 15 其他作品合集（用户按截图给前 4 张标了 1-4，其余顺延；末三张后按截图红字改为微信 13 / 品牌 14 / 其他 15）。重排用脚本整块移动 `<a class="card">`/`<article class="card">`（块间仅单换行分隔），勿手工删改导致块错位。
@@ -197,6 +194,6 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - **补迁的两个坑（重要）**：
   1. design-spec 页用 `"assets/"+e.path` 拼接 44 个图标路径，`e.path` 来自内嵌 JSON 的 `path` 字段——静态正则只抓到裸文件名，误判为未使用。须按 JSON path 补迁 `design-spec/assets/*.png`（44 个）。`"@mipmap/"` 只是生成 Android 代码文本，不是文件引用。
   2. `assets/about-halftone.js` 里的 `assets/portrait-cutout.png?v=...` 是**相对页面**解析而非相对 JS 文件；按 JS 目录会算成 `assets/assets/...` 而漏判。须补迁 `assets/portrait-cutout.png`。
-- 结果：DEMO 共 527 个文件（482 + 44 图标 + 1 抠图），全部 git rename；原位保留 573 个未使用素材（智学设计稿、品牌VI原图、合集原图、`portrait.png`、`hero-texture.png` 等）。
+- 结果：DEMO 共 527 个文件（482 + 44 图标 + 1 抠图），全部 git rename；原位保留 573 个未使用素材（智学设计稿、品牌VI原图、合集原图、`hero-texture.png` 等；`portrait.png` 后因关于页回退照片版已重新移入 `DEMO/assets/`）。
 - 验证：精确验证脚本 847 处引用仅 3 条误报（JS 变量/meta）；works.html 131 张图零断链；headless Chrome 截图确认首页/作品页/关于页/design-spec 渲染正常；8902 服务各关键页 HTTP 200。
 - **预览命令改了**：`python3 -m http.server 8902 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO/DEMO`。根目录无 HTML，勿再用 8901。
