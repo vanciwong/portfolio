@@ -39,6 +39,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - 历史上有过一个 WorkBuddy 会话副本目录，但**所有编辑/提交/推送固定用主目录**；两边各有一份 `.git`，切勿分别提交导致分叉。
 - `.figma-agent/`（约 112MB）、`.workbuddy/`、`.screenshots/`、`.trae-html-share-packages/` 已在 `.gitignore`，禁止提交。
 - GitHub 命令行无凭证，推送走 GitHub Desktop（仓库指向主目录，点 **Publish branch** 即等价 `git push -u origin main`）。
+- **禁止提交 >100MB 文件**（GitHub 硬限制）；历史里曾混入 169MB 视频导致推送被拒，见第 5 节「大文件清理」与第 9 节。提交前用 `find . -type f -size +50M -not -path './.git/*'` 自查。
 
 ---
 
@@ -165,6 +166,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - 命令行无 GitHub 凭证，`git push` 报 `could not read Username`；Desktop 的 OAuth 凭证不共享给系统 git，必须走 Desktop 内推送。
 - 仓库开了 Pages 后，`.workbuddy/`、`.screenshots/` 等工具目录已加入 `.gitignore` 防止本地笔记被发布。
 - 曾出现「GitHub 无更新」——实为改动从未 commit（非网络问题）。排查顺序：`git log`/`status` → 确认是否提交 → 再看网络/代理。
+- **File size limit exceeded** 弹窗：即使工作区已删文件，只要旧版本 blob 还在（未推送的）历史提交里，push 仍会被拒。GitHub 扫的是整个待推送历史，不是当前快照。解决见第 9 节。
 
 ### Figma 桥接
 
@@ -215,3 +217,19 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - 结果：DEMO 共 527 个文件（482 + 44 图标 + 1 抠图），全部 git rename；原位保留 573 个未使用素材（智学设计稿、品牌VI原图、合集原图、`hero-texture.png` 等；`portrait.png` 后因关于页回退照片版已重新移入 `DEMO/assets/`）。
 - 验证：精确验证脚本 847 处引用仅 3 条误报（JS 变量/meta）；works.html 131 张图零断链；headless Chrome 截图确认首页/作品页/关于页/design-spec 渲染正常；8902 服务各关键页 HTTP 200。
 - **预览命令改了**：`python3 -m http.server 8902 --bind 127.0.0.1 --directory /Users/vanci/Documents/Personal/PortfolioDEMO/DEMO`。根目录无 HTML，勿再用 8901。
+
+---
+
+## 9. 历史大文件清理（2026-12-09，重要）
+
+- **背景**：GitHub Desktop 强推时报 `File size limit exceeded`：`assets/works/LinkWall OS/assets/LinkWallOS-DEMO演示视频.mp4 (169.47 MB)`。用户反馈「本地已经没有文件了」——但那只是当前快照。
+- **根因**：该文件在 `a1012cd` 以 169MB 加入，`6ca9c0f` 压缩到 8.9MB，`01f1537` 迁移到 `DEMO/`。当前工作区确实只有 8.9MB 版（`1424f39`），但 169MB 的旧 blob（`fc46307e`）仍挂在**未推送的历史提交**里。GitHub 推送扫描全部待推提交引用的 blob，非仅当前快照，故拒绝。报错路径无 `DEMO/` 前缀，正是压缩前的旧路径。诊断要点：`git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | awk '$1=="blob"&&$3>52428800'` 可列出所有超限 blob。
+- **处理（用户选「剔除大文件后强推」）**：
+  1. 先按约定把工作区未提交改动单独提交（长图合并优化）→ 原 `ff27a7d`。
+  2. 完整备份整个仓库（含 `.git`）到 `/Users/vanci/Documents/Personal/PortfolioDEMO-backup-20261209-203751`（872MB），可随时回退。
+  3. 安装 `git-filter-repo`（`pip install --user git-filter-repo`，装在 `/Users/vanci/.local/bin`，不在 PATH）。
+  4. `git-filter-repo --strip-blobs-bigger-than 50M --force` 重写全部历史。历史中仅此一个超限 blob，当前 8.9MB 压缩视频未受影响。
+  5. **filter-repo 会自动移除 origin remote**（安全机制），需 `git remote add origin https://github.com/vanciwong/portfolio.git` 恢复；并恢复分支追踪 `git config branch.main.remote origin` + `git config branch.main.merge refs/heads/main`（否则 Desktop 误判为未发布）。
+  6. 验证：历史中 >50MB blob 为空、当前视频 8.9MB 完好、`.git` 降至 417MB、148 个提交全保留、工作区干净。
+- **改写后 HEAD**：`3b26478`（= 原 `ff27a7d` 内容）。**所有旧提交 hash 已失效**（第 6 节历史索引里的 hash 均为改写前，仅作历史追溯参考，勿再按这些 hash 操作）。
+- **推送**：命令行无凭证（`could not read Username`），须在 GitHub Desktop 强推：Fetch origin → 菜单 **Repository → Force Push `main` to origin**（3.7.1；或按住 Shift 使顶部按钮变为 Force Push）。普通 Push 会因历史分叉被拒。此步留给用户执行（Desktop 有 OAuth 登录态）。
