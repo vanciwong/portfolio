@@ -478,7 +478,7 @@ void main() {
           var f = 1 + 2 * dt * omega;
           var oo = omega * omega;
           var hoo = dt * oo;
-          var hhoo = dt * hhoo;
+          var hhoo = dt * hoo;
           var inv = 1 / (f + hhoo);
           var nx = (f * lens.x + dt * lens.vx + hhoo * pointer.x) * inv;
           var ny = (f * lens.y + dt * lens.vy + hhoo * pointer.y) * inv;
