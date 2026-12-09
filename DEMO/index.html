@@ -326,13 +326,12 @@
 
   .orbit-stage{
     --orbit-glow:rgba(24,210,224,.18);
-    --orbit-w:calc(320 * var(--u));
-    --orbit-h:calc(438 * var(--u));
+    --orbit-w:calc(440 * var(--u));
+    --orbit-h:calc(330 * var(--u));
     position:relative;
     width:100%;
-    height:calc(620 * var(--u));
+    height:calc(540 * var(--u));
     margin-top:calc(28 * var(--u));
-    perspective:1600px;
     overflow:hidden;
     cursor:grab;
     user-select:none;
@@ -361,7 +360,7 @@
   }
   .orbit-ring{
     position:absolute;inset:0;z-index:1;
-    transform-style:preserve-3d;
+    isolation:isolate;
   }
   .orbit-card{
     position:absolute;left:50%;top:50%;
@@ -374,7 +373,7 @@
     border:1px solid rgba(255,255,255,.16);
     box-shadow:0 28px 64px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.18);
     color:#fff;text-decoration:none;
-    will-change:transform,opacity,filter;
+    will-change:transform,filter;
     transform-origin:center center;
     transition:border-color .3s ease,box-shadow .3s ease;
   }
@@ -442,15 +441,17 @@
 
   .orbit-foot{
     position:relative;z-index:2;
-    display:flex;align-items:center;justify-content:space-between;gap:calc(20 * var(--u));
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(20 * var(--u));
     margin-top:calc(12 * var(--u));
     padding:0 calc(200 * var(--u));
     font-family:"Montserrat","Noto Sans SC",sans-serif;
     font-size:calc(11 * var(--u));letter-spacing:.18em;text-transform:uppercase;
     color:#7C7C84;
   }
+  .orbit-foot > :first-child{justify-self:start;}
+  .orbit-foot-hint{justify-self:center;text-align:center;padding-left:.18em;}
   .orbit-foot-mid{display:flex;align-items:center;gap:calc(12 * var(--u));color:#B8B8C0;}
-  .orbit-nav{display:inline-flex;align-items:center;gap:calc(10 * var(--u));}
+  .orbit-nav{display:inline-flex;align-items:center;gap:calc(10 * var(--u));justify-self:end;}
   .orbit-btn{
     width:calc(36 * var(--u));height:calc(36 * var(--u));border-radius:50%;
     border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);
@@ -671,7 +672,7 @@
     .works-head h2{margin-top:16px;gap:10px;}
     .works-head .works-link{padding-top:0;}
     .works-desc{font-size:13px;line-height:1.8;}
-    .orbit-stage{--orbit-w:210px;--orbit-h:290px;height:410px;margin-top:20px;}
+    .orbit-stage{--orbit-w:280px;--orbit-h:210px;height:360px;margin-top:20px;}
     .orbit-card{border-radius:16px;}
     .orbit-card-top{padding:12px 14px;font-size:9px;}
     .orbit-card-bottom{padding:14px;gap:4px;}
@@ -680,7 +681,8 @@
     .orbit-tags{font-size:8.5px;}
     .orbit-archive-body .orbit-title{font-size:24px;}
     .orbit-archive-arrow{width:38px;height:38px;font-size:16px;}
-    .orbit-foot{padding:0 20px;font-size:9.5px;letter-spacing:.12em;flex-wrap:wrap;}
+    .orbit-foot{padding:0 20px;font-size:9.5px;letter-spacing:.12em;}
+    .orbit-foot-hint{padding-left:.12em;}
     .orbit-btn{width:34px;height:34px;font-size:13px;}
     .method-head{flex-direction:column;align-items:flex-start;gap:52px;}
     .method-title{font-size:34px;}
@@ -761,9 +763,9 @@
     .works-head{padding:0 16px;}
     .h2,.method-title,.concept-title,.about h2{font-size:30px;}
     .concept-title .red{font-size:22px;}
-    .orbit-stage{--orbit-w:186px;--orbit-h:258px;height:368px;margin-top:16px;}
+    .orbit-stage{--orbit-w:248px;--orbit-h:186px;height:320px;margin-top:16px;}
     .orbit-title{font-size:18px;}
-    .orbit-foot{padding:0 16px;gap:12px;}
+    .orbit-foot{padding:0 16px;gap:12px;grid-template-columns:1fr auto;}
     .orbit-foot-hint{display:none;}
     .steps{gap:12px;}
     .step-face{padding:18px;gap:14px;}
@@ -881,7 +883,7 @@
     .works-head,.orbit-foot{padding:0 32px;}
     .h2,.method-title,.concept-title,.about h2{font-size:46px;}
     .concept-title .red{font-size:34px;}
-    .orbit-stage{--orbit-w:240px;--orbit-h:332px;height:470px;margin-top:24px;}
+    .orbit-stage{--orbit-w:320px;--orbit-h:240px;height:410px;margin-top:24px;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;}
     .step{min-height:0;}
     .step-face{padding:22px;gap:18px;}
@@ -992,7 +994,7 @@
     .works-head .works-link{padding-top:72px;}
     .method-head .works-link{padding-top:0;}
     .works-desc{font-size:14px;max-width:420px;}
-    .orbit-stage{--orbit-w:256px;--orbit-h:352px;height:510px;margin-top:28px;}
+    .orbit-stage{--orbit-w:360px;--orbit-h:270px;height:450px;margin-top:28px;}
     .orbit-title{font-size:22px;}
     .steps{grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px;}
     .step{min-height:0;}
@@ -1171,47 +1173,42 @@
     <div class="orbit-ambient" aria-hidden="true"></div>
     <div class="orbit-floor" aria-hidden="true"></div>
     <div class="orbit-ring" id="worksOrbitRing">
-      <a class="orbit-card" data-accent="rgba(24,210,224,.24)" style="--card-accent:rgba(24,210,224,.45);" href="assets/works/LinkWall%20OS/index.html">
+      <a class="orbit-card" data-accent="rgba(24,210,224,.24)" style="--card-accent:rgba(24,210,224,.45);" href="assets/works/LinkWall%20OS/index.html?from=home">
         <img src="assets/cover-linkwall.jpg" alt="LinkWall OS" loading="eager">
         <div class="orbit-card-top"><span>01 / 16</span><span>B-END OS</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2025</span>
           <span class="orbit-title">LinkWall OS</span>
           <span class="orbit-tags">B端体验 · 多屏协同 · 信息架构</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(45,187,255,.24)" style="--card-accent:rgba(45,187,255,.45);" href="assets/works/work-teaching-center/index.html">
+      <a class="orbit-card" data-accent="rgba(45,187,255,.24)" style="--card-accent:rgba(45,187,255,.45);" href="assets/works/work-teaching-center/index.html?from=home">
         <img src="assets/cover-teaching.jpg" alt="教学中心重构" loading="eager">
         <div class="orbit-card-top"><span>02 / 16</span><span>WEB REBUILD</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2025</span>
           <span class="orbit-title">教学中心重构</span>
           <span class="orbit-tags">体验升级 · 信息架构 · WEB端</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(15,150,166,.24)" style="--card-accent:rgba(15,150,166,.45);" href="assets/works/%E5%A4%9A%E7%AB%AF%E4%BA%92%E5%8A%A8%E6%95%99%E5%AD%A6%E9%A1%B9%E7%9B%AE/index.html">
+      <a class="orbit-card" data-accent="rgba(15,150,166,.24)" style="--card-accent:rgba(15,150,166,.45);" href="assets/works/%E5%A4%9A%E7%AB%AF%E4%BA%92%E5%8A%A8%E6%95%99%E5%AD%A6%E9%A1%B9%E7%9B%AE/index.html?from=home">
         <img src="assets/cover-multi.jpg" alt="多端互动教学项目" loading="eager">
         <div class="orbit-card-top"><span>03 / 16</span><span>MULTI-END</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2025</span>
           <span class="orbit-title">多端互动教学</span>
           <span class="orbit-tags">跨终端一致 · 互动教学</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(14,148,168,.24)" style="--card-accent:rgba(14,148,168,.45);" href="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/index.html">
+      <a class="orbit-card" data-accent="rgba(14,148,168,.24)" style="--card-accent:rgba(14,148,168,.45);" href="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/index.html?from=home">
         <img src="assets/works/%E6%99%BA%E5%AD%A6%E5%B0%8F%E7%A8%8B%E5%BA%8F/cover.jpg" alt="智学小程序" loading="lazy">
         <div class="orbit-card-top"><span>04 / 16</span><span>MINI-PROGRAM</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2025</span>
           <span class="orbit-title">智学小程序</span>
           <span class="orbit-tags">移动应用 · 横屏互动教室</span>
         </div>
       </a>
-      <a class="orbit-card" data-accent="rgba(9,140,157,.24)" style="--card-accent:rgba(9,140,157,.45);" href="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/index.html">
+      <a class="orbit-card" data-accent="rgba(9,140,157,.24)" style="--card-accent:rgba(9,140,157,.45);" href="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/index.html?from=home">
         <img src="assets/works/%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83/cover.jpg" alt="LinkWall 设计规范" loading="lazy">
         <div class="orbit-card-top"><span>05 / 16</span><span>DESIGN SYSTEM</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2025</span>
           <span class="orbit-title">LinkWall 设计规范</span>
           <span class="orbit-tags">UI KIT · 组件基线</span>
         </div>
@@ -1220,7 +1217,6 @@
         <img src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E6%A1%8C%E9%9D%A2%E7%AB%AF%E9%87%8D%E6%9E%84/0-%E6%99%BA%E8%AF%BE%E5%A0%82%E6%95%99%E5%B8%88%E6%8E%88%E8%AF%BEPC%E7%89%88-%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%8801.png" alt="智课堂桌面端重构" loading="lazy">
         <div class="orbit-card-top"><span>06 / 16</span><span>PC CLIENT</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2024</span>
           <span class="orbit-title">智课堂桌面端</span>
           <span class="orbit-tags">B端体验 · 教师授课重构</span>
         </div>
@@ -1229,7 +1225,6 @@
         <img src="assets/works/%E5%8D%93%E6%99%BA%E6%99%BA%E6%85%A7%E6%95%99%E5%AE%A4%E6%95%B4%E4%BD%93%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/02_Magazine%20Mock%20up%202%20_%20Horizontal.png" alt="卓智智慧教室整体解决方案" loading="lazy">
         <div class="orbit-card-top"><span>07 / 16</span><span>BROCHURE</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2024</span>
           <span class="orbit-title">智慧教室画册</span>
           <span class="orbit-tags">品牌画册 · 解决方案视觉</span>
         </div>
@@ -1238,7 +1233,6 @@
         <img src="assets/works/%E6%99%BA%E8%AF%BE%E5%A0%82%E5%93%81%E7%89%8CVI%E8%AE%BE%E8%AE%A1/pages/cover.webp" alt="智课堂品牌VI设计" loading="lazy">
         <div class="orbit-card-top"><span>08 / 16</span><span>BRAND VI</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2024</span>
           <span class="orbit-title">智课堂品牌 VI</span>
           <span class="orbit-tags">视觉识别 · 品牌规范</span>
         </div>
@@ -1247,7 +1241,6 @@
         <img src="assets/works/%E8%89%BA%E4%B8%9C%E5%8D%97/1-1.webp" alt="艺东南APP" loading="lazy">
         <div class="orbit-card-top"><span>09 / 16</span><span>MOBILE APP</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2023</span>
           <span class="orbit-title">艺东南 APP</span>
           <span class="orbit-tags">艺术品商城 · 交互设计</span>
         </div>
@@ -1256,7 +1249,6 @@
         <img src="assets/works/%E5%8D%8E%E8%89%BAAPP/cover.webp" alt="华艺APP" loading="lazy">
         <div class="orbit-card-top"><span>10 / 16</span><span>BRAND APP</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2023</span>
           <span class="orbit-title">华艺 APP</span>
           <span class="orbit-tags">移动应用 · 品牌体验</span>
         </div>
@@ -1265,7 +1257,6 @@
         <img src="assets/works/%E7%A7%BB%E5%8A%A8%E7%AB%AF%20APP%E5%90%88%E9%9B%86/pages/app-cover.jpg" alt="移动端APP合集" loading="lazy">
         <div class="orbit-card-top"><span>11 / 16</span><span>APP COLLECTION</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2023</span>
           <span class="orbit-title">移动端合集</span>
           <span class="orbit-tags">APP合集 · 消费与企业场景</span>
         </div>
@@ -1274,7 +1265,6 @@
         <img src="assets/works/PC%20%E7%AB%AF%E4%BA%A7%E5%93%81%E5%90%88%E9%9B%86/pages/cover.webp" alt="桌面端产品合集" loading="lazy">
         <div class="orbit-card-top"><span>12 / 16</span><span>PC PRODUCTS</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2023</span>
           <span class="orbit-title">桌面端合集</span>
           <span class="orbit-tags">B端产品 · 工具与系统</span>
         </div>
@@ -1283,7 +1273,6 @@
         <img src="assets/works/%E5%BE%AE%E4%BF%A1%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE/%E5%AE%A3%E4%BC%A0%E9%95%BF%E5%9B%BE-%E9%A1%B9%E7%9B%AE%E5%B0%81%E9%9D%A2_1920x1440.png" alt="微信宣传长图" loading="lazy">
         <div class="orbit-card-top"><span>13 / 16</span><span>CAMPAIGN</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2026</span>
           <span class="orbit-title">微信宣传长图</span>
           <span class="orbit-tags">营销长图 · 品牌海报</span>
         </div>
@@ -1292,7 +1281,6 @@
         <img src="assets/works/%E5%93%81%E7%89%8C%26%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1%E5%90%88%E9%9B%86/pages/cover.webp" alt="品牌&amp;平面设计合集" loading="lazy">
         <div class="orbit-card-top"><span>14 / 16</span><span>BRAND &amp; GRAPHIC</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2022</span>
           <span class="orbit-title">品牌平面合集</span>
           <span class="orbit-tags">标志 · 海报 · 物料视觉</span>
         </div>
@@ -1301,7 +1289,6 @@
         <img src="assets/works/%E6%8F%92%E7%94%BB%263D%E4%BD%9C%E5%93%81%E5%90%88%E9%9B%86/pages/cover.webp" alt="插画&amp;3D作品合集" loading="lazy">
         <div class="orbit-card-top"><span>15 / 16</span><span>ILLUST &amp; 3D</span></div>
         <div class="orbit-card-bottom">
-          <span class="orbit-year">2022</span>
           <span class="orbit-title">插画与 3D 探索</span>
           <span class="orbit-tags">插画 3D · 视觉实验</span>
         </div>
@@ -1309,9 +1296,8 @@
       <a class="orbit-card orbit-card--archive" data-accent="rgba(229,52,31,.26)" style="--card-accent:rgba(229,52,31,.55);" href="works.html">
         <div class="orbit-card-top"><span>16 / 16</span><span>ARCHIVE</span></div>
         <div class="orbit-archive-body">
-          <span class="orbit-year">2012 — 2026</span>
           <span class="orbit-title">EXPLORE<br>ALL WORKS</span>
-          <span class="orbit-tags">全部 15 个精选作品索引</span>
+          <span class="orbit-tags">全部精选作品索引</span>
           <span class="orbit-archive-arrow" aria-hidden="true">↗</span>
         </div>
       </a>
@@ -2356,8 +2342,10 @@
   function measureOrbit(){
     var w=stage.clientWidth||window.innerWidth;
     var h=stage.clientHeight||560;
-    rx=Math.min(w*0.43, 760);
-    ry=Math.min(h*0.16, 102);
+    var cardW=(cards[0] && cards[0].offsetWidth) ? cards[0].offsetWidth : 440;
+    var idealRx=(cardW*1.19)/Math.sin(step);
+    rx=w<=600 ? Math.min(idealRx, Math.max(w*0.72, cardW*1.35)) : idealRx;
+    ry=Math.min(h*0.16, 86);
   }
 
   function shortestDelta(from,to){
@@ -2389,14 +2377,12 @@
       var scale=(0.56+0.44*Math.pow(depth,0.85))*(isHovered ? 1.035 : 1);
       var rotY=-sinT*8;
       var blur=depth>0.82 ? 0 : Math.pow((0.82-depth)/0.82,1.35)*9.5;
-      var bright=0.4+0.6*Math.pow(depth,0.72);
-      var opacity=0.42+0.58*Math.pow(depth,0.65);
+      var bright=0.32+0.68*Math.pow(depth,0.78);
 
       var card=cards[i];
       card.classList.toggle('is-front',isFront);
       card.style.zIndex=String(Math.round(depth*1000)+(isHovered?200:0));
-      card.style.opacity=opacity.toFixed(3);
-      card.style.transform='translate3d('+x.toFixed(1)+'px, '+y.toFixed(1)+'px, 0) rotateY('+rotY.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
+      card.style.transform='translate3d('+x.toFixed(1)+'px, '+y.toFixed(1)+'px, 0) perspective(1600px) rotateY('+rotY.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
       card.style.filter=(blur>0.15 ? 'blur('+blur.toFixed(2)+'px) ' : '')+'brightness('+bright.toFixed(3)+')';
     }
     var activeCard=hoveredCard || cards[frontIdx];

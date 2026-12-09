@@ -4499,5 +4499,16 @@
         window.mountGradientASCII({ container: document.getElementById('hero-gradient-ascii') });
       }
     </script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('from') === 'home') {
+    var back = document.querySelector('.os-back');
+    if (back) {
+      back.href = '../../../index.html#works';
+      back.setAttribute('aria-label', '返回首页');
+    }
+  }
+})();
+</script>
 </body>
 </html>

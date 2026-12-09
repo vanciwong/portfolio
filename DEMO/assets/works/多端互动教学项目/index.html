@@ -4809,5 +4809,16 @@
       });
     })();
   </script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('from') === 'home') {
+    var back = document.querySelector('.nav-back-btn');
+    if (back) {
+      back.href = '../../../index.html#works';
+      back.setAttribute('aria-label', '返回首页');
+    }
+  }
+})();
+</script>
 </body>
 </html>

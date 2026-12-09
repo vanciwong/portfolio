@@ -789,5 +789,16 @@ h2.sec-title{margin-top:var(--gap-sec);font-size:var(--fs-h2);line-height:1.35;f
   window.addEventListener('orientationchange', fit);
 })();
 </script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('from') === 'home') {
+    var back = document.querySelector('.topnav .back');
+    if (back) {
+      back.href = '../../../index.html#works';
+      back.setAttribute('aria-label', '返回首页');
+    }
+  }
+})();
+</script>
 </body>
 </html>

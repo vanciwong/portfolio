@@ -1048,16 +1048,20 @@ window.addEventListener('scroll',function(){
   });
 })();
 
-/* 返回目标按来源切换：教学中心入口带 ?from=teaching，作品集入口不带参数 */
+/* 返回目标按来源切换：教学中心入口带 ?from=teaching，首页入口带 ?from=home，作品集入口不带参数 */
 (function(){
   var back=document.getElementById('specBack');
   if(!back) return;
   var from=new URLSearchParams(location.search).get('from');
+  var label=back.querySelector('span');
   if(from==='teaching'){
     back.href='../work-teaching-center/index.html#s11';
     back.setAttribute('aria-label','返回教学中心重构');
-    var label=back.querySelector('span');
     if(label) label.textContent='返回教学中心';
+  }else if(from==='home'){
+    back.href='../../../index.html#works';
+    back.setAttribute('aria-label','返回首页');
+    if(label) label.textContent='返回首页';
   }
 })();
 
