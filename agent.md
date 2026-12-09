@@ -65,6 +65,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - 验证须用**不加 `--disable-gpu` 的无头 Chrome**（加了会禁用 WebGL2，导致退回兜底图、误判为失效）。
 
 ### 作品页（works.html）
+- 卡片封面（15 张 `.card-thumb--img`）不加下半部分阴影遮罩：`works.html` 内联 `<style>` 里原有 `.card-thumb--img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}` 已按用户要求删除（该遮罩使封面下半部分发暗）。注意 `pages.css` 的 `.card-thumb::after`（135deg 白色高光到黑色 .05）是另一条通用轻微质感渐变，非下半部阴影，保留未动。
 
 - 15 张卡片（4 列，无纯灰块占位，灰块仅「其他作品合集」等真实占位内容），卡片图区 4:3（`--card-img:270px`）。
 - 「多端互动教学项目」卡片（第 2 位）：从原灰块占位卡改为 `card--link`，跳转 `assets/works/多端互动教学项目/index.html`，封面 `assets/works/多端互动教学项目/cover.jpg`（首屏截 16:9），悬停提示「进入演示」；`data-cat="b 0to1"`，标题/描述/标签不变。演示由 `/Users/vanci/Documents/Personal/LinkWall/多端互动教学项目` 复制**仅 index.html + 其引用的 32 张图片**（原目录 830MB/946 文件，复制后约 50MB/33 文件，CSS/JS 全内联）；引用的图片来自 `01大屏端`/`02教学中心`/`02小程序端`/`03小组屏`/`04督导中心`/`05数据中心`/`06资源中心`/`07在线资源学习门户网站`/`Default`。页面原有 `.nav-back-btn` 按钮未绑定跳转，已改为 `<a href="../../../works.html">` 并加 `text-decoration:none`；源页 `@media(max-width:1080px)` 原本 `display:none` 整个 `.navbar`，改为只隐藏 `.brand` 保留返回按钮，并在 `</style>` 前加 `@media(max-width:520px)` 把返回按钮收成纯箭头、`.menu-central` 右移错开避免重叠。
