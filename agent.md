@@ -24,7 +24,7 @@ assets/works/work-teaching-center/
   index.html                   教学中心重构独立详情页（纯 HTML/CSS，严格按 Figma）
   assets/img/                  该页用的高清图（Figma 导出）
   prototype/                   LinkWall 高保真原型（入口 hi-fi-courses.html）
-  design-spec/                 设计规范页面（含 #source 锚点）
+  design-spec/                 原 SmartClass 设计规范页（index.html/原型仍在，设计规范.html 正文已清空为空白骨架）
 assets/
   bg.svg                       首屏条纹纹理（1840 无缝平铺）
   pages.css / pages.js         子页面共用样式与交互
@@ -84,7 +84,7 @@ assets/
 
 - 纯 HTML/CSS 独立页，严格按 Figma `305:525` 还原；复杂 UI/装饰用高清图（`assets/img/`），标题正文用真实 HTML 文字。
 - 12 个模块，含项目背景、设计目标、敏捷开发甘特图、交互策略、原型接入、AI 辅助工作流、设计规范等。
-- 关键接入：模块 7 浏览器/按钮 → `prototype/hi-fi-courses.html`；模块 11 第三卡 → `design-spec/设计规范.html#source`；模块 12 底部通栏图。
+- 关键接入：模块 7 浏览器/按钮 → `prototype/hi-fi-courses.html`；模块 11 第三卡「设计规范生成design.md」的缩略图与「点击查看详情」按钮 → `../设计规范/index.html#source`（作品页 LinkWall 设计规范的 design.md 菜单，同目录跳转，新标签打开）；模块 12 底部通栏图。原 `design-spec/设计规范.html`（SmartClass 版）正文已清空为 196B 空白骨架，勿再作为入口。
 - 分割线按设计稿**实际渲染色**逐模块设 `--line-c`；页脚线 `#58aad2`；移动端改为整页等比缩放锁定布局。
 
 ---
