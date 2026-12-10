@@ -1869,8 +1869,8 @@
   /* ---------- 圆环指针视差：Design 参数（lerp 0.075、深度 -24/+16）基础上幅度 ×2 ---------- */
   const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
   /* ---------- 工作流卡片翻页：随页面滚动逐个翻开（下滚依次打开，上滚依次恢复） ----------
-     进度按模块顶部在视口中的位置算：模块顶部到 75vh 开始翻，到 20vh 时全部翻开
-     （即卡片网格基本完整进入视口时就已全开，与截图位置一致）。
+     进度按模块顶部在视口中的位置算：模块顶部到 62vh 开始翻（此时第一排卡片刚进入视口底部，
+     不会「卡片还没出现就翻完」），到 20vh 时全部翻开（卡片网格基本完整进入视口，与截图位置一致）。
      全程均分给 N 张卡片；滚动位置直接决定应翻开的数量，因此上滚会严格反向恢复。
      点击 / 键盘仍保留切换能力，作为触屏与无障碍的兜底（下一次滚动会重新按进度对齐）。 */
   const stepCards=[...document.querySelectorAll('#methodPin .step')];
@@ -1879,7 +1879,7 @@
     if(!stepCount) return;
     const rect=methodPin.getBoundingClientRect();
     const vhNow=window.innerHeight;
-    const flipStart=vhNow*0.75, flipEnd=vhNow*0.20;
+    const flipStart=vhNow*0.62, flipEnd=vhNow*0.20;
     const p=clamp((flipStart-rect.top)/Math.max(1,flipStart-flipEnd),0,1);
     const open=Math.min(stepCount,Math.floor(p*stepCount+0.01));
     stepCards.forEach(function(card,i){
