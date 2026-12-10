@@ -22,13 +22,6 @@
   .contact-card.is-static{cursor:default;}
   .contact-card.is-static:hover{transform:none;box-shadow:none;border-color:var(--line-light);}
   .contact-note{margin-top:calc(40 * var(--u));font-size:var(--fs-body);line-height:1.9;color:#8A8A88;}
-  @media (max-width:900px){
-    .contact-grid{grid-template-columns:1fr;gap:16px;}
-    .contact-card{padding:28px 24px;}
-    .contact-card .c-value{font-size:22px;}
-    .contact-card .c-arrow{top:22px;right:22px;}
-    .contact-note{margin-top:28px;}
-  }
   /* 微信卡片按钮化 + 二维码弹窗 */
   .contact-card--btn,.contact-card--copy{cursor:pointer;width:100%;font:inherit;color:inherit;text-align:left;
     -webkit-appearance:none;appearance:none;background:#fff;border:1px solid var(--line-light);
@@ -44,6 +37,34 @@
   .qr-close:hover{background:var(--red);}
   @keyframes qrPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
   @media (prefers-reduced-motion: reduce){.qr-dialog{animation:none}}
+  /* ≤1200：卡片内文字/图标改用固定 px，避免随 --u 缩放后过小 */
+  @media (max-width:1200px){
+    .contact-grid{gap:calc(18 * var(--u));}
+    .contact-card{padding:32px 28px;gap:14px;}
+    .contact-card .c-label{font-size:11px;letter-spacing:1.6px;}
+    .contact-card .c-value{font-size:18px;line-height:1.4;}
+    .contact-card .c-arrow{top:26px;right:26px;font-size:18px;line-height:1;}
+    .contact-card--btn .c-hint{font-size:12.5px;margin-top:0;}
+    .qr-dialog{padding:12px;border-radius:14px;}
+    .qr-close{top:-12px;right:-12px;width:36px;height:36px;font-size:20px;}
+  }
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr;gap:14px;}
+    .contact-card{padding:26px 22px;gap:12px;}
+    .contact-card .c-label{font-size:11px;letter-spacing:1.6px;}
+    .contact-card .c-value{font-size:22px;line-height:1.4;}
+    .contact-card .c-arrow{top:20px;right:20px;font-size:19px;}
+    .contact-card--btn .c-hint{font-size:13px;margin-top:0;}
+    .contact-note{margin-top:26px;}
+  }
+
+  /* 超窄屏：邮箱地址降一档字号，避免在单词中间断行 */
+  @media (max-width:340px){
+    .contact-card{padding:22px 18px;gap:10px;}
+    .contact-card .c-value{font-size:20px;}
+    .contact-card .c-arrow{top:18px;right:18px;font-size:17px;}
+  }
+
 </style>
 <script src="assets/page-loader.js?v=20261210b"></script>
 </head>
