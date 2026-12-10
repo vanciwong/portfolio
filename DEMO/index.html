@@ -24,6 +24,10 @@
     --line-dark:#2F2F36;
   }
   *{box-sizing:border-box;}
+  /* 点击/拖动时不要出现文本选择光标（I-beam）；链接与按钮仍保留各自 cursor */
+  html,body{-webkit-user-select:none;user-select:none;cursor:default;}
+  h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,small{-webkit-user-select:none;user-select:none;cursor:default;}
+  input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;cursor:text;}
   ::selection{background:#DE4842;color:#fff;}
   html{overflow-x:clip;}
   /* 锚点跳转时给固定导航预留高度 */

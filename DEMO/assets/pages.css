@@ -35,6 +35,10 @@
   --fs-eyebrow:calc(12 * var(--u));
 }
 *{box-sizing:border-box;}
+/* 点击/拖动时不要出现文本选择光标（I-beam）；链接与按钮仍保留各自 cursor */
+html,body{-webkit-user-select:none;user-select:none;cursor:default;}
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,small{-webkit-user-select:none;user-select:none;cursor:default;}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;cursor:text;}
 html{overflow-x:clip;scroll-behavior:smooth;}
 body{
   margin:0;background:var(--ink);color:var(--cream);
