@@ -375,9 +375,19 @@
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     pointer-events:none;user-select:none;-webkit-user-drag:none;
   }
-  .orbit-card::after{
+  /* 遮罩必须画在 .orbit-card-in 内部：
+     JS 会把卡片全部内容（图片 + 角标 + 标题）包进 .orbit-card-in，而它带 filter（入场模糊），
+     本身就是一个独立层叠上下文。遮罩若放在外层 .orbit-card::after，会整块压在文字之上，
+     白字被半透明黑盖住 → 就是之前「标题发灰、和封面自带的标题打架」的根源。
+     放进内层后：图片在下、遮罩居中、角标与标题（z-index:2）在上，层级才正确。 */
+  .orbit-card-in::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,rgba(8,8,10,.52) 0%,rgba(8,8,10,.06) 28%,rgba(8,8,10,.16) 54%,rgba(8,8,10,.88) 100%);
+    /* 封面自带页眉（Logo / 英文角标）与页脚（版权条）恰好落在卡片的角标行、标签行上，
+       所以两端要压得更实：顶部 ~0.86、底部 ~0.94 起步，到 1/4 与 2/3 处再完全放开，
+       中间保留封面主视觉与大标题。 */
+    background:
+      linear-gradient(180deg,rgba(8,8,10,.86) 0%,rgba(8,8,10,.78) 7%,rgba(8,8,10,.34) 15%,rgba(8,8,10,0) 25%),
+      linear-gradient(0deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.94) 13%,rgba(8,8,10,.84) 22%,rgba(8,8,10,.46) 40%,rgba(8,8,10,.12) 58%,rgba(8,8,10,0) 68%);
   }
   /* 入场动画（参考 imguiyu.art 的 fan-card）：卡片自下方上浮、放大、由模糊变清晰，
      只在 .orbit-stage 首次进入视口时播放一次。
@@ -431,7 +441,7 @@
     background:radial-gradient(120% 90% at 50% 20%,#261414 0%,#121215 62%,#0B0B0D 100%);
     border-color:rgba(229,52,31,.38);
   }
-  .orbit-card--archive::after{display:none;}
+  .orbit-card--archive .orbit-card-in::after{display:none;}
   .orbit-archive-body{
     position:absolute;inset:0;z-index:2;
     display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
