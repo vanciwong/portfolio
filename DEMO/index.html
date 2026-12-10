@@ -484,9 +484,9 @@
   .method-title em{font-style:normal;color:var(--red-bright);}
   .method-head .works-link{flex:0 0 auto;color:#fff;padding-top:0;font-size:calc(12 * var(--u));letter-spacing:calc(2.4 * var(--u));}
   .method-head .works-link .underline{background:var(--line-dark);}
-  /* 触屏没有 hover，给一条轻触提示；鼠标设备隐藏，默认态保持参考稿原样 */
+  /* 卡片右上角保留点击手提示；翻页由滚动进度驱动，点击/键盘作为兜底 */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(40 * var(--u));margin-top:calc(56 * var(--u));}
-  /* 工作流卡片：默认「精简大标题」，hover 沿 Y 轴 3D 翻页到「详细说明」背面。
+  /* 工作流卡片：默认「精简大标题」，随页面滚动逐个沿 Y 轴 3D 翻页到「详细说明」背面，上滚依次恢复。
      两层 grid 同格叠放，卡片高度自动取正反两面中较高的一面，背面不会被裁切 */
   .step{display:grid;min-height:calc(290 * var(--u));perspective:900px;outline:none;}
   .step:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px;}
@@ -494,9 +494,6 @@
   .step-face{grid-area:1/1;display:flex;flex-direction:column;gap:calc(28 * var(--u));padding:calc(24 * var(--u));border:1px solid #4E4E4E;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
   .step-back{gap:calc(18 * var(--u));transform:rotateY(180deg);background:rgba(246,244,239,.022);border-color:#4E4E4E;box-shadow:0 16px 38px rgba(0,0,0,.35);}
   .step.is-flipped .step-flip{transform:translateY(-3px) rotateY(180deg);}
-  @media (hover:hover) and (pointer:fine){
-    .step:hover .step-flip{transform:translateY(-3px) rotateY(180deg);}
-  }
   .step-no{display:flex;justify-content:space-between;align-items:center;min-height:calc(13 * var(--u));font-size:calc(11 * var(--u));line-height:1;letter-spacing:calc(1.6 * var(--u));color:var(--red-bright);}
   .step-no i{
     position:relative;
@@ -520,9 +517,6 @@
      退出翻转态时基础规则 delay=0，图标立即恢复，不影响正面静止态的跳动。 */
   .step-front .step-no i{visibility:visible;transition:visibility 0s linear 0s;}
   .step.is-flipped .step-front .step-no i{visibility:hidden;transition:visibility 0s linear .41s;}
-  @media (hover:hover) and (pointer:fine){
-    .step:hover .step-front .step-no i{visibility:hidden;transition:visibility 0s linear .41s;}
-  }
   /* 翻面后的背面不需要点击提示图标：隐藏背面 .step-no 的点击手（保留编号） */
   .step-back .step-no i{display:none;}
   /* 点击动效：手指先抬起、按下（tap）、再抬起，配合 ::after 波纹在按下瞬间迸发 */
@@ -1874,15 +1868,34 @@
 
   /* ---------- 圆环指针视差：Design 参数（lerp 0.075、深度 -24/+16）基础上幅度 ×2 ---------- */
   const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
-  /* ---------- 工作流卡片翻页：鼠标 hover 由 CSS 驱动，触屏点击 / 键盘走状态切换 ---------- */
-  Array.from(document.querySelectorAll('#methodPin .step')).forEach(function(card){
-    const toggle=function(){
+  /* ---------- 工作流卡片翻页：随页面滚动逐个翻开（下滚依次打开，上滚依次恢复） ----------
+     进度按模块在视口中的位置算：模块顶部到 75vh 开始，底部到 25vh 结束，
+     全程均分给 N 张卡片；滚动位置直接决定应翻开的数量，因此上滚会严格反向恢复。
+     点击 / 键盘仍保留切换能力，作为触屏与无障碍的兜底（下一次滚动会重新按进度对齐）。 */
+  const stepCards=[...document.querySelectorAll('#methodPin .step')];
+  const stepCount=stepCards.length;
+  function updateStepFlip(){
+    if(!stepCount) return;
+    const rect=methodPin.getBoundingClientRect();
+    const vhNow=window.innerHeight;
+    const total=rect.height+vhNow*0.5;
+    const p=clamp((vhNow*0.75-rect.top)/Math.max(1,total),0,1);
+    const open=Math.min(stepCount,Math.floor(p*stepCount+0.01));
+    stepCards.forEach(function(card,i){
+      const on=i<open;
+      if(card.classList.contains('is-flipped')!==on){
+        card.classList.toggle('is-flipped',on);
+        card.setAttribute('aria-pressed',on?'true':'false');
+      }
+    });
+  }
+  stepCards.forEach(function(card){
+    card.addEventListener('click',function(){
       const on=card.classList.toggle('is-flipped');
       card.setAttribute('aria-pressed',on?'true':'false');
-    };
-    card.addEventListener('click',function(){ if(!finePointer.matches) toggle(); });
+    });
     card.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}
     });
   });
   const ringLayers=[
@@ -2371,6 +2384,8 @@
   let prevMode=null;
   function frame(){
     updateHeader();
+    /* 工作流卡片翻页：所有设备/模式都按滚动位置驱动（下滚打开 / 上滚恢复） */
+    updateStepFlip();
     if(reduce){
       if(prevMode!=='reduce') clearMotion();
       prevMode='reduce'; return;
