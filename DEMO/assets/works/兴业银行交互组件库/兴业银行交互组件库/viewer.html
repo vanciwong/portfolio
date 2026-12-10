@@ -83,8 +83,8 @@
 <body>
 
 <div class="topbar">
-  <a class="back" href="../../../../index.html" aria-label="返回作品集">
-    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>返回作品集</span>
+  <a class="back" id="backLink" href="../../../../works.html" aria-label="返回作品集">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span id="backText">返回作品集</span>
   </a>
   <button class="nav-btn menu-btn" id="menuBtn" aria-label="目录">
     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -109,6 +109,18 @@
   </main>
 </div>
 
+<script>
+/* 来源决定返回目标：首页卡片进入 → 返回首页；作品集卡片进入 → 返回作品集 */
+(function(){
+  var home=new URLSearchParams(location.search).get('from')==='home';
+  var a=document.getElementById('backLink');
+  if(!a) return;
+  a.href=home?'../../../../index.html#works':'../../../../works.html';
+  a.setAttribute('aria-label',home?'返回首页':'返回作品集');
+  var t=document.getElementById('backText');
+  if(t) t.textContent=home?'返回首页':'返回作品集';
+})();
+</script>
 <script>
 /* 页面目录（来自 Axure sitemap）。单页自包含，直接用 iframe src 加载，
    不依赖 Axure 主框架的跨文档访问，因此 file:// / http 都能直接查看。 */
