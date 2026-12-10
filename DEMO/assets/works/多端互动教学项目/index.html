@@ -1451,6 +1451,11 @@
       margin-bottom: 4px;
     }
 
+    /* 短标签仅在移动端使用 */
+    .step-title-short {
+      display: none;
+    }
+
     .step-body p {
       font-size: 13.5px;
       color: var(--ink-muted);
@@ -3256,13 +3261,131 @@
       }
 
       .role-scroll-sticky .role-switcher {
-        gap: 8px;
-        margin-bottom: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+        flex-wrap: nowrap;
       }
 
       .role-btn {
-        padding: 9px 14px;
-        font-size: 13px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 4px;
+        font-size: 12.5px;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      .role-btn .role-count {
+        font-size: 9.5px;
+        line-height: 1.6;
+        padding: 0 6px;
+      }
+
+      /* 业务步骤：精简为单排标签，可横向滑动 */
+      .role-scroll-sticky .role-steps {
+        flex-direction: row;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 2px 1px 4px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .role-steps::-webkit-scrollbar {
+        display: none;
+      }
+
+      .role-scroll-sticky .role-step-item {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 4px 8px 4px 4px;
+        border-radius: var(--radius-pill);
+        box-shadow: none;
+        scroll-snap-align: center;
+      }
+
+      .role-scroll-sticky .role-step-item:hover {
+        transform: none;
+      }
+
+      .role-step-item .step-num {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        font-size: 10.5px;
+        line-height: 1;
+      }
+
+      .role-step-item .step-body h4 {
+        font-size: clamp(11px, 3.2vw, 13px);
+        line-height: 1.2;
+        margin-bottom: 0;
+        white-space: nowrap;
+      }
+
+      .role-step-item .step-title-full {
+        display: none;
+      }
+
+      .role-step-item .step-title-short {
+        display: inline;
+      }
+
+      .role-step-item .step-body p,
+      .role-step-item .step-terminals {
+        display: none;
+      }
+
+      /* 平板：标签按内容宽度居中排列，避免被拉得过宽 */
+      @media (min-width: 601px) {
+        .role-scroll-sticky .role-steps {
+          justify-content: center;
+        }
+
+        .role-scroll-sticky .role-step-item {
+          flex: 0 0 auto;
+          gap: 8px;
+          padding: 6px 14px 6px 6px;
+        }
+
+        .role-step-item .step-num {
+          width: 22px;
+          height: 22px;
+          font-size: 11.5px;
+        }
+
+        .role-step-item .step-body h4 {
+          font-size: 13.5px;
+        }
+      }
+
+      /* 超窄屏（≤344px）：五个标签放不下，改为横向滑动 */
+      @media (max-width: 344px) {
+        .role-scroll-sticky .role-steps {
+          justify-content: flex-start;
+        }
+
+        .role-scroll-sticky .role-step-item {
+          flex: 0 0 auto;
+        }
+      }
+
+      /* 内容仍有溢出时给出右侧渐隐提示 */
+      .role-steps.is-scrollable {
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
       }
 
       /* 教学空间卡片 */
@@ -4441,6 +4564,7 @@
         teacher: [
           {
             title: '教学中心备课',
+            short: '备课',
             desc: '按课节编排课件、随堂测验与研讨题库，课前资料一键分发，同步直达教室大屏。',
             tags: ['教学中心'],
             url: 'linkwall.edu.cn/teaching-center/lesson-plan',
@@ -4449,6 +4573,7 @@
           },
           {
             title: '大屏端授课',
+            short: '授课',
             desc: '教室大屏一键开启互动教学，支持随堂推题秒级统计、分组研讨与常态化无感录播。',
             tags: ['大屏端'],
             url: 'linkwall.edu.cn/bigscreen/whiteboard',
@@ -4457,6 +4582,7 @@
           },
           {
             title: '查看上课情况、布置作业',
+            short: '课后',
             desc: '课后在教学中心与小程序即时查看专属课堂报告、学生课堂表现，并在线布置批阅作业。',
             tags: ['教学中心', '小程序'],
             url: 'linkwall.edu.cn/teaching-center/class-performance',
@@ -4465,6 +4591,7 @@
           },
           {
             title: '资源中心管理课程资源',
+            short: '资源',
             desc: '将优质课件、常态化课堂录播视频归档至资源中心，进行分类管理与校本资源审核。',
             tags: ['资源中心'],
             url: 'linkwall.edu.cn/resource-center/files',
@@ -4473,6 +4600,7 @@
           },
           {
             title: '在线学习门户发布线上内容',
+            short: '发布',
             desc: '审核通过的精品课程与微课一键上架在线资源学习门户网站，支持全校师生线上深度学习。',
             tags: ['在线学习门户'],
             url: 'portal.linkwall.edu.cn',
@@ -4483,6 +4611,7 @@
         student: [
           {
             title: '教室使用大屏端听课',
+            short: '听课',
             desc: '在大屏端清晰观看课件批注、推题解析与分组进度，课后板书与录播扫码即可带走复习。',
             tags: ['大屏端'],
             url: 'linkwall.edu.cn/bigscreen/presentation',
@@ -4491,6 +4620,7 @@
           },
           {
             title: '小程序、小组屏参与互动',
+            short: '互动',
             desc: '通过微信小程序免安装扫码签到、发弹幕、答测验，并与研讨桌小组屏同步提交图文研讨成果。',
             tags: ['小程序', '小组屏'],
             url: 'linkwall.edu.cn/miniprogram/interactive-quiz',
@@ -4503,6 +4633,7 @@
           },
           {
             title: '查看上课情况、完成作业',
+            short: '作业',
             desc: '课后登录教学中心或小程序回看课堂学情详情、板书录播，并按时提交线上作业巩固知识。',
             tags: ['教学中心', '小程序'],
             url: 'linkwall.edu.cn/teaching-center/learning-details',
@@ -4513,6 +4644,7 @@
         admin: [
           {
             title: '督导中心督导教师课程',
+            short: '督导',
             desc: '通过实时巡课墙一屏掌握全校开课动态，结合 AI 到课率、抬头率与智能督导报告开展客观评价。',
             tags: ['督导中心'],
             url: 'linkwall.edu.cn/supervision/live-wall',
@@ -4521,6 +4653,7 @@
           },
           {
             title: '数据中心沉淀教学成果、查看分析资料',
+            short: '数据',
             desc: '全局统筹全校课程开设、互动活跃度与教学成果沉淀，支持多维度下钻分析与大屏汇报展示。',
             tags: ['数据中心'],
             url: 'linkwall.edu.cn/data-center/overview',
@@ -4547,7 +4680,7 @@
           <button type="button" class="role-step-item ${i === 0 ? 'active' : ''}" data-step-idx="${i}">
             <span class="step-num">${i + 1}</span>
             <div class="step-body">
-              <h4>${step.title}</h4>
+              <h4><span class="step-title-full">${step.title}</span><span class="step-title-short">${step.short}</span></h4>
               <p>${step.desc}</p>
               <div class="step-terminals">
                 ${step.tags.map((t) => `<span class="step-tag">${t}</span>`).join('')}
@@ -4563,6 +4696,7 @@
         });
 
         updateRolePreview(0);
+        syncRoleStepsFade();
       }
 
       function selectRoleStep(idx) {
@@ -4570,8 +4704,23 @@
         roleStepsList.querySelectorAll('.role-step-item').forEach((el, i) => {
           el.classList.toggle('active', i === idx);
         });
+        const activeStepBtn = roleStepsList.querySelectorAll('.role-step-item')[idx];
+        if (activeStepBtn && roleStepsList.scrollWidth > roleStepsList.clientWidth + 2) {
+          roleStepsList.scrollTo({
+            left: Math.max(0, activeStepBtn.offsetLeft - (roleStepsList.clientWidth - activeStepBtn.offsetWidth) / 2),
+            behavior: 'smooth'
+          });
+        }
+        syncRoleStepsFade();
         updateRolePreview(idx);
       }
+
+      function syncRoleStepsFade() {
+        const rest = roleStepsList.scrollWidth - roleStepsList.clientWidth - roleStepsList.scrollLeft;
+        roleStepsList.classList.toggle('is-scrollable', rest > 2);
+      }
+      roleStepsList.addEventListener('scroll', syncRoleStepsFade, { passive: true });
+      window.addEventListener('resize', syncRoleStepsFade);
 
       const roleLandscapePhones = document.getElementById('roleLandscapePhones');
       const roleMacWindow = document.getElementById('roleMacWindow');
