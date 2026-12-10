@@ -1149,7 +1149,7 @@
     .case-dialog{animation:none;}
   }
 </style>
-<script src="assets/page-loader.js?v=20261210b"></script>
+<script src="assets/page-loader.js?v=20261211a"></script>
 </head>
 <body>
 
@@ -2515,10 +2515,30 @@ AI工具辅助验证。</h2>
     introRaf=requestAnimationFrame(step);
   }
 
+  /* 加载遮罩播放期间先不动，等遮罩完全移除再播首屏形变，否则动画会在遮罩背后空播。
+     遮罩本次不播（站内跳转 / 前进后退 / 减少动效）时立即播放；4s 兜底防止事件丢失。
+     移动端/平板沿用原节奏（遮罩期间播完），因为轻量形变的中间帧在大字距阶段会跑出屏幕。 */
+  let introQueued=false;
+  function queueIntro(){
+    if(introStarted || introQueued) return;
+    if(isMobile){ intro(); return; }
+    const loader=window.__wbLoader;
+    if(!loader || loader.state!=='pending'){ intro(); return; }
+    introQueued=true;
+    const go=()=>{
+      if(!introQueued) return;
+      introQueued=false;
+      window.removeEventListener('wb:loader-done',go);
+      intro();
+    };
+    window.addEventListener('wb:loader-done',go);
+    setTimeout(go,4000);
+  }
+
   addEventListener('load',()=>{
     measure();
     frame();
-    intro();
+    queueIntro();
   });
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(()=>{ measure(); frame(); });

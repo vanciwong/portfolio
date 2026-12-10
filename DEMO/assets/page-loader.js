@@ -3,8 +3,18 @@
    prefers-reduced-motion 开启时完全不注入，直接跳过。 */
 (function(){
   'use strict';
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(document.getElementById('pageLoader')) return;
+  /* 供页面其它脚本查询：pending=遮罩正在播放 / done=已播完并移除 / none=本次不播。
+     首屏入场等动画据此延后启动，避免在遮罩后面空播。 */
+  var state={state:'pending'};
+  window.__wbLoader=state;
+  function skip(){ state.state='none'; }
+  function done(){
+    state.state='done';
+    try{ window.dispatchEvent(new Event('wb:loader-done')); }catch(e){}
+  }
+
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ skip(); return; }
+  if(document.getElementById('pageLoader')){ skip(); return; }
 
   /* 只在「本标签页首次进入站点」或「刷新」时播放；站内导航切换页面 / 前进后退 / 浏览器切回标签页 都不播。
      sessionStorage 按标签页隔离，正好表达「这个标签第一次打开站点」；navigation.type 区分刷新。 */
@@ -16,7 +26,7 @@
   var SEEN='wb_page_loader_seen';
   var seen=false;
   try{ seen=sessionStorage.getItem(SEEN)==='1'; }catch(e){}
-  if(navType==='back_forward') return;
+  if(navType==='back_forward'){ skip(); return; }
   if(navType==='reload'){
     /* 刷新：总是播放 */
   }else if(!seen){
@@ -24,7 +34,7 @@
     try{ sessionStorage.setItem(SEEN,'1'); }catch(e){}
   }else{
     /* 站内导航切换（同源整页跳转）：不播放 */
-    return;
+    skip(); return;
   }
 
   var css=''
@@ -56,14 +66,18 @@
 
   function start(){
     var el=document.getElementById('pageLoader');
-    if(!el) return;
+    if(!el){ skip(); return; }
     var digits=el.querySelector('.pl-digits');
     var bar=el.querySelector('.pl-bar');
     var DUR=1300, t0=0, last=-1;
 
     function finish(){
       el.classList.add('is-done');
-      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },520);
+      /* 遮罩完全移除后才通知，保证首屏动画从头到尾都可见 */
+      setTimeout(function(){
+        if(el.parentNode) el.parentNode.removeChild(el);
+        done();
+      },520);
     }
     function tick(now){
       if(!t0) t0=now;
