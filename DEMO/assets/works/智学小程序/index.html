@@ -1228,8 +1228,9 @@
         position: relative;
         align-items: flex-start;
         gap: 0;
-        padding: 4px 0 14px;
-        overflow: hidden;
+        padding: 4px 0 18px;
+        /* 不能裁切：否则中间手机会被切掉底部投影，由 body 的 overflow-x: clip 负责横向裁切 */
+        overflow: visible;
       }
 
       .hero-mobile-phone {
@@ -2081,7 +2082,37 @@
         });
 
         const targetKey = items[tabIdx].dataset.targetScreen;
-        transitionSubScreen(stages[chapterIdx], targetKey);
+
+        if (window.innerWidth > 1080) {
+          transitionSubScreen(stages[chapterIdx], targetKey);
+          return;
+        }
+
+        // 移动端：同步替换章节内手机示意图
+        const mobileImg = chapters[chapterIdx].querySelector('.mobile-phone-slot img');
+        const sourceImg = stages[chapterIdx] && stages[chapterIdx].querySelector(`.sub-screen[data-screen="${targetKey}"] img`);
+        if (mobileImg && sourceImg) {
+          mobileImg.src = sourceImg.getAttribute('src');
+          const mobileScreen = mobileImg.closest('.sub-screen');
+          if (mobileScreen) mobileScreen.scrollTop = 0;
+        }
+      }
+
+      /*
+       * 移动端章节区间: 章节进入视口到离开视口的滚动区间，用滚动进度驱动 3 个 tab
+       * （与桌面端 sticky 停留区的效果对齐，但不需要额外的跑道高度）
+       */
+      let mobileChapterWindows = [];
+
+      function measureMobileChapters() {
+        const vh = window.innerHeight || 800;
+        mobileChapterWindows = chapters.map((row) => {
+          const rowTop = row.getBoundingClientRect().top + window.scrollY;
+          return {
+            start: rowTop - vh * 0.7,
+            span: Math.max(1, row.offsetHeight + vh * 0.35),
+          };
+        });
       }
 
       /*
@@ -2232,6 +2263,20 @@
               items[activeTab].style.setProperty('--tab-p', segP.toFixed(3));
             }
           }
+        } else {
+          // 移动端：滚动页面即切换章节内 tab
+          if (!mobileChapterWindows.length) measureMobileChapters();
+          for (let i = 0; i < chapters.length; i++) {
+            const items = chapterFeatureItems[i];
+            const win = mobileChapterWindows[i];
+            if (!items.length || !win) continue;
+
+            const rawP = clamp((smoothScrollY - win.start) / win.span, 0, 1);
+            const targetTab = Math.min(items.length - 1, Math.floor(rawP * items.length));
+            if (programmaticTargetY === null) {
+              activateChapterTab(i, targetTab);
+            }
+          }
         }
 
         // 4. Landscape Interactive Classroom scroll-driven tab cycling
@@ -2275,21 +2320,22 @@
       window.addEventListener('scroll', scheduleRender, { passive: true });
       window.addEventListener('resize', () => {
         syncMasterPhoneTop();
+        measureMobileChapters();
         scheduleRender();
       }, { passive: true });
       window.addEventListener('load', () => {
         syncMasterPhoneTop();
+        measureMobileChapters();
         renderFrame();
       });
 
       syncMasterPhoneTop();
+      measureMobileChapters();
       requestAnimationFrame(renderFrame);
 
       // Clicking any right-side tab button scrolls smoothly to that tab's dwell zone (and syncs mobile)
       chapters.forEach((chapter, chapterIdx) => {
         const items = chapterFeatureItems[chapterIdx];
-        const stageEl = stages[chapterIdx];
-        const mobileImg = chapter.querySelector('.mobile-phone-slot img');
 
         items.forEach((item, tabIdx) => {
           item.addEventListener('click', () => {
@@ -2303,15 +2349,13 @@
               activateChapterTab(chapterIdx, tabIdx);
               smoothScrollToY(targetY);
             } else {
-              items.forEach((btn) => btn.classList.remove('selected'));
-              item.classList.add('selected');
-              const targetKey = item.dataset.targetScreen;
-              if (mobileImg && stageEl) {
-                const sourceImg = stageEl.querySelector(`.sub-screen[data-screen="${targetKey}"] img`);
-                if (sourceImg) {
-                  mobileImg.src = sourceImg.getAttribute('src');
-                  const mobileScreen = mobileImg.closest('.sub-screen');
-                  if (mobileScreen) mobileScreen.scrollTop = 0;
+              // 移动端：点击也走同一套逻辑，并把页面滚到该 tab 对应的区间，保持与滚动驱动一致
+              const changed = currentTabByChapter[chapterIdx] !== tabIdx;
+              activateChapterTab(chapterIdx, tabIdx);
+              if (changed) {
+                const win = mobileChapterWindows[chapterIdx];
+                if (win) {
+                  smoothScrollToY(win.start + win.span * ((tabIdx + 0.5) / items.length));
                 }
               }
             }
