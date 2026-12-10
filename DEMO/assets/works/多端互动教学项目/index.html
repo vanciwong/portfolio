@@ -2980,6 +2980,418 @@
         width: calc(100vw - 76px);
       }
     }
+
+    /* 仅供移动端使用的语义断行标记 */
+    .m-br {
+      display: none;
+    }
+
+    /* ============================================================
+       Mobile Adaptation (≤900px)
+       移动端：消除横向溢出、重排首屏层级、压缩字号与间距
+       ============================================================ */
+    @media (max-width: 900px) {
+      html,
+      body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+
+      /* ---- 首屏 ---- */
+      .hero {
+        padding: 96px 0 52px;
+      }
+
+      .hero-top {
+        margin-bottom: 28px;
+      }
+
+      .hero-title {
+        font-size: clamp(26px, 7.2vw, 38px);
+        line-height: 1.32;
+        letter-spacing: -0.01em;
+        margin: 16px 0 16px;
+        text-wrap: balance;
+      }
+
+      .hero-title br {
+        display: none;
+      }
+
+      .m-br {
+        display: inline;
+      }
+
+      .hero-title .hero-line {
+        display: block;
+      }
+
+      .hero-subtitle,
+      .section-desc,
+      .eeo-band-desc,
+      .midu-two-col .lead,
+      .midu-two-col .sub,
+      .ed-col p,
+      .compare-ul li,
+      .swiss-cell,
+      .faq-trigger span,
+      .faq-content,
+      .cta-banner p,
+      .space-card p,
+      .footer-brand p {
+        text-wrap: pretty;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        font-size: 11.5px;
+        padding: 6px 12px;
+        letter-spacing: 0.02em;
+      }
+
+      .hand-hint {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .hand-hint svg {
+        width: 20px;
+        height: 16px;
+      }
+
+      /* 五档切换：单行横向滑动，避免换行挤压 */
+      .hero-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto 20px;
+        overflow-x: auto;
+        gap: 4px;
+        padding: 5px;
+        border-radius: 16px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+
+      /* 仅在内容溢出、可横向滑动时给出右侧渐隐提示 */
+      .hero-tabs.is-scrollable {
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+      }
+
+      .hero-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero-tab {
+        flex: 0 0 auto;
+        padding: 9px 14px;
+        font-size: 12.5px;
+        scroll-snap-align: center;
+      }
+
+      /* 三屏样机：贴边但不产生横向滚动 */
+      .triple-board-stage {
+        width: 100vw;
+        max-width: 100vw;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 2px;
+      }
+
+      .triple-board-caption {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        max-width: calc(100vw - 32px);
+        padding: 14px 16px;
+        border-radius: 16px;
+        margin: 10px auto 0;
+      }
+
+      .triple-board-caption .mac-caption-title {
+        display: block;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .triple-board-caption .mac-caption-desc {
+        display: block;
+        margin-left: 0 !important;
+        margin-top: 4px;
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+
+      .triple-board-caption .mac-zoom-btn {
+        align-self: flex-start;
+      }
+
+      .single-board-stage {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      .mac-window {
+        border-radius: 14px;
+      }
+
+      /* ---- 教学闭环（深色首段） ---- */
+      .midu-editorial-box {
+        padding-bottom: 40px;
+      }
+
+      .midu-big-headline {
+        font-size: clamp(22px, 5.9vw, 30px);
+        line-height: 1.35;
+        letter-spacing: -0.03em;
+        margin-bottom: 24px;
+        text-wrap: balance;
+      }
+
+      .midu-big-headline br {
+        display: none;
+      }
+
+      .midu-big-headline .head-line {
+        display: block;
+      }
+
+      .midu-two-col {
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .midu-two-col .lead {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .midu-two-col .lead br {
+        display: none;
+      }
+
+      .midu-two-col .sub {
+        font-size: 13.5px;
+        line-height: 1.75;
+      }
+
+      /* ---- 深色段落通用 ---- */
+      .eeo-band-head {
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .eeo-band-title {
+        font-size: clamp(24px, 6.6vw, 32px);
+        line-height: 1.32;
+        letter-spacing: -0.02em;
+      }
+
+      .eeo-band-desc {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .editorial-cols-3 {
+        gap: 24px;
+      }
+
+      .ed-num {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .ed-col {
+        padding-top: 22px;
+      }
+
+      .ed-col h3 {
+        font-size: 18px;
+      }
+
+      .ed-col p {
+        font-size: 13.5px;
+        line-height: 1.75;
+      }
+
+      .ed-list li {
+        font-size: 12.5px;
+      }
+
+      /* ---- 浅色板块 ---- */
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-header {
+        margin-bottom: 30px;
+      }
+
+      .section-desc {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      section[id] {
+        scroll-margin-top: 92px;
+      }
+
+      /* 角色工作台：单列，避免预览被挤出屏幕 */
+      .role-scroll-sticky .workbench-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .role-scroll-sticky .workbench-preview {
+        width: 100%;
+      }
+
+      .role-scroll-sticky .role-switcher {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .role-btn {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+
+      /* 教学空间卡片 */
+      .spaces-grid {
+        gap: 16px;
+      }
+
+      .space-card {
+        padding: 18px;
+      }
+
+      /* ---- 价值对比 ---- */
+      .compare-table {
+        margin-bottom: 40px;
+      }
+
+      .compare-col,
+      .compare-col + .compare-col {
+        padding: 28px 0;
+      }
+
+      .compare-col h3 {
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+
+      .compare-ul {
+        gap: 12px;
+      }
+
+      .compare-ul li {
+        font-size: 13.5px;
+      }
+
+      /* 能力矩阵：两列排布，避免 16 项单列拉出过长页面 */
+      .swiss-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .swiss-cell {
+        padding: 13px 12px;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+
+      /* ---- FAQ ---- */
+      .faq-list {
+        gap: 12px;
+      }
+
+      .faq-trigger {
+        padding: 16px 18px;
+        font-size: 14.5px;
+        gap: 12px;
+      }
+
+      .faq-content {
+        padding: 0 18px 18px;
+        font-size: 13.5px;
+        line-height: 1.75;
+      }
+
+      /* ---- 结尾 CTA ---- */
+      .cta-section {
+        padding: 56px 0 64px;
+      }
+
+      .cta-banner {
+        padding: 36px 20px;
+        border-radius: 22px;
+      }
+
+      .cta-banner h2 {
+        font-size: clamp(26px, 7.6vw, 34px);
+        line-height: 1.34;
+      }
+
+      .cta-banner p {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .cta-banner .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .cta-banner .btn-primary,
+      .cta-banner .btn-secondary {
+        width: 100%;
+      }
+
+      /* ---- 页脚 ---- */
+      .footer {
+        padding: 40px 0 28px;
+      }
+
+      .footer-grid {
+        gap: 26px;
+      }
+
+      .footer-brand p {
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .cta-banner h2 {
+        font-size: 25px;
+      }
+
+      .midu-big-headline {
+        font-size: 20px;
+      }
+
+      .swiss-cell {
+        font-size: 12px;
+        padding: 12px 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3026,8 +3438,8 @@
             教 · 学 · 管 · 评 · 测 · 软硬云一体
           </span>
           <h1 class="hero-title">
-            让每一间教室，成为<br />
-            <span class="highlight">数据驱动</span>的多端互动课堂
+            <span class="hero-line">让每一间教室，成为</span><br />
+            <span class="hero-line"><span class="highlight">数据驱动</span>的多端互动课堂</span>
           </h1>
           <p class="hero-subtitle">
             LINKWALL 多端互动教学系统打通大屏端、教学中心、小程序、小组屏、督导与数据中心，
@@ -3160,7 +3572,7 @@
       <div class="eeo-wrap">
         <div class="midu-editorial-box reveal">
           <h2 class="midu-big-headline">
-            <strong>全流程数字化闭环。</strong><br />让教、学、管、评、测自然沉淀。
+            <span class="head-line"><strong>全流程数字化闭环。</strong></span><br /><span class="head-line">让教、学、管、评、测自然沉淀。</span>
           </h2>
 
           <div class="midu-two-col">
@@ -3420,7 +3832,7 @@
         <div class="eeo-band-head reveal">
           <div class="eeo-band-head-left">
             <div class="eeo-band-eyebrow">DATA-DRIVEN GOVERNANCE</div>
-            <h2 class="eeo-band-title">从“经验驱动”向“数据驱动”跨越</h2>
+            <h2 class="eeo-band-title">从“经验驱动”<br class="m-br" />向“数据驱动”跨越</h2>
           </div>
           <p class="eeo-band-desc">打破传统教室设备孤岛，让每一次互动、板书与督导都沉淀为可衡量的校级教学数字资产。</p>
         </div>
@@ -3803,6 +4215,18 @@
       ];
 
       const heroTabBtns = document.querySelectorAll('[data-hero-tab]');
+
+      const heroTabStrip = document.querySelector('.hero-tabs');
+      function syncHeroTabStrip() {
+        if (!heroTabStrip) return;
+        heroTabStrip.classList.toggle(
+          'is-scrollable',
+          heroTabStrip.scrollWidth > heroTabStrip.clientWidth + 2
+        );
+      }
+      syncHeroTabStrip();
+      window.addEventListener('resize', syncHeroTabStrip);
+      window.addEventListener('load', syncHeroTabStrip);
       const heroTripleStage = document.getElementById('heroTripleStage');
       const heroGroupStage = document.getElementById('heroGroupStage');
       const heroMacWindow = document.getElementById('heroMacWindow');
@@ -3820,6 +4244,14 @@
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+        const activeBtn = heroTabBtns[idx];
+        const tabStrip = activeBtn && activeBtn.parentElement;
+        if (tabStrip && tabStrip.scrollWidth > tabStrip.clientWidth + 2) {
+          tabStrip.scrollTo({
+            left: activeBtn.offsetLeft - (tabStrip.clientWidth - activeBtn.offsetWidth) / 2,
+            behavior: 'smooth'
+          });
+        }
         if (item.isTriple) {
           heroTripleStage.hidden = false;
           heroGroupStage.hidden = true;
