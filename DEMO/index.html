@@ -845,9 +845,7 @@
     .hero-stats{flex:1;margin-top:74px;gap:0;align-items:stretch;}
     .hero-side{margin-top:auto;width:auto;text-align:right;}
     .hero-side .row{justify-content:flex-end;}
-    /* 设计稿统计标签带量词前缀，仅小屏补，DOM 文案保持桌面原样 */
-    .stat:nth-child(1) .label::before{content:"年";}
-    .stat:nth-child(2) .label::before{content:"个";}
+    /* 统计标签量词已写入 DOM（14 年从业经验 / 42 个产品上线），此处不再补 ::before */
     /* ≤360px 窄屏兜底：联系行按 Figma 比例缩到 8px，避免 320 下溢出 */
     @media (max-width:360px){
       .hero-side,.hero-side .row{font-size:8px;letter-spacing:0;}
@@ -950,9 +948,7 @@
     .stat .label{font-size:12px;}
     .hero-side{text-align:left;font-size:12px;}
     .hero-side .row{justify-content:flex-start;font-size:12px;}
-    /* 统计标签补量词（与手机端口径一致） */
-    .stat:nth-child(1) .label::before{content:"年";}
-    .stat:nth-child(2) .label::before{content:"个";}
+    /* 统计标签量词已写入 DOM，与手机端口径一致，不再重复补 */
   }
 
   /* ===== 平板横屏 / 小桌面（901–1200px）=====
@@ -1196,10 +1192,10 @@
 
         <div class="hero-stats hero-late">
           <div class="stat-group">
-            <div class="stat"><div class="value">14</div><div class="label">从业经验</div></div>
-            <div class="stat"><div class="value">42</div><div class="label">产品上线</div></div>
-            <div class="stat"><div class="value">91</div><div class="label">SUS 平均分</div></div>
-            <div class="stat"><div class="value">1.4M</div><div class="label">用户触达</div></div>
+            <div class="stat"><div class="value">14</div><div class="label">年从业经验</div></div>
+            <div class="stat"><div class="value">42</div><div class="label">个产品上线</div></div>
+            <div class="stat"><div class="value">7</div><div class="label">类设计能力</div></div>
+            <div class="stat"><div class="value">8</div><div class="label">AI Agent</div></div>
           </div>
           <div class="hero-side">
             E-Mail vanciwong@foxmail.com / Mobile 15960098748
