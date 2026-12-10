@@ -329,7 +329,7 @@
             will-change: transform, opacity;
         }
         .hero-strip-wrap {
-            width: min(1520px, 98vw);
+            width: min(1520px, calc(100vw - 40px));
             margin: 32px auto 0;
             position: relative;
             z-index: 5;
@@ -454,6 +454,11 @@
         }
         @media (min-width: 821px) {
             .head h2 { white-space: nowrap; }
+        }
+        /* 两句固定标题：移动端也保持单行，字号按可用宽度自适应（12 字一行） */
+        .head h2.head-oneline { white-space: nowrap; }
+        @media (max-width: 820px) {
+            .head h2.head-oneline { font-size: min(38px, calc((100vw - 40px) / 12)); }
         }
         .head .lead {
             font-size: clamp(16px, 1.65vw, 20px);
@@ -1309,7 +1314,7 @@
                 <div class="relative z-10 w-full mx-auto flex flex-col items-center">
                     <div class="head !mb-6 sm:!mb-8 px-5">
                         <p class="eyebrow">Dynamic Scenes</p>
-                        <h2><span class="grad-dark">全景适配，营造三屏沉浸感</span></h2>
+                        <h2 class="head-oneline"><span class="grad-dark">全景适配，营造三屏沉浸感</span></h2>
                         <p class="lead">内置宽幅定制壁纸，适配三屏超宽分辨率，画面连贯无断点，呈现沉浸式桌面视觉体验</p>
                     </div>
 
@@ -1353,7 +1358,7 @@
         <div class="wrap">
             <div class="head">
                 <p class="eyebrow">Alive Design &amp; Order</p>
-                <h2>从细节到全局，<span class="grad-light">秩序与美感</span></h2>
+                <h2 class="head-oneline">从细节到全局，<span class="grad-light">秩序与美感</span></h2>
                 <p class="lead">学校、企业与家庭三类空间各有专属桌面秩序，让视觉层次与每一次点触都自然流畅</p>
             </div>
 
