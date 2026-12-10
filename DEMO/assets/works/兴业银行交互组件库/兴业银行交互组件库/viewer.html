@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>兴业银行交互组件库 · 原型预览</title>
+<style>
+  :root{
+    --bg:#111113; --panel:#17171a; --panel-2:#1d1d21; --line:#2a2a30;
+    --text:#f2f2f4; --muted:#8d8d96; --accent:#4f7cff; --accent-soft:rgba(79,124,255,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;
+    background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#1e3a8a,#2f6bff);
+    display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.5px;flex:none}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-txt b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-txt span{font-size:10px;color:var(--muted);letter-spacing:.6px}
+  .crumb{margin-left:6px;padding-left:14px;border-left:1px solid var(--line);
+    font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spacer{flex:1}
+  .nav-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);
+    color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none;transition:.15s}
+  .nav-btn:hover:not(:disabled){border-color:#3a3a44;background:#232329}
+  .nav-btn:disabled{opacity:.35;cursor:default}
+  .nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+  .back{font-size:12px;color:var(--muted);padding:7px 12px;border:1px solid var(--line);border-radius:9px;transition:.15s}
+  .back:hover{color:var(--text);border-color:#3a3a44}
+  .menu-btn{display:none}
+
+  .layout{display:flex;height:calc(100% - 56px)}
+  .sidebar{width:252px;flex:none;background:var(--panel);border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;padding:14px 10px 30px}
+  .sidebar::-webkit-scrollbar{width:6px}
+  .sidebar::-webkit-scrollbar-thumb{background:#33333b;border-radius:3px}
+  .grp{margin-bottom:14px}
+  .grp-h{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#777780;
+    padding:8px 10px 7px;font-weight:700}
+  .item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;
+    font-size:12.5px;color:#bfbfc7;transition:.12s;line-height:1.3}
+  .item:hover{background:#1f1f25;color:var(--text)}
+  .item.on{background:var(--accent-soft);color:#cfe0ff;font-weight:600}
+  .item .dot{width:5px;height:5px;border-radius:50%;background:#4a4a54;flex:none}
+  .item.on .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(79,124,255,.18)}
+  .item .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .en{color:#6f6f79;font-size:11px}
+
+  .stage{flex:1;min-width:0;background:#f4f4f6;position:relative;overflow:hidden}
+  #frame{width:100%;height:100%;border:0;background:#f4f4f6;display:block}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;color:#999;
+    font-size:12px;letter-spacing:.5px;pointer-events:none;transition:opacity .25s}
+  .loading.hide{opacity:0}
+
+  .scrim{display:none}
+
+  @media (max-width:820px){
+    .topbar{height:52px;padding:0 12px;gap:8px}
+    .menu-btn{display:grid}
+    .crumb,.counter,.back{display:none}
+    .layout{height:calc(100% - 52px)}
+    .sidebar{position:absolute;top:52px;left:0;bottom:0;width:min(78vw,300px);z-index:6;
+      transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 30px rgba(0,0,0,.35)}
+    .sidebar.open{transform:none}
+    .scrim{display:block;position:absolute;inset:52px 0 0;background:rgba(0,0,0,.5);z-index:5;opacity:0;pointer-events:none;transition:.22s}
+    .scrim.on{opacity:1;pointer-events:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="nav-btn menu-btn" id="menuBtn" aria-label="目录">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="brand">
+    <div class="brand-mark">ICL</div>
+    <div class="brand-txt"><b>兴业银行交互组件库</b><span>INTERACTIVE COMPONENT LIBRARY</span></div>
+  </div>
+  <div class="crumb" id="crumb">首页 Home</div>
+  <div class="spacer"></div>
+  <button class="nav-btn" id="prevBtn" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">01 / 51</div>
+  <button class="nav-btn" id="nextBtn" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <a class="back" href="../../../index.html">返回作品集</a>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="stage">
+    <iframe id="frame" title="原型页面" scrolling="auto"></iframe>
+    <div class="loading" id="loading">正在载入原型…</div>
+  </main>
+</div>
+
+<script>
+/* 页面目录（来自 Axure sitemap）。单页自包含，直接用 iframe src 加载，
+   不依赖 Axure 主框架的跨文档访问，因此 file:// / http 都能直接查看。 */
+var GROUPS = [
+  {name:'概览', items:[['首页 Home','首页_home.html']]},
+  {name:'常用 Commonly Used', items:[
+    ['按钮 Buttons','___buttons.html'],['图标 Icons','___icons.html'],['文字 Font','文字_font.html']
+  ]},
+  {name:'布局 Layout', items:[
+    ['页面全局 Page','页面全局_page.html'],['导航栏 Nav Bar','导航栏_nav_bar.html'],
+    ['菜单栏 Menu Bar','____menu_bar.html'],['侧边快捷菜单 Shortcut Menu','_______shortcut_menu.html']
+  ]},
+  {name:'信息输入 Data Entry', items:[
+    ['单选框 Radio','单选框_radio.html'],['复选框 Checkbox','____checkbox.html'],
+    ['输入框 Input','输入框_input.html'],['文本域 Textarea','____textarea.html'],
+    ['开关 Switch','___switch.html'],['选择器 Select','____select.html'],
+    ['时间选择器 DatePicker','______datepicker.html'],['地址选择 AddressPicker','_____addresspicker.html'],
+    ['上传 Upload','___upload.html'],['自定义搜索 Custom Search','______custom_search.html']
+  ]},
+  {name:'信息展示 Display', items:[
+    ['文字提示 Tips','文字提示_tips.html'],['图片空间 Picture Space','_____picture_space.html'],
+    ['分页 Pagination','___pagination.html'],['面包屑 Breadcrumb','____breadcrumb.html'],
+    ['标签页 Tabs','标签页_tabs.html'],['头像 Head Portrait','___head_portrait.html'],
+    ['步骤条 Steps','步骤条_steps.html'],['轮播插件 Carousel','_____carousel.html'],
+    ['标签 Tags & Labels','___tags___labels.html'],['徽标 Badge','___badge.html'],
+    ['树形控件 Tree','树形控件_tree.html']
+  ]},
+  {name:'信息反馈 Feedback', items:[
+    ['对话框 Modal','对话框_modal.html'],['全局提示 Message','全局提示__message.html'],
+    ['进度条 Progress','____progress.html'],['加载中 Spin','加载中_spin.html'],
+    ['处理结果页 Result Page','______result_page.html'],['数据为空 Empty State','_____empty_state.html']
+  ]},
+  {name:'表单页 FormPage', items:[
+    ['基础表单 BasicForm','_____basicform.html'],['信息填写 Information Completion','_____information_completion.html'],
+    ['信息确认 Information Validation','_____information_validation.html'],
+    ['操作完成 Operation Complete','_____operation_complete.html'],['登录 Login','___login.html']
+  ]},
+  {name:'列表页 ListsPage', items:[
+    ['查询表格 Table Lists','_____table_lists.html'],['编辑表格 Edit List','_____edit_list.html']
+  ]},
+  {name:'其他 Other', items:[
+    ['修订记录 Revision Record','_____revision_record.html'],
+    ['交互说明文字 Interaction Description','_______interaction_description.html']
+  ]}
+];
+
+var FLAT = [];
+GROUPS.forEach(function(g){ g.items.forEach(function(it){ FLAT.push({name:it[0],url:it[1],group:g.name}); }); });
+
+var frame=document.getElementById('frame');
+var loading=document.getElementById('loading');
+var sidebar=document.getElementById('sidebar');
+var crumb=document.getElementById('crumb');
+var counter=document.getElementById('counter');
+var prevBtn=document.getElementById('prevBtn');
+var nextBtn=document.getElementById('nextBtn');
+var menuBtn=document.getElementById('menuBtn');
+var scrim=document.getElementById('scrim');
+var idx=0;
+
+function renderSidebar(){
+  var html='';
+  GROUPS.forEach(function(g){
+    html+='<div class="grp"><div class="grp-h">'+g.name+'</div>';
+    g.items.forEach(function(it){
+      var i=FLAT.findIndex(function(p){return p.url===it[1];});
+      html+='<div class="item" data-i="'+i+'"><span class="dot"></span><span class="cn">'+it[0]+'</span></div>';
+    });
+    html+='</div>';
+  });
+  sidebar.innerHTML=html;
+  sidebar.querySelectorAll('.item').forEach(function(el){
+    el.addEventListener('click',function(){ go(Number(el.getAttribute('data-i'))); });
+  });
+}
+
+function pad(n){ return (n<10?'0':'')+n; }
+
+function go(i,updateHash){
+  if(i<0||i>=FLAT.length) return;
+  idx=i;
+  var p=FLAT[i];
+  loading.classList.remove('hide');
+  frame.src=encodeURIComponent(p.url);
+  crumb.textContent=p.name;
+  counter.textContent=pad(i+1)+' / '+pad(FLAT.length);
+  prevBtn.disabled=(i===0);
+  nextBtn.disabled=(i===FLAT.length-1);
+  sidebar.querySelectorAll('.item').forEach(function(el){
+    el.classList.toggle('on',Number(el.getAttribute('data-i'))===i);
+  });
+  var on=sidebar.querySelector('.item.on');
+  if(on) on.scrollIntoView({block:'nearest'});
+  if(updateHash!==false){
+    try{ history.replaceState(null,'','#'+encodeURIComponent(p.url)); }catch(e){ location.hash=encodeURIComponent(p.url); }
+  }
+  closeMenu();
+}
+function closeMenu(){ sidebar.classList.remove('open'); scrim.classList.remove('on'); }
+
+frame.addEventListener('load',function(){ loading.classList.add('hide'); });
+prevBtn.addEventListener('click',function(){ go(idx-1); });
+nextBtn.addEventListener('click',function(){ go(idx+1); });
+menuBtn.addEventListener('click',function(){ sidebar.classList.toggle('open'); scrim.classList.toggle('on'); });
+scrim.addEventListener('click',closeMenu);
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft') go(idx-1);
+  else if(e.key==='ArrowRight') go(idx+1);
+});
+
+renderSidebar();
+var startUrl='';
+try{ startUrl=decodeURIComponent((location.hash||'').replace(/^#/,'')); }catch(e){}
+var start=FLAT.findIndex(function(p){return p.url===startUrl;});
+go(start<0?0:start,false);
+</script>
+</body>
+</html>
