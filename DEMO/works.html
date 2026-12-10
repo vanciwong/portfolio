@@ -81,9 +81,7 @@
   .desktop-notice__backdrop{position:absolute;inset:0;background:rgba(17,17,19,.8);
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
   .desktop-notice__dialog{position:relative;width:min(360px,100%);background:#151517;border-radius:12px;
-    padding:36px 28px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:casePop .25s ease;}
-  .desktop-notice__icon{margin:0 auto 18px;width:52px;height:52px;border:1px solid rgba(255,255,255,.5);
-    border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff;}
+    padding:40px 28px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:casePop .25s ease;}
   .desktop-notice__msg{color:#fff;font-size:15px;line-height:1.8;letter-spacing:.5px;}
   .desktop-notice__btn{margin-top:28px;width:100%;height:46px;border:1px solid rgba(255,255,255,.6);
     border-radius:999px;background:transparent;color:#fff;font-size:14px;letter-spacing:2px;cursor:pointer;
@@ -127,7 +125,7 @@
 <section class="work-list section--paper">
   <div class="wrap">
     <div class="grid-4 work-grid">
-          <a class="card card--link" href="assets/works/LinkWall%20OS/index.html" data-cat="b 0to1" data-reveal
+          <a class="card card--link" href="assets/works/LinkWall%20OS/index.html" data-cat="b 0to1" data-reveal data-mobile-notice
              aria-label="LinkWall OS，进入交互演示">
             <div class="card-thumb card-thumb--img">
               <img src="assets/works/LinkWall%20OS/assets/作品-LinkWallOS-cover.png" alt="LinkWall OS 封面" width="1920" height="1440" loading="lazy" decoding="async">
@@ -640,7 +638,6 @@
 <div class="desktop-notice" id="desktopNotice" hidden>
   <div class="desktop-notice__backdrop"></div>
   <div class="desktop-notice__dialog" role="alertdialog" aria-modal="true" aria-labelledby="desktopNoticeMsg" aria-describedby="desktopNoticeMsg">
-    <div class="desktop-notice__icon" aria-hidden="true">⌘</div>
     <div class="desktop-notice__msg" id="desktopNoticeMsg">请使用电脑端打开，以获得更好的效果</div>
     <button type="button" class="desktop-notice__btn" id="desktopNoticeBtn">我知道了</button>
   </div>
@@ -649,17 +646,22 @@
 (function(){
   var notice=document.getElementById('desktopNotice');
   var btn=document.getElementById('desktopNoticeBtn');
+  var pendingHref='';
   function isMobile(){return window.matchMedia('(max-width:900px)').matches;}
-  function open(){notice.hidden=false;}
+  function open(href){pendingHref=href;notice.hidden=false;}
   function close(){notice.hidden=true;}
   document.querySelectorAll('[data-mobile-notice]').forEach(function(card){
     card.addEventListener('click',function(e){
       if(!isMobile()) return;   /* 桌面端保持默认跳转 */
       e.preventDefault();
-      open();
+      open(card.getAttribute('href'));
     });
   });
-  btn.addEventListener('click',close);
+  btn.addEventListener('click',function(){
+    var href=pendingHref;
+    close();
+    if(href) window.location.href=href;   /* 确认后继续打开链接 */
+  });
   notice.querySelector('.desktop-notice__backdrop').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!notice.hidden)close();});
 })();
