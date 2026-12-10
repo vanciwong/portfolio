@@ -543,14 +543,15 @@
   .plus{font-size:calc(8 * var(--u));line-height:1;color:var(--line-dark);}
 
   /* ===== 设计理念 ===== */
-  .concept{background:var(--ink);padding:calc(96 * var(--u)) calc(200 * var(--u));display:flex;gap:calc(72 * var(--u));}
-  .concept-left{width:calc(440 * var(--u));flex:none;}
+  .concept{background:var(--ink);padding:calc(96 * var(--u)) calc(200 * var(--u));display:flex;gap:calc(48 * var(--u));}
+  .concept-left{width:calc(560 * var(--u));flex:none;}
   .concept-left .eyebrow{color:#fff;letter-spacing:calc(3 * var(--u));}
-  .concept-title{margin-top:calc(24 * var(--u));font-size:calc(72 * var(--u));font-weight:900;line-height:1.1;letter-spacing:calc(-4.44 * var(--u));color:var(--cream-2);white-space:pre-line;transform-origin:0 20%;will-change:transform;}
+  .concept-title{margin-top:calc(24 * var(--u));font-size:calc(50 * var(--u));font-weight:900;line-height:1.1;letter-spacing:calc(-3.08 * var(--u));color:var(--cream-2);white-space:pre-line;transform-origin:0 20%;will-change:transform;}
   .concept-title .red{display:block;font-size:calc(42 * var(--u));font-weight:400;color:var(--red-bright);text-transform:uppercase;}
+  .concept-title .red-inline{color:var(--red-bright);white-space:nowrap;}
   .concept-body{margin-top:calc(26 * var(--u));font-size:calc(13 * var(--u));line-height:2;color:#939393;white-space:pre-line;}
   .concept-body .lead{color:#fff;}
-  .articles{width:calc(900 * var(--u));margin-left:auto;}
+  .articles{width:calc(880 * var(--u));margin-left:auto;}
   .article{
     position:relative;display:grid;grid-template-columns:calc(70 * var(--u)) 1fr calc(36 * var(--u));
     gap:calc(25 * var(--u));align-items:start;
@@ -577,7 +578,8 @@
   .about .eyebrow .dot{background:#fff;}
   .about h2{margin-top:calc(16 * var(--u));font-size:calc(72 * var(--u));line-height:1.06;font-weight:900;color:var(--cream);max-width:calc(1485 * var(--u));transform-origin:0 30%;will-change:transform;white-space:pre-line;}
   .about h2 .dark{color:#111113;}
-  .about .circle{width:calc(64 * var(--u));height:calc(64 * var(--u));flex:none;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:calc(32 * var(--u));color:var(--cream-2);}
+  .about .circle{width:calc(64 * var(--u));height:calc(64 * var(--u));flex:none;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:calc(32 * var(--u));color:var(--cream-2);text-decoration:none;transition:background .25s,color .25s;}
+  .about .circle:hover{background:#fff;color:#111113;}
   .about-bottom{display:flex;justify-content:space-between;gap:calc(148 * var(--u));margin-top:calc(90 * var(--u));align-items:flex-end;}
   .about p.lead{width:calc(720 * var(--u));font-size:calc(13 * var(--u));line-height:2;color:#fff;}
   .about-stats{display:flex;gap:calc(96 * var(--u));padding:calc(25 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.466);}
@@ -1517,12 +1519,12 @@
 <!-- ===== 设计理念 ===== -->
 <section class="concept" id="concept">
   <div class="concept-left">
-    <div class="eyebrow"><span class="dot"></span>ABOUT ME / 关于我</div>
+    <div class="eyebrow"><span class="dot"></span>ABOUT / 关于我</div>
     <h2 class="concept-title reveal" data-enter="1.08" data-no-fade="1">我是王家彬，
-<span class="red">一名专注于简化复杂系统
-与 AI 提效的体验设计师。</span></h2>
-    <p class="concept-body"><span class="lead">14 年互联网行业经验，专注简化复杂系统与 AI 提效。</span>
-拥有 8 年交互与用户体验设计、6 年 UX 团队管理经验。精通 UCD 方法，具备全链路设计能力，擅长复杂模块设计、设计体系搭建与全周期落地；搭建 AI 融合工作流，结合 VibeCoding 落地可运行页面，主导 UX 团队能力建设，平衡质量与交付效率。</p>
+一名专注于<span class="red-inline">简化复杂系统</span>
+与<span class="red-inline">AI提效</span>的体验设计师。</h2>
+    <p class="concept-body"><span class="lead">界面做减法，体验做加法，AI工具辅助验证。</span>
+我理解的少即是多，不是空洞的删减，而是对复杂度的重新分配：把繁杂的选项、冗余信息、分支判断交给 AI 能力在后台消化；面向用户的交互界面，只交付当下任务所必需的信息与操作。</p>
   </div>
 
   <div class="articles">
@@ -1530,7 +1532,7 @@
       <div class="no">01</div>
       <div>
         <div class="label">2020 — 2026</div>
-        <h3>高级 UXD 设计师 · 卓智网络</h3>
+        <h3>高级UXD设计师 · 卓智网络</h3>
         <p>设计部负责人，主导 LinkWall 与智慧教学产品线全链路体验设计，统筹设计体系、品牌建设与团队管理</p>
       </div>
       <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
@@ -1539,7 +1541,7 @@
       <div class="no">02</div>
       <div>
         <div class="label">2019 — 2020</div>
-        <h3>中级交互设计师 · 宇信科技</h3>
+        <h3>中级UXD设计师 · 宇信科技</h3>
         <p>加入兴业企业移动银行敏捷团队，负责移动端、企业网银等多端系统全链路交互设计</p>
       </div>
       <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
@@ -1548,8 +1550,8 @@
       <div class="no">03</div>
       <div>
         <div class="label">2018 — 2019</div>
-        <h3>中级 UXD 设计师 · 东南拍卖</h3>
-        <p>主导移动端、PC 端、小程序全品类产品设计，覆盖从 0 到 1 搭建及改版迭代全流程</p>
+        <h3>中级UXD设计师 · 东南拍卖</h3>
+        <p>视觉克制，移除装饰性元素，依靠网格、排版、留白建立层级；动效仅用于反馈，拒绝无意义视觉噪音</p>
       </div>
       <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
     </article>
@@ -1572,18 +1574,19 @@
       <div class="about-inner" id="aboutInner">
         <div class="about-top">
           <div>
-            <div class="eyebrow"><span class="dot"></span>CONCEPT / 设计理念</div>
-            <h2 id="aboutTitle">少即是多，
+            <div class="eyebrow"><span class="dot"></span>DESIGN CONCEPT / 设计理念</div>
+            <h2 id="aboutTitle">少即是多。
 界面做<span class="dark">减法</span>，体验做<span class="dark">加法</span>，
 AI工具辅助验证。</h2>
           </div>
+          <a class="circle" href="concept.html" aria-label="查看设计理念">↗</a>
         </div>
         <div class="about-bottom">
-          <p class="lead">少即是多不是空洞的删减，而是对复杂度的重新分配：把繁杂的选项、冗余信息与分支判断交给 AI 在后台消化，面向用户的界面只交付当下任务所必需的信息与操作。</p>
+          <p class="lead">我理解的少即是多，不是空洞的删减，而是对复杂度的重新分配：把繁杂的选项、冗余信息、分支判断交给 AI 能力在后台消化；面向用户的交互界面，只交付当下任务所必需的信息与操作。</p>
           <div class="about-stats">
             <div class="about-stat"><div class="num latin">04</div><div class="lab">设计原则</div></div>
-            <div class="about-stat"><div class="num latin">05</div><div class="lab">AI 阶段</div></div>
-            <div class="about-stat"><div class="num latin">08</div><div class="lab">工作流环节</div></div>
+            <div class="about-stat"><div class="num latin">05</div><div class="lab">AI优化项</div></div>
+            <div class="about-stat"><div class="num latin">08</div><div class="lab">设计工作流</div></div>
           </div>
         </div>
       </div>
