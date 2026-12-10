@@ -578,6 +578,8 @@
   .about .eyebrow .dot{background:#fff;}
   .about h2{margin-top:calc(16 * var(--u));font-size:calc(72 * var(--u));line-height:1.06;font-weight:900;color:var(--cream);max-width:calc(1485 * var(--u));transform-origin:0 30%;will-change:transform;white-space:pre-line;}
   .about h2 .dark{color:#111113;}
+  /* 「界面做减法，」「体验做加法，」各自成段，窄屏放不下时整段换行，不会在「加法」中间断开只剩「法，」 */
+  .about h2 .clause{display:inline;white-space:nowrap;font-weight:inherit;}
   .about .circle{width:calc(64 * var(--u));height:calc(64 * var(--u));flex:none;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:calc(32 * var(--u));color:var(--cream-2);text-decoration:none;transition:background .25s,color .25s;}
   .about .circle:hover{background:#fff;color:#111113;}
   .about-bottom{display:flex;justify-content:space-between;gap:calc(148 * var(--u));margin-top:calc(90 * var(--u));align-items:flex-end;}
@@ -768,6 +770,9 @@
     .method,.concept{padding:40px 16px;}
     .works-head{padding:0 16px;}
     .h2,.method-title,.concept-title,.about h2{font-size:30px;}
+    /* 首屏理念标题：「界面做减法，体验做加法，」13 字需单行，按可视宽度反算字号（390 下约 27px），
+       避免出现「…体验做加 / 法，」的孤字换行；360/320 同比例缩小 */
+    .about h2{font-size:min(30px, calc((100vw - 36px) / 13.05));}
     .concept-title .red{font-size:22px;}
     .orbit-stage{--orbit-w:248px;--orbit-h:186px;height:360px;margin-top:16px;}
     .orbit-title{font-size:18px;}
@@ -783,7 +788,11 @@
     .article .circle{width:26px;height:26px;font-size:12px;}
     .article-inner{grid-template-columns:26px 1fr;gap:10px;}
     .about{padding:52px 16px;}
-    .about .circle{width:38px;height:38px;font-size:17px;}
+    /* ↗ 圆钮在 ≤600 改为绝对定位到首屏右上、与眉标同行，标题块因此能占满整行宽度；
+       否则 flex 行内圆钮会挤占 66px，标题只有 292px，「界面做减法，体验做加法，」必被拆成两行留下孤字 */
+    .about-top{position:relative;display:block;}
+    .about .eyebrow{padding-right:52px;}
+    .about .circle{position:absolute;top:0;right:0;width:38px;height:38px;font-size:17px;}
     .about-stats{gap:24px;}
     .about-stat .num{font-size:24px;}
     .footer{padding:52px 16px 20px;}
@@ -1582,7 +1591,7 @@
           <div>
             <div class="eyebrow"><span class="dot"></span>DESIGN CONCEPT / 设计理念</div>
             <h2 id="aboutTitle">少即是多。
-界面做<span class="dark">减法</span>，体验做<span class="dark">加法</span>，
+<span class="clause">界面做<span class="dark">减法，</span></span><span class="clause">体验做<span class="dark">加法，</span></span>
 AI工具辅助验证。</h2>
           </div>
           <a class="circle" href="concept.html" aria-label="查看设计理念">↗</a>
