@@ -92,7 +92,7 @@ tr:hover td{background:#FAFCFC}
 .link-btn{background:none;border:0;color:var(--brand);font-size:12px;padding:0}
 .link-btn:hover{text-decoration:underline}
 @media(max-width:1100px){.stat-grid,.aux-grid,.tc-grid{grid-template-columns:repeat(2,1fr)}.neu-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.sidebar{display:none}.main{margin-left:0}section,.hero{padding:30px 20px}.stat-grid,.shadow-grid{grid-template-columns:1fr 1fr}}
+/* 移动端样式统一见文件末尾「移动端适配」区块 */
 
 /* ===== 组件交互演示（数据取自 design.md） ===== */
 .demo-block{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0 26px}
@@ -301,6 +301,132 @@ tr:hover td{background:#FAFCFC}
 .reader-doc mark{background:#FFE9A8;color:inherit;border-radius:2px}
 @media(max-width:1100px){.reader-body{height:520px}.reader-toc{width:190px}.rb-tools input{width:110px}}
 
+/* ===== 移动端适配 ===== */
+.mobile-nav{display:none}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.foot{padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line);background:#fff}
+
+@media(max-width:760px){
+  body{overflow-x:clip}
+  html{scroll-padding-top:104px}
+  .sidebar{display:none}
+  .main{margin-left:0}
+  section,.hero{padding:26px 16px 32px}
+  section[id]{scroll-margin-top:100px}
+
+  .mobile-nav{display:block;position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(38,38,38,.06)}
+  .mobile-nav-bar{height:52px;padding:0 12px;display:flex;align-items:center;gap:10px}
+  .mobile-back{display:inline-flex;align-items:center;gap:3px;color:var(--brand);font-size:12px;text-decoration:none;white-space:nowrap;padding:6px 2px}
+  .mobile-back svg{width:15px;height:15px;display:block}
+  .mobile-title{min-width:0;flex:1;text-align:center;line-height:1.2}
+  .mobile-title b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-title small{display:block;font-size:10px;color:var(--muted)}
+  .mobile-menu-btn{height:32px;padding:0 9px;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:6px;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+  .mobile-menu-btn.on{background:var(--brand);color:#fff}
+  .mm-icon{font-size:14px;line-height:1}
+  .mobile-tabbar{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 8px;border-top:1px solid #F2F2F2}
+  .mobile-tabbar::-webkit-scrollbar{display:none}
+  .mobile-tab{flex:none;border:0;background:none;padding:9px 11px 10px;font-size:12px;color:var(--ink2);position:relative;white-space:nowrap}
+  .mobile-tab[aria-current="true"]{color:var(--brand);font-weight:700}
+  .mobile-tab[aria-current="true"]:after{content:'';position:absolute;left:9px;right:9px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--brand)}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(38,38,38,.12);padding:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:calc(100vh - 96px);overflow-y:auto}
+  .mobile-nav.menu-open .mobile-menu{display:grid}
+  .mobile-menu-item{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink2);font-size:13px;line-height:1.35}
+  .mobile-menu-item[aria-current="true"]{border-color:var(--brand);background:#E9F6F7;color:var(--brand);font-weight:700}
+  .mobile-menu-item small{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-menu-item[aria-current="true"] small{color:#0C6B75}
+
+  .hero h1{font-size:clamp(28px,8vw,38px)}
+  .hero p{font-size:13px}
+  .hero .meta{gap:8px;margin-top:18px}
+  .hero .meta span{font-size:11px;padding:5px 10px}
+  .sec-head{gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head h2{font-size:20px}
+  .sec-head .en{font-size:10px}
+  h3{font-size:15px;margin:22px 0 10px}
+  .callout{font-size:12px;padding:12px 14px}
+  .stat-grid{gap:10px;margin-top:18px}
+  .stat{padding:14px 8px}
+  .stat b{font-size:24px}
+  .stat span{font-size:11px}
+
+  .table-scroll{margin:10px 0;border-radius:8px}
+  .table-scroll table{min-width:640px;font-size:12px}
+  .table-scroll table.ui-table{min-width:520px}
+  .table-scroll th,.table-scroll td{padding:8px 10px}
+  code{overflow-wrap:anywhere}
+  .reader-doc code,.token-box{overflow-wrap:normal}
+
+  .sw{min-width:76px;height:38px}
+  .alpha-wrap{gap:10px}
+  .alpha-item{padding:10px 12px;gap:10px}
+  .aux-grid,.tc-grid{grid-template-columns:1fr 1fr}
+  .neu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pal-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:12px 0}
+  .pal-name{width:auto;font-size:11px}
+  .pal-swatches{grid-column:1/-1;grid-row:2;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .pal-sw{flex:0 0 22px;height:32px}
+  .pal-levels{grid-column:2;grid-row:1;width:auto;gap:8px}
+  .shadow-grid{grid-template-columns:1fr;gap:10px}
+  .shadow-card{padding:14px;gap:14px}
+  .shadow-demo{width:72px;height:72px}
+  .shadow-card code{font-size:11px}
+
+  .live-grid{gap:10px;margin:12px 0 18px}
+  .live-card{padding:14px}
+  .live-h{flex-wrap:wrap}
+  .live-h code{white-space:normal}
+  .input-row{grid-template-columns:1fr}
+  .ui-search{flex-wrap:wrap}
+  .ui-search input{flex:1;min-width:0;width:auto}
+  .ui-search button{flex:none}
+  .ui-date{display:block;width:100%}
+  .ui-date-panel{position:static;width:100%;max-width:none;margin-top:8px;top:auto;left:auto}
+  .dp-grid button{height:32px}
+  .ui-bubble:after{white-space:normal;max-width:min(220px,calc(100vw - 80px));text-align:center}
+  .ui-bubble.left:hover:after,.ui-bubble.right:hover:after{left:50%;right:auto;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%)}
+  .ui-nav-demo{gap:12px;flex-wrap:wrap;height:auto;min-height:48px;padding:8px 12px}
+  .ui-nav-demo span{margin-left:0}
+  .ui-nav-demo a.on:after{display:none}
+  .ui-transfer{flex-wrap:wrap}
+  .ui-transfer select{width:100%;height:96px}
+  .tr-btns{flex-direction:row;width:100%;justify-content:center}
+  .ui-player .pv-bar{flex-wrap:wrap}
+  .ui-dialog-mask{padding:12px}
+  .dlg-head,.dlg-body,.dlg-foot{padding-left:14px;padding-right:14px}
+  .toast{top:auto;bottom:20px;max-width:calc(100vw - 32px);text-align:center}
+
+  .reader-bar{height:auto;min-height:50px;padding:8px 10px;gap:8px}
+  .rb-tools{width:100%;flex-wrap:wrap}
+  .rb-tools input{flex:1;min-width:110px;width:auto}
+  .reader-body{display:block;height:auto}
+  .reader.full .reader-body{height:auto}
+  .reader-toc{width:100%;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;border-right:0;border-bottom:1px solid var(--line);padding:6px 0;scrollbar-width:none}
+  .reader-toc::-webkit-scrollbar{display:none}
+  .rd-toc-cap{display:none}
+  .reader-toc a{flex:none;white-space:nowrap;max-width:none;padding:6px 12px;border-left:0;border-bottom:2px solid transparent}
+  .reader-toc a.rd-toc-3{padding-left:12px;font-size:11px}
+  .reader-toc a.active{border-left:0;border-bottom-color:var(--brand)}
+  .reader-doc{height:56vh;min-height:340px;padding:18px 16px}
+  .reader.full .reader-doc{height:calc(100vh - 190px)}
+  .reader-doc h1{font-size:19px}
+  .reader-doc h2{font-size:16px}
+  .reader-doc pre{padding:12px;font-size:11px}
+  .rd-table{margin:10px 0}
+  .rd-table table{min-width:520px}
+
+  .token-box{padding:14px;font-size:11px}
+  .copy-btn{top:8px;right:8px}
+  .foot{padding:22px 16px 32px;font-size:10px}
+}
+
+@media(max-width:420px){
+  .aux-grid,.tc-grid{grid-template-columns:1fr}
+  .mobile-menu{grid-template-columns:1fr}
+  .mobile-menu-item{min-height:44px}
+  .hero .meta span{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -315,6 +441,19 @@ tr:hover td{background:#FAFCFC}
   <div class="side-foot">VERSION 1.0.0 · May 2021<br>更新至 V0.0.4 · 2021.09.15<br>数据源：MeaXure 图层实测<br>整理：2026-11-11</div>
 </aside>
 <main class="main">
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-bar">
+      <a href="../../../works.html" class="mobile-back" id="mobileBack" aria-label="返回作品集">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mb-text">返回</span>
+      </a>
+      <div class="mobile-title"><b>LinkWall UI Kit</b><small>设计规范</small></div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="mm-icon" aria-hidden="true">☰</span><span class="mm-text">菜单</span></button>
+    </div>
+    <div class="mobile-tabbar" id="mobileTabs" aria-label="章节切换"></div>
+    <div class="mobile-menu" id="mobileMenu" aria-label="章节菜单"></div>
+  </div>
+
   <div class="hero">
     <div class="kicker">Design System / 设计规范</div>
     <h1>LinkWall UI Kit</h1>

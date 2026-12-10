@@ -1229,8 +1229,9 @@
         align-items: flex-start;
         gap: 0;
         padding: 4px 0 18px;
-        /* 不能裁切：否则中间手机会被切掉底部投影，由 body 的 overflow-x: clip 负责横向裁切 */
-        overflow: visible;
+        /* 只裁横向（两侧手机出屏部分），纵向保留，否则中间手机的投影会被切出一条硬边 */
+        overflow-x: clip;
+        overflow-y: visible;
       }
 
       .hero-mobile-phone {
