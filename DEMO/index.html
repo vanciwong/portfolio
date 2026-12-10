@@ -2652,8 +2652,8 @@ AI工具辅助验证。</h2>
   var TAU=Math.PI*2;
   var step=TAU/N;
 
-  /* 手机端（≤600）单独一套运动模型：半径按「卡片之间留缝隙」算，停稳后吸附到正位。
-     桌面/平板仍保持原来的环形连续漂移。 */
+  /* 手机端（≤600）单独一套运动模型：半径按「卡片之间留缝隙」算，
+     每 4.4s 自动平顺翻到下一张并吸附到正位；桌面/平板仍是原来的环形连续漂移。 */
   var compactMQ=window.matchMedia('(max-width: 600px)');
   function isCompact(){ return compactMQ.matches; }
 
@@ -2669,6 +2669,9 @@ AI工具辅助验证。</h2>
   var hoveredCard=null;
   var autoSpin=!reduce;
   var lastTime=0;
+  var lastAdvance=0;      /* 手机端逐张自动翻页的计时 */
+  var pauseUntil=0;       /* 用户刚滑过/点过按钮时暂停自动翻页 */
+  var stageVisible=false; /* 作品区进入视口后才开始自动翻页 */
   var rx=620, ry=92;
 
   /* 入场动画：把卡片内容包进 .orbit-card-in（承担模糊），外层卡片承担位移/缩放/透明度。
@@ -2687,9 +2690,16 @@ AI工具辅助验证。</h2>
       cards[k].style.setProperty('--delay',((1-d)*0.55).toFixed(3)+'s');
     }
     stage.classList.add('is-visible');
+    stageVisible=true;
+    /* 从进入视口那一刻开始计时，避免用户还没滑到这里就已经偷偷翻了好几张 */
+    lastAdvance=performance.now();
+    warmAhead();
   }
   if(reduce || !('IntersectionObserver' in window)){
     stage.classList.add('is-visible');
+    stageVisible=true;
+    lastAdvance=performance.now();
+    warmAhead();
   }else{
     var orbitIO=new IntersectionObserver(function(entries){
       for(var k=0;k<entries.length;k++){
@@ -2725,10 +2735,34 @@ AI工具辅助验证。</h2>
     return d;
   }
 
+  /* 手机端自动翻页前，提前把下一张/下下张封面取回来。
+     作品封面是 loading="lazy"，不预热的话自动翻到还没加载完的那张会是一张空卡。 */
+  function warmAhead(){
+    if(!autoSpin || !isCompact()) return;
+    var idx=((Math.round(-targetAngle/step)%N)+N)%N;
+    for(var j=1;j<=2;j++){
+      var im=cards[(idx+j)%N].querySelector('img');
+      if(!im || (im.complete && im.naturalWidth)) continue;
+      var src=im.getAttribute('src');
+      if(!src) continue;
+      im.loading='eager';
+      var pre=new Image();
+      pre.src=src;
+    }
+  }
+
+  /* 用户主动操作后暂停一会儿自动翻页，别把刚点开的那张立刻翻走 */
+  function pauseAuto(){
+    pauseUntil=performance.now()+5000;
+    lastAdvance=performance.now();
+    warmAhead();
+  }
+
   function focusIndex(idx){
     var desired=-idx*step;
     targetAngle=angle+shortestDelta(angle,desired);
     velocity=0;
+    pauseAuto();
   }
 
   function layout(){
@@ -2771,11 +2805,19 @@ AI工具辅助验证。</h2>
       if(Math.abs(velocity)>0.0005){
         targetAngle+=velocity*dt*60;
         velocity*=Math.pow(0.92,dt*60);
-      }else if(autoSpin && !hoveredCard && !compact){
-        /* 手机端不做自动漂移：为了留出卡片间距，半径放大了近一倍，
-           连续漂移会让前景卡片一路滑到屏幕边缘被裁；而且作品封面是懒加载，
-           自动翻到还没加载完的那张会出现空卡。手机端改为「静止 + 手势」，松手后吸附。 */
-        targetAngle-=0.09*dt;
+      }else if(autoSpin && (compact ? (stageVisible && now>=pauseUntil) : !hoveredCard)){
+        if(compact){
+          /* 手机端逐张自动翻页：半径放大后连续漂移会把前景卡甩到屏幕边缘被裁，
+             改成每 4.4s 平顺滑到下一张（与桌面每张停留时间接近），并吸附到正位。 */
+          if(!lastAdvance) lastAdvance=now;
+          if(now-lastAdvance>4400){
+            targetAngle-=step;
+            lastAdvance=now;
+            warmAhead();
+          }
+        }else{
+          targetAngle-=0.09*dt;
+        }
       }
       /* 手机端停稳（松手且惯性耗尽）后吸附到最近的一张 */
       if(compact && !reduce && Math.abs(velocity)<=0.0005){
@@ -2816,6 +2858,8 @@ AI工具辅助验证。</h2>
   function endDrag(){
     if(!dragging) return;
     dragging=false;
+    /* 用户刚滑过：暂停自动翻页 5s，惯性走完后再恢复，避免"手还没松就翻走" */
+    pauseAuto();
     stage.classList.remove('is-dragging');
   }
   window.addEventListener('pointerup',endDrag);
@@ -2833,8 +2877,8 @@ AI工具辅助验证。</h2>
     });
   });
 
-  if(prevBtn) prevBtn.addEventListener('click',function(){ targetAngle+=step; velocity=0; });
-  if(nextBtn) nextBtn.addEventListener('click',function(){ targetAngle-=step; velocity=0; });
+  if(prevBtn) prevBtn.addEventListener('click',function(){ targetAngle+=step; velocity=0; pauseAuto(); });
+  if(nextBtn) nextBtn.addEventListener('click',function(){ targetAngle-=step; velocity=0; pauseAuto(); });
 
   stage.addEventListener('wheel',function(e){
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY) || e.shiftKey){
