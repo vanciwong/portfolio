@@ -1334,17 +1334,18 @@
       .mobile-stage {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         position: sticky;
         top: 70px;
-        height: calc(100vh - 88px);
+        height: calc(100vh - 84px);
+        height: calc(100dvh - 84px);
         z-index: 2;
       }
 
       .right-card {
         flex: 0 0 auto;
         justify-content: flex-start;
-        padding: 6px 20px 12px;
+        padding: 4px 20px 8px;
       }
 
       .feature-list {
@@ -1352,7 +1353,7 @@
       }
 
       .feature-item {
-        padding: 15px 2px;
+        padding: 13px 2px;
         border: none;
         border-radius: 0;
         border-top: 1px solid rgba(0, 0, 0, 0.06);
@@ -1524,16 +1525,42 @@
         padding: 4px 18px 10px;
       }
 
-      .mobile-phone-slot .iphone-frame {
-        --phone-w: min(280px, calc(100vw - 88px));
-      }
-
       .landscape-section {
         border-radius: 20px;
       }
 
       .footer-bento {
         padding: 24px 20px;
+      }
+    }
+
+    /* 矮视口（横屏手机、小屏机）：吸顶舞台放不下，退回普通文档流 */
+    @media (max-width: 1080px) and (max-height: 700px) {
+      .chapter-track {
+        height: auto;
+        margin-bottom: 28px;
+      }
+
+      .chapter-row {
+        height: auto;
+      }
+
+      .mobile-stage {
+        display: block;
+        position: static;
+        height: auto;
+      }
+
+      .mobile-phone-slot .iphone-frame {
+        height: auto;
+        width: min(280px, calc(100vw - 88px));
+        aspect-ratio: 324 / 668;
+        border-radius: 44px;
+        padding: 10px;
+      }
+
+      .mobile-phone-slot .iphone-screen {
+        border-radius: 35px;
       }
     }
 
@@ -1747,29 +1774,31 @@
 
           <div class="phone-spacer"></div>
 
-          <div class="mobile-phone-slot">
-            <div class="iphone-frame">
-              <div class="iphone-screen">
-                <div class="dynamic-island"></div>
-                <div class="sub-screen is-current"><img src="设计稿/01-首页/1.1.1_首页.png" alt="智学小程序首页" /></div>
+<div class="mobile-stage">
+            <div class="mobile-phone-slot">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="dynamic-island"></div>
+                  <div class="sub-screen is-current"><img src="设计稿/01-首页/1.1.1_首页.png" alt="智学小程序首页" /></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="bento-card right-card">
-            <div class="feature-list">
-              <button class="feature-item selected" data-target-screen="home-main">
-                <div class="feature-item-title"><span>今日课程一键进入</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">进行中课程自动置顶高亮，教室位置、上课时间与主讲人一目了然。</div>
-              </button>
-              <button class="feature-item" data-target-screen="home-schedule">
-                <div class="feature-item-title"><span>教学周课表视图</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">按教学周与日历快速切换，已结束、进行中、未开始状态清晰分色。</div>
-              </button>
-              <button class="feature-item" data-target-screen="home-todo">
-                <div class="feature-item-title"><span>待办与待批阅聚合</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">兼顾师生双视角，作业截止时间与班级提交进度条实时同步。</div>
-              </button>
+            <div class="bento-card right-card">
+              <div class="feature-list">
+                <button class="feature-item selected" data-target-screen="home-main">
+                  <div class="feature-item-title"><span>今日课程一键进入</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">进行中课程自动置顶高亮，教室位置、上课时间与主讲人一目了然。</div>
+                </button>
+                <button class="feature-item" data-target-screen="home-schedule">
+                  <div class="feature-item-title"><span>教学周课表视图</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">按教学周与日历快速切换，已结束、进行中、未开始状态清晰分色。</div>
+                </button>
+                <button class="feature-item" data-target-screen="home-todo">
+                  <div class="feature-item-title"><span>待办与待批阅聚合</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">兼顾师生双视角，作业截止时间与班级提交进度条实时同步。</div>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -1790,29 +1819,31 @@
 
           <div class="phone-spacer"></div>
 
-          <div class="mobile-phone-slot">
-            <div class="iphone-frame">
-              <div class="iphone-screen">
-                <div class="dynamic-island"></div>
-                <div class="sub-screen is-current"><img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情" /></div>
+<div class="mobile-stage">
+            <div class="mobile-phone-slot">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="dynamic-island"></div>
+                  <div class="sub-screen is-current"><img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情" /></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="bento-card right-card">
-            <div class="feature-list">
-              <button class="feature-item selected" data-target-screen="course-detail">
-                <div class="feature-item-title"><span>结构化课程与章节</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">按章节归集课节、开课记录与教学资源，输入关键词即可秒级检索。</div>
-              </button>
-              <button class="feature-item" data-target-screen="course-review">
-                <div class="feature-item-title"><span>讲演回顾与听众问答</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">同步回放课堂大屏与时间轴，集中沉淀听众提问、回复与课堂评分。</div>
-              </button>
-              <button class="feature-item" data-target-screen="course-report">
-                <div class="feature-item-title"><span>可视化讲演学习报告</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">自动汇总互动参与度、答题正确率、笔记数与表现得分，支持一键分享。</div>
-              </button>
+            <div class="bento-card right-card">
+              <div class="feature-list">
+                <button class="feature-item selected" data-target-screen="course-detail">
+                  <div class="feature-item-title"><span>结构化课程与章节</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">按章节归集课节、开课记录与教学资源，输入关键词即可秒级检索。</div>
+                </button>
+                <button class="feature-item" data-target-screen="course-review">
+                  <div class="feature-item-title"><span>讲演回顾与听众问答</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">同步回放课堂大屏与时间轴，集中沉淀听众提问、回复与课堂评分。</div>
+                </button>
+                <button class="feature-item" data-target-screen="course-report">
+                  <div class="feature-item-title"><span>可视化讲演学习报告</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">自动汇总互动参与度、答题正确率、笔记数与表现得分，支持一键分享。</div>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -1833,29 +1864,31 @@
 
           <div class="phone-spacer"></div>
 
-          <div class="mobile-phone-slot">
-            <div class="iphone-frame">
-              <div class="iphone-screen">
-                <div class="dynamic-island"></div>
-                <div class="sub-screen is-current"><img src="设计稿/03-任务/3.1.1_任务_我发布的.png" alt="任务列表" /></div>
+<div class="mobile-stage">
+            <div class="mobile-phone-slot">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="dynamic-island"></div>
+                  <div class="sub-screen is-current"><img src="设计稿/03-任务/3.1.1_任务_我发布的.png" alt="任务列表" /></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="bento-card right-card">
-            <div class="feature-list">
-              <button class="feature-item selected" data-target-screen="task-list">
-                <div class="feature-item-title"><span>任务进度全局掌控</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">我发布的、我收到的与内容模板库清晰切换，实时追踪班级提交率。</div>
-              </button>
-              <button class="feature-item" data-target-screen="task-detail">
-                <div class="feature-item-title"><span>分状态高效批阅</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">未批阅、已批阅、未提交自动分组，支持按姓名或学号快速定位成员。</div>
-              </button>
-              <button class="feature-item" data-target-screen="task-annotate">
-                <div class="feature-item-title"><span>沉浸式图片圈画批注</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">多色画笔、橡皮与撤销一步到位，批注完成后直接存至附件反馈学生。</div>
-              </button>
+            <div class="bento-card right-card">
+              <div class="feature-list">
+                <button class="feature-item selected" data-target-screen="task-list">
+                  <div class="feature-item-title"><span>任务进度全局掌控</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">我发布的、我收到的与内容模板库清晰切换，实时追踪班级提交率。</div>
+                </button>
+                <button class="feature-item" data-target-screen="task-detail">
+                  <div class="feature-item-title"><span>分状态高效批阅</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">未批阅、已批阅、未提交自动分组，支持按姓名或学号快速定位成员。</div>
+                </button>
+                <button class="feature-item" data-target-screen="task-annotate">
+                  <div class="feature-item-title"><span>沉浸式图片圈画批注</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">多色画笔、橡皮与撤销一步到位，批注完成后直接存至附件反馈学生。</div>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -1876,29 +1909,31 @@
 
           <div class="phone-spacer"></div>
 
-          <div class="mobile-phone-slot">
-            <div class="iphone-frame">
-              <div class="iphone-screen">
-                <div class="dynamic-island"></div>
-                <div class="sub-screen is-current"><img src="设计稿/05-我的/5.1_我的.png" alt="个人中心" /></div>
+<div class="mobile-stage">
+            <div class="mobile-phone-slot">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="dynamic-island"></div>
+                  <div class="sub-screen is-current"><img src="设计稿/05-我的/5.1_我的.png" alt="个人中心" /></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="bento-card right-card">
-            <div class="feature-list">
-              <button class="feature-item selected" data-target-screen="profile-main">
-                <div class="feature-item-title"><span>简洁清晰的个人中心</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">基本设置、安全设置、消息中心与意见反馈集中管理，随时掌控账号状态。</div>
-              </button>
-              <button class="feature-item" data-target-screen="profile-class">
-                <div class="feature-item-title"><span>扫码或邀请码入班</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">一键查看已加入的教学班与授课教师，跨班选课与日常协作轻松同步。</div>
-              </button>
-              <button class="feature-item" data-target-screen="profile-face">
-                <div class="feature-item-title"><span>人脸识别签到</span><span class="active-dot"></span></div>
-                <div class="feature-item-desc">教室终端自动比对人脸照片完成无感考勤，签到状态与抓拍记录一目了然。</div>
-              </button>
+            <div class="bento-card right-card">
+              <div class="feature-list">
+                <button class="feature-item selected" data-target-screen="profile-main">
+                  <div class="feature-item-title"><span>简洁清晰的个人中心</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">基本设置、安全设置、消息中心与意见反馈集中管理，随时掌控账号状态。</div>
+                </button>
+                <button class="feature-item" data-target-screen="profile-class">
+                  <div class="feature-item-title"><span>扫码或邀请码入班</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">一键查看已加入的教学班与授课教师，跨班选课与日常协作轻松同步。</div>
+                </button>
+                <button class="feature-item" data-target-screen="profile-face">
+                  <div class="feature-item-title"><span>人脸识别签到</span><span class="active-dot"></span></div>
+                  <div class="feature-item-desc">教室终端自动比对人脸照片完成无感考勤，签到状态与抓拍记录一目了然。</div>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -2130,18 +2165,32 @@
       }
 
       /*
-       * 移动端章节区间: 章节进入视口到离开视口的滚动区间，用滚动进度驱动 3 个 tab
-       * （与桌面端 sticky 停留区的效果对齐，但不需要额外的跑道高度）
+       * 移动端章节吸顶舞台的滚动区间：
+       * start  = 舞台自然位置顶到吸顶线的那一刻
+       * travel = 舞台还能继续吸顶的距离（轨道高度 - 舞台偏移 - 舞台高度），
+       *          这段距离内页面内容固定不动，只切换 tab；走完后继续正常滚动
        */
+      const MOBILE_STAGE_TOP = 70;
       let mobileChapterWindows = [];
 
       function measureMobileChapters() {
         const vh = window.innerHeight || 800;
-        mobileChapterWindows = chapters.map((row) => {
-          const rowTop = row.getBoundingClientRect().top + window.scrollY;
+        mobileChapterWindows = chapterTracks.map((track) => {
+          const stage = track.querySelector('.mobile-stage');
+          if (!stage) return null;
+
+          const travel = track.offsetHeight - stage.offsetTop - stage.offsetHeight;
+          if (travel < 40) {
+            // 矮视口下降级为普通流：按章节进出视口的进度切换
+            return {
+              start: track.offsetTop - vh * 0.7,
+              travel: Math.max(1, track.offsetHeight + vh * 0.35),
+            };
+          }
+
           return {
-            start: rowTop - vh * 0.7,
-            span: Math.max(1, row.offsetHeight + vh * 0.35),
+            start: track.offsetTop + stage.offsetTop - MOBILE_STAGE_TOP,
+            travel: Math.max(1, travel),
           };
         });
       }
@@ -2302,7 +2351,7 @@
             const win = mobileChapterWindows[i];
             if (!items.length || !win) continue;
 
-            const rawP = clamp((smoothScrollY - win.start) / win.span, 0, 1);
+            const rawP = clamp((smoothScrollY - win.start) / win.travel, 0, 1);
             const targetTab = Math.min(items.length - 1, Math.floor(rawP * items.length));
             if (programmaticTargetY === null) {
               activateChapterTab(i, targetTab);
@@ -2386,7 +2435,7 @@
               if (changed) {
                 const win = mobileChapterWindows[chapterIdx];
                 if (win) {
-                  smoothScrollToY(win.start + win.span * ((tabIdx + 0.5) / items.length));
+                  smoothScrollToY(win.start + win.travel * ((tabIdx + 0.5) / items.length));
                 }
               }
             }
