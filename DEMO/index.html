@@ -1146,11 +1146,9 @@
   .case-scroll--pair{display:flex;align-items:flex-start;gap:18px;padding:18px 22px 22px;background:#151517;}
   .case-scroll--pair__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px;}
   .case-scroll--pair img{display:block;width:100%;height:auto;background:#151517;margin:0;}
-  /* 品牌&平面设计合集：A/B 两组四宫格 */
-  .case-grid-wrap{padding:18px 22px 0;background:#151517;}
-  .case-grid-label{font-family:"Montserrat","Noto Sans SC",sans-serif;font-size:11px;
-    letter-spacing:2px;color:#9a9a9a;margin-bottom:8px;}
-  .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;}
+  /* 品牌&平面设计合集：A/B 两组四宫格，四周与格子间均无留白 */
+  .case-grid-wrap{background:#151517;}
+  .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;}
   .case-grid-cell{position:relative;aspect-ratio:3/2;overflow:hidden;background:#1e1e20;}
   .case-grid-cell img{position:absolute;inset:0;display:block;width:100%;height:100%;
     object-fit:cover;margin:0;border:0;vertical-align:top;}
@@ -1162,8 +1160,6 @@
     .case-tip{display:none;}
     .case-scroll--pair{gap:12px;padding:12px 16px 16px;}
     .case-scroll--pair__col{gap:12px;}
-    .case-grid-wrap{padding:12px 16px 0;}
-    .case-grid{gap:3px;}
   }
   @media (prefers-reduced-motion: reduce){
     .case-dialog{animation:none;}
@@ -1844,7 +1840,6 @@ AI工具辅助验证。</h2>
     </div>
     <div class="case-scroll" tabindex="0" aria-label="品牌&amp;平面设计合集 作品长图，含 A/B 两组四宫格，可滚动查看">
       <div class="case-grid-wrap">
-        <div class="case-grid-label">A</div>
         <div class="case-grid">
         <div class="case-grid-cell"><img src="assets/works/品牌&amp;平面设计合集/pages/A0.jpg" alt="品牌&amp;平面设计合集 A组 0/4" loading="lazy" decoding="async"></div>
         <div class="case-grid-cell"><img src="assets/works/品牌&amp;平面设计合集/pages/A1.jpg" alt="品牌&amp;平面设计合集 A组 1/4" loading="lazy" decoding="async"></div>
@@ -1853,7 +1848,6 @@ AI工具辅助验证。</h2>
         </div>
       </div>
       <div class="case-grid-wrap">
-        <div class="case-grid-label">B</div>
         <div class="case-grid">
         <div class="case-grid-cell"><img src="assets/works/品牌&amp;平面设计合集/pages/B1.jpg" alt="品牌&amp;平面设计合集 B组 1/4" loading="lazy" decoding="async"></div>
         <div class="case-grid-cell"><img src="assets/works/品牌&amp;平面设计合集/pages/B2.jpg" alt="品牌&amp;平面设计合集 B组 2/4" loading="lazy" decoding="async"></div>
