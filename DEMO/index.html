@@ -836,9 +836,12 @@
     .hero-hint{display:none;}
     /* Figma 284:1263：状态行保留「简历下载」图标 + 文字（save_alt 12px） */
     .hero-side .row a{display:inline-flex;}
-    /* Figma 284:1246 / 284:1261：统计块 y391、联系块 y510，用间距拉开；side 占满 342 宽 */
-    .hero-stats{margin-top:74px;gap:73px;}
-    .hero-side{width:100%;}
+    /* 统计块维持副标题下方 74px；联系块移到首屏右下角并右对齐（用户 2026-12-10 要求）
+       做法：hero-inner 撑满首屏可用高度，hero-stats 占满剩余空间，side 用 margin-top:auto 沉到底部 */
+    .hero-inner{display:flex;flex-direction:column;min-height:calc(100svh - 156px);}
+    .hero-stats{flex:1;margin-top:74px;gap:0;align-items:stretch;}
+    .hero-side{margin-top:auto;width:auto;text-align:right;}
+    .hero-side .row{justify-content:flex-end;}
     /* 设计稿统计标签带量词前缀，仅小屏补，DOM 文案保持桌面原样 */
     .stat:nth-child(1) .label::before{content:"年";}
     .stat:nth-child(2) .label::before{content:"个";}
