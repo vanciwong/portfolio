@@ -409,7 +409,7 @@
 
     .hero-copy {
       text-align: center;
-      max-width: 680px;
+      max-width: 780px;
       padding: 0 24px;
       margin: 0 auto 52px;
       animation: heroFadeUp 0.85s var(--ease-out) both;
@@ -447,6 +447,21 @@
       width: calc(var(--phone-w) * 1.15);
       height: calc(var(--phone-h) * 1.12);
       pointer-events: none;
+    }
+
+    /* 移动端首屏主视觉手机：仅窄屏显示，桌面由 master sticky iPhone 承担 */
+    .hero-mobile-phone {
+      display: none;
+    }
+
+    .hero-mobile-shot {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     #desktopPhone {
@@ -1165,13 +1180,39 @@
     .qr-grid span.empty { background: transparent; }
 
     /* ================= Responsive ================= */
+    /* 锚点跳转时避开顶部悬浮胶囊导航 */
+    #hero,
+    .chapter-track,
+    #chapter-classroom {
+      scroll-margin-top: 84px;
+    }
+
     @media (max-width: 1080px) {
       .master-phone-rail {
         display: none;
       }
 
       .hero-section {
-        padding: 110px 0 48px;
+        padding: 104px 0 36px;
+      }
+
+      .hero-copy {
+        margin-bottom: 26px;
+        padding: 0 20px;
+      }
+
+      /* 移动端标题降级，避免出现三行断字 */
+      .hero-copy h1 {
+        font-size: clamp(27px, 7.2vw, 46px);
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+      }
+
+      .hero-copy p {
+        font-size: 14.5px;
+        line-height: 1.6;
+        max-width: 340px;
       }
 
       .side-phone.pos-far {
@@ -1182,19 +1223,90 @@
         display: none;
       }
 
+      /* 移动端 3 机扇形：中间为大图主视觉，两侧手机从边缘露出 */
+      .hero-phones-row {
+        position: relative;
+        align-items: flex-start;
+        gap: 0;
+        padding: 4px 0 14px;
+        overflow: hidden;
+      }
+
+      .hero-mobile-phone {
+        --hero-phone-w: min(340px, 62vw);
+        display: block;
+        position: relative;
+        z-index: 3;
+        flex: 0 0 auto;
+        width: var(--hero-phone-w);
+      }
+
+      /* 用宽度推算高度与圆角：百分比圆角会按宽高分别计算，导致机身被拉成椭圆而变形 */
+      .hero-mobile-phone .iphone-frame {
+        --phone-w: var(--hero-phone-w);
+        --phone-h: calc(var(--hero-phone-w) * 668 / 324);
+        width: var(--phone-w);
+        height: var(--phone-h);
+        padding: calc(var(--hero-phone-w) * 0.034);
+        border-radius: calc(var(--hero-phone-w) * 0.16);
+      }
+
+      .hero-mobile-phone .iphone-screen {
+        border-radius: calc(var(--hero-phone-w) * 0.13);
+      }
+
+      .hero-mobile-phone .dynamic-island {
+        width: 26%;
+        height: 3.6%;
+        top: 1.6%;
+      }
+
+      .side-phone.pos-mid {
+        --side-phone-w: min(200px, 44vw);
+        position: absolute;
+        top: 9%;
+        z-index: 1;
+        width: var(--side-phone-w);
+        height: calc(var(--side-phone-w) * 566 / 274);
+        margin-top: 0;
+        padding: calc(var(--side-phone-w) * 0.03);
+        border-radius: calc(var(--side-phone-w) * 0.168);
+      }
+
+      .side-phone.pos-mid .side-phone-screen {
+        border-radius: calc(var(--side-phone-w) * 0.135);
+      }
+
+      .side-phone.pos-mid .dynamic-island {
+        width: 26%;
+        height: 3.4%;
+        top: 1.5%;
+      }
+
+      /* 两侧手机始终紧贴中间主视觉两侧，随宽度自适应，避免平板上“飞出去” */
+      .side-phone.pos-mid.pos-left {
+        left: auto;
+        right: calc(50% + clamp(110px, 31vw, 170px) - 28px);
+      }
+
+      .side-phone.pos-mid.pos-right {
+        right: auto;
+        left: calc(50% + clamp(110px, 31vw, 170px) - 28px);
+      }
+
       .chapters-shell {
-        padding: 0 20px 16px;
+        padding: 0 16px 16px;
       }
 
       .chapter-track {
         height: auto;
-        margin-bottom: 32px;
+        margin-bottom: 28px;
       }
 
       .chapter-row {
         position: static;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 14px;
         margin-bottom: 0;
       }
 
@@ -1205,7 +1317,45 @@
       .bento-card {
         height: auto;
         min-height: auto;
-        padding: 28px 24px;
+        padding: 22px 20px;
+      }
+
+      /* 移动端右侧功能项改为扁平分隔行，避免“只有第一项是白卡片”的错乱观感 */
+      .right-card {
+        justify-content: flex-start;
+        padding: 6px 20px 12px;
+      }
+
+      .feature-list {
+        gap: 0;
+      }
+
+      .feature-item {
+        padding: 15px 2px;
+        border: none;
+        border-radius: 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .feature-item:first-child {
+        border-top: none;
+      }
+
+      .feature-item:hover,
+      .feature-item.selected {
+        background: transparent;
+        box-shadow: none;
+        border-color: transparent;
+      }
+
+      .feature-item-title {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .feature-item-desc {
+        font-size: 13px;
+        line-height: 1.55;
       }
 
       .feature-item::after {
@@ -1213,22 +1363,46 @@
       }
 
       .left-card-body {
-        padding-top: 28px;
+        padding-top: 18px;
+      }
+
+      .left-card-body h2 {
+        white-space: normal;
+        margin-bottom: 14px;
       }
 
       .mobile-phone-slot {
         display: flex;
         justify-content: center;
-        padding: 8px 0;
+        padding: 2px 0 6px;
       }
 
       .mobile-phone-slot .iphone-frame {
-        --phone-w: 286px;
-        --phone-h: 594px;
+        --phone-w: min(286px, calc(100vw - 84px));
+        --phone-h: calc(var(--phone-w) * 2.0617);
+        border-radius: 44px;
+        padding: 10px;
+      }
+
+      .mobile-phone-slot .iphone-screen {
+        border-radius: 35px;
+      }
+
+      /* 手机内长图底部渐隐，提示可在手机内继续滑动 */
+      .mobile-phone-slot .iphone-screen::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 52px;
+        z-index: 5;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
       }
 
       .page-shell-bottom {
-        padding: 16px 20px 48px;
+        padding: 12px 16px 44px;
       }
 
       .landscape-track {
@@ -1237,7 +1411,32 @@
 
       .landscape-section {
         position: static;
-        padding: 32px 20px;
+        padding: 22px 16px;
+      }
+
+      .landscape-header {
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      /* 标签单行横向滑动，避免 5 个胶囊换行成参差的三行 */
+      .landscape-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      }
+
+      .landscape-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .landscape-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
       }
 
       .landscape-tab::after {
@@ -1245,12 +1444,14 @@
       }
 
       .iphone-landscape-frame {
-        border-radius: 26px;
-        padding: 7px;
+        width: 100%;
+        max-width: none;
+        border-radius: 22px;
+        padding: 6px;
       }
 
       .iphone-landscape-screen {
-        border-radius: 20px;
+        border-radius: 16px;
       }
 
       .landscape-island {
@@ -1258,25 +1459,61 @@
         height: 46px;
         left: 6px;
       }
+
+      .footer-bento {
+        padding: 26px 22px;
+      }
     }
 
     @media (max-width: 640px) {
-      .side-phone.pos-mid {
-        width: 158px;
-        height: 328px;
-        margin-top: 16px;
-        border-radius: 28px;
-        padding: 6px;
+      .hero-section {
+        padding: 88px 0 22px;
       }
 
-      .side-phone.pos-mid .side-phone-screen {
-        border-radius: 22px;
+      .hero-copy h1 {
+        font-size: clamp(26px, 7.5vw, 34px);
       }
 
-      .side-phone.pos-mid .dynamic-island {
-        width: 44px;
-        height: 12px;
-        top: 6px;
+      .hero-copy p {
+        font-size: 14px;
+        max-width: 310px;
+      }
+
+      .chapters-shell {
+        padding: 0 14px 12px;
+      }
+
+      .bento-card {
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+
+      .right-card {
+        padding: 4px 18px 10px;
+      }
+
+      .mobile-phone-slot .iphone-frame {
+        --phone-w: min(280px, calc(100vw - 88px));
+      }
+
+      .landscape-section {
+        border-radius: 20px;
+      }
+
+      .footer-bento {
+        padding: 24px 20px;
+      }
+    }
+
+    /* 极窄屏：让悬浮导航右移，避免与左上角返回按钮重叠 */
+    @media (max-width: 430px) {
+      .floating-nav-wrap {
+        padding: 0 16px 0 72px;
+        justify-content: flex-end;
+      }
+
+      .floating-nav {
+        max-width: 300px;
       }
     }
 
@@ -1424,7 +1661,7 @@
           </div>
         </div>
 
-        <div class="side-phone pos-mid" data-parallax-y="-110" data-parallax-x="-24">
+        <div class="side-phone pos-mid pos-left" data-parallax-y="-110" data-parallax-x="-24">
           <div class="side-phone-screen">
             <div class="dynamic-island"></div>
             <img src="设计稿/01-首页/1.2.1_我的课表.png" alt="我的课表预览" />
@@ -1434,7 +1671,17 @@
         <!-- Exact slot occupied by #masterPhoneRail at scrollY = 0 -->
         <div class="hero-center-spacer"></div>
 
-        <div class="side-phone pos-mid" data-parallax-y="-110" data-parallax-x="24">
+        <!-- 窄屏首屏主视觉：中间大图手机（桌面端由 master sticky iPhone 承担） -->
+        <div class="hero-mobile-phone">
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="dynamic-island"></div>
+              <img class="hero-mobile-shot" src="设计稿/01-首页/1.1.1_首页.png" alt="智学小程序首页" />
+            </div>
+          </div>
+        </div>
+
+        <div class="side-phone pos-mid pos-right" data-parallax-y="-110" data-parallax-x="24">
           <div class="side-phone-screen">
             <div class="dynamic-island"></div>
             <img src="设计稿/02-课程/2.1.2.1_课程_我创建的_课程详情.png" alt="课程详情预览" />
@@ -2061,7 +2308,11 @@
               const targetKey = item.dataset.targetScreen;
               if (mobileImg && stageEl) {
                 const sourceImg = stageEl.querySelector(`.sub-screen[data-screen="${targetKey}"] img`);
-                if (sourceImg) mobileImg.src = sourceImg.getAttribute('src');
+                if (sourceImg) {
+                  mobileImg.src = sourceImg.getAttribute('src');
+                  const mobileScreen = mobileImg.closest('.sub-screen');
+                  if (mobileScreen) mobileScreen.scrollTop = 0;
+                }
               }
             }
           });
