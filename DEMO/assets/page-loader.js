@@ -6,6 +6,27 @@
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if(document.getElementById('pageLoader')) return;
 
+  /* 只在「本标签页首次进入站点」或「刷新」时播放；站内导航切换页面 / 前进后退 / 浏览器切回标签页 都不播。
+     sessionStorage 按标签页隔离，正好表达「这个标签第一次打开站点」；navigation.type 区分刷新。 */
+  var navType='navigate';
+  try{
+    var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if(nav && nav.type) navType=nav.type;
+  }catch(e){}
+  var SEEN='wb_page_loader_seen';
+  var seen=false;
+  try{ seen=sessionStorage.getItem(SEEN)==='1'; }catch(e){}
+  if(navType==='back_forward') return;
+  if(navType==='reload'){
+    /* 刷新：总是播放 */
+  }else if(!seen){
+    /* 本标签页首次进入：播放并打标记 */
+    try{ sessionStorage.setItem(SEEN,'1'); }catch(e){}
+  }else{
+    /* 站内导航切换（同源整页跳转）：不播放 */
+    return;
+  }
+
   var css=''
     +'#pageLoader{position:fixed;inset:0;z-index:10000;background:#111113;display:flex;flex-direction:column;'
     +'justify-content:center;padding:0 clamp(24px,8vw,160px);'
