@@ -1131,7 +1131,22 @@ window.addEventListener('scroll',function(){
     e.preventDefault();var t=doc.querySelector('#'+CSS.escape(a.getAttribute('href').slice(1)));
     if(t){scrollToHead(t);markActive(a)}
   })});
-  function markActive(a){links.forEach(function(x){x.classList.toggle('active',x===a)})}
+  var activeLink=null;
+  function markActive(a){
+    if(!a||a===activeLink)return;
+    activeLink=a;
+    links.forEach(function(x){x.classList.toggle('active',x===a)});
+    /* 移动端目录是横向滚动条：把当前章节自动带到可视区中间 */
+    if(getComputedStyle(toc).display==='flex'&&toc.scrollWidth>toc.clientWidth+2){
+      var tr=toc.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.left<tr.left+8||ar.right>tr.right-8){
+        var left=toc.scrollLeft+(ar.left-tr.left)-(toc.clientWidth-ar.width)/2;
+        left=Math.max(0,left);
+        if(toc.scrollTo)toc.scrollTo({left:left,behavior:'smooth'});
+        else toc.scrollLeft=left;
+      }
+    }
+  }
   function scrollToHead(t){
     var prev=doc.style.scrollBehavior;doc.style.scrollBehavior='auto';
     doc.scrollTop += t.getBoundingClientRect().top - doc.getBoundingClientRect().top - 12;
