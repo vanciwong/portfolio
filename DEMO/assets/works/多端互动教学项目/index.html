@@ -2327,7 +2327,12 @@
       }
 
       .menu-central {
-        width: min(310px, calc(100vw - 24px));
+        top: 10px;
+        width: min(280px, calc(100vw - 24px));
+      }
+
+      .menu-head {
+        height: 48px;
       }
 
       .section {
@@ -2982,7 +2987,29 @@
         left: auto;
         right: 12px;
         transform: none;
-        width: calc(100vw - 76px);
+        top: 12px;
+        width: min(236px, calc(100vw - 88px));
+        border-radius: 24px;
+      }
+
+      /* 展开时保持同一宽度，下拉从胶囊下方自然展开 */
+      .menu-central.open {
+        width: min(236px, calc(100vw - 88px));
+        border-radius: 24px;
+      }
+
+      .menu-head {
+        height: 44px;
+        padding: 0 14px;
+      }
+
+      .menu-btn-left {
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .menu-status {
+        font-size: 12px;
       }
     }
 
