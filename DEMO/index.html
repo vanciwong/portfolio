@@ -188,17 +188,17 @@
      注意不能用 1920 设计画布中心：--k 在 vw>1920 钳为 1，画布中心恒为 960，
      而按钮在 vw/2，宽屏上文字会明显偏左。 */
   /* ===== 首屏两套排版之间的滚动形变（Figma 24-2 → 174-512） =====
-     24-2 初始态：DESIGNER 300/240（自上而下 alpha .5→0 的白色渐变填充）、PORTFOLIO 300/240（同渐变 4px 外描边）、
+     24-2 初始态：DESIGNER 300/240（自上而下 alpha .5→0 的白色渐变填充）、PORTFOLIO 300/240（同款渐变填充，无描边）、
      副标题 16/100% 字距、提示按钮 162×50 @879,968。
-     滚动 0→0.18 屏插值到 174-512 的落位。全程只写 transform / opacity / 描边宽，不写 top/left/width。
+     滚动 0→0.18 屏插值到 174-512 的落位。全程只写 transform / opacity，不写 top/left/width。
      两层同字形叠加只交叉透明度，因此缩放/位移过程中两层永远重合，不会出现重影错位。
-     PORTFOLIO 两态口径：初始（24-2）竖向渐变外描边 → 终态（174-512）实心白字，
+     PORTFOLIO 两态口径：初始（24-2）竖向渐变填充 → 终态（174-512）实心白字，
      两层同字形交叉透明度，中间连续过渡。 */
   .hero-word{display:inline-block;transform-origin:0 0;will-change:transform;}
   .hero-pre{display:inline-block;transform-origin:0 0;will-change:transform,opacity;opacity:0;}
   .hero-designer,.hero-portfolio{display:inline-block;position:relative;}
   .hero-designer .dg-fade,.hero-designer .dg-solid,
-  .hero-portfolio .pf-outline,.hero-portfolio .pf-cover,.hero-portfolio .pf-solid{display:inline-block;white-space:nowrap;}
+  .hero-portfolio .pf-outline,.hero-portfolio .pf-solid{display:inline-block;white-space:nowrap;}
   /* 初始层：24-2 的竖向透明渐变（顶部 50% → 底部 0） */
   .hero-designer .dg-fade{
     position:absolute;left:0;top:0;color:transparent;
@@ -207,31 +207,16 @@
     opacity:1;
   }
   .hero-designer .dg-solid{opacity:0;}
-  /* PORTFOLIO 三层堆叠：描边层 → 底色遮罩 → 实心白（只交叉透明度，不改字形）。
-     为什么三层：`-webkit-text-stroke` 是「居中描边」且按每条子轮廓分别描边，Montserrat 的 P/R
-     字碗与竖干是交叠子轮廓，直接描边会在交叠处露出内部接缝（斜线断口）。改成「2× 宽度居中描边 +
-     上层用底色填满整个字形」后，内半边描边与所有内部接缝都被同字形遮住，外露宽度 = 描边宽的一半 = 4u，
-     效果等价 Figma 的 OUTSIDE 描边。遮罩层是纯色 #28282A（与舞台底色一致），会盖掉字内极淡的背景条纹
-     （实测条纹幅度仅 3/255，约 1.2%，肉眼看不出），这是本方案的代价。
-     24-2 的描边是 4px（300 字号）；词级 scale 会拉粗/变细，故描边宽用 --pfs 统一控制，由 JS 按当前
-     scale 反向补偿（描边层可见期间外露线宽恒为 4u）；未跑 JS 时取 0.0625em ＝ 128 基准的 8u（外露 4u）。
-     渐变仍用 mask 复刻（CSS 不支持渐变描边），只作用在描边层。 */
-  .hero-portfolio{--pfs:0.0625em;}
+  /* PORTFOLIO 两层堆叠：24-2 渐变填充 → 174-512 实心白（只交叉透明度，不改字形）。
+     2026-12-10 按用户要求删掉文字描边：初始层改为与 DESIGNER 同款竖向透明渐变填充，
+     不再使用 -webkit-text-stroke / mask，也移除了原来的底色遮罩层。 */
   .hero-portfolio .pf-outline{
     position:absolute;left:0;top:0;z-index:0;color:transparent;
-    -webkit-text-stroke-width:var(--pfs);
-    -webkit-text-stroke-color:rgba(255,255,255,.5);
-    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,0));
-    mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,0));
-    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));
+    -webkit-background-clip:text;background-clip:text;
     opacity:1;
   }
-  /* 遮罩层：与字形完全重合的底色填充，盖住居中描边的内半边及子轮廓交叠处的接缝 */
-  .hero-portfolio .pf-cover{
-    position:absolute;left:0;top:0;z-index:1;
-    color:#28282A;
-  }
-  /* 终态层：174-512 的实心白字，不带描边（描边视觉宽度为 0） */
+  /* 终态层：174-512 的实心白字，不带描边 */
   .hero-portfolio .pf-solid{
     position:relative;z-index:2;
     color:#fff;opacity:0;
@@ -1163,7 +1148,7 @@
         <div class="eyebrow hero-eyebrow hero-late">交互设计师｜用户体验｜Agent 体验设计｜VibeCoding｜AI 工作流搭建｜人机交互｜可用性验证｜克制化极简设计｜B2B/B2C经验</div>
 
         <h1 class="hero-title" id="heroTitle">
-          <span class="hero-pre" id="heroPre">UX<span class="sp">&nbsp;</span><span class="amp">&amp;</span><span class="sp">&nbsp;</span>AX</span> <span class="hero-word hero-designer" id="heroDesigner"><span class="dg-fade" aria-hidden="true">DESIGNER</span><span class="dg-solid">DESIGNER</span></span><span class="line2"><span class="hero-word hero-portfolio" id="heroPortfolio"><span class="pf-outline" aria-hidden="true">PORTFOLIO</span><span class="pf-cover" aria-hidden="true">PORTFOLIO</span><span class="pf-solid">PORTFOLIO</span></span><span class="red-square" aria-hidden="true">.</span></span>
+          <span class="hero-pre" id="heroPre">UX<span class="sp">&nbsp;</span><span class="amp">&amp;</span><span class="sp">&nbsp;</span>AX</span> <span class="hero-word hero-designer" id="heroDesigner"><span class="dg-fade" aria-hidden="true">DESIGNER</span><span class="dg-solid">DESIGNER</span></span><span class="line2"><span class="hero-word hero-portfolio" id="heroPortfolio"><span class="pf-outline" aria-hidden="true">PORTFOLIO</span><span class="pf-solid">PORTFOLIO</span></span><span class="red-square" aria-hidden="true">.</span></span>
         </h1>
 
         <div class="hero-sub">用户体验设计师 / AGENT体验设计师 / <span class="sub-name">王家彬</span></div>
@@ -2147,9 +2132,6 @@
 
   /* 首屏缩放值：直接由滚动位置算出，不做 lerp 跟随，因此不会与原生滚动产生滞后 */
   let heroScale=1;
-  /* PORTFOLIO 描边宽补偿缓存，避免每帧重复写同一个 CSS 变量 */
-  let pfsCur=0;
-
   function renderHeroMorph(mp){
     /* ---- 两套排版之间的形变：单一进度 me（0→1，0→0.18 屏，首尾速度 0）。
        原来 0→0.10 屏的标题 1.38→1 缩放已并入这里、不再叠加：24-2 初始就是 300px（2.34375× 终态），
@@ -2170,21 +2152,13 @@
     writeStyle(heroPre,'transform',`translate3d(${(preTx*(1-me)).toFixed(2)}px, 0, 0)`);
     writeStyle(heroPre,'opacity',preE.toFixed(3));
 
-    /* 24-2 的「竖向渐变填充 / 渐变外描边」与 174-512 的「实心白」是同字形的两层，只交叉透明度：
-       任何进度下两层几何完全一致，不会出现重影或描边错位。
-       DESIGNER：渐变填充 → 实心白；PORTFOLIO：渐变描边 → 实心白（终态无描边）。
-       描边层在 opacity 归零前始终维持补偿后的线宽，不会出现「描边变粗再突然消失」。 */
+    /* 24-2 的竖向渐变填充与 174-512 的实心白是同字形的两层，只交叉透明度：
+       任何进度下两层几何完全一致，不会出现重影错位。
+       DESIGNER / PORTFOLIO 均为：渐变填充 → 实心白，PORTFOLIO 已无描边。 */
     writeStyle(dgFade,'opacity',(1-me).toFixed(3));
     writeStyle(dgSolid,'opacity',me.toFixed(3));
     writeStyle(pfOutline,'opacity',(1-me).toFixed(3));
     writeStyle(pfSolid,'opacity',me.toFixed(3));
-    /* 描边宽反向补偿：词级 scale=ms 会把描边一起放大，这里令局部描边宽 = 8u / ms（居中描边，
-       外露一半 = 4u），各进度视觉外露线宽恒为 4u（1440 下恒为 3px）。只写 CSS 变量，不触发布局。 */
-    const pfs=8*morphK/ms;
-    if(Math.abs(pfs-pfsCur)>0.002){
-      heroPortfolio.style.setProperty('--pfs',pfs.toFixed(3)+'px');
-      pfsCur=pfs;
-    }
 
     /* 副标题逐字形变：16→24 字号与 100%→30% 字距无法用一次 uniform scale 同时满足，
        26 个字块各自 translate + scale（只写 transform） */
@@ -2346,8 +2320,6 @@
       el.style.transform='';
       el.style.opacity='';
     });
-    /* 描边宽回到 CSS 默认（0.0625em，居中描边外露 4u），避免 reduce/移动端残留 JS 补偿值 */
-    if(heroPortfolio){ heroPortfolio.style.removeProperty('--pfs'); pfsCur=0; }
     heroRings.forEach(el=>{styleCache.delete(el);});
     resetRings();
     reveals.forEach(el=>{styleCache.delete(el);el.style.transform='';el.style.opacity='';});
