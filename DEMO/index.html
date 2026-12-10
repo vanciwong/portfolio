@@ -547,10 +547,10 @@
   .concept-left{width:calc(440 * var(--u));flex:none;}
   .concept-left .eyebrow{color:#fff;letter-spacing:calc(3 * var(--u));}
   .concept-title{margin-top:calc(24 * var(--u));font-size:calc(72 * var(--u));font-weight:900;line-height:1.1;letter-spacing:calc(-4.44 * var(--u));color:var(--cream-2);white-space:pre-line;transform-origin:0 20%;will-change:transform;}
-  .concept-title .red{display:block;font-size:calc(56 * var(--u));font-weight:400;color:var(--red-bright);text-transform:uppercase;}
+  .concept-title .red{display:block;font-size:calc(42 * var(--u));font-weight:400;color:var(--red-bright);text-transform:uppercase;}
   .concept-body{margin-top:calc(26 * var(--u));font-size:calc(13 * var(--u));line-height:2;color:#939393;white-space:pre-line;}
   .concept-body .lead{color:#fff;}
-  .articles{width:calc(1008 * var(--u));margin-left:auto;}
+  .articles{width:calc(900 * var(--u));margin-left:auto;}
   .article{
     position:relative;display:grid;grid-template-columns:calc(70 * var(--u)) 1fr calc(36 * var(--u));
     gap:calc(25 * var(--u));align-items:start;
@@ -562,7 +562,8 @@
   .article .label{font-size:calc(9 * var(--u));line-height:1.5;letter-spacing:calc(1.62 * var(--u));color:#777;margin-bottom:calc(12 * var(--u));text-transform:uppercase;}
   .article h3{font-size:calc(25 * var(--u));line-height:1.5;font-weight:400;color:var(--cream-2);}
   .article p{font-size:calc(12 * var(--u));line-height:1.8;color:#999;margin-top:calc(13 * var(--u));max-width:calc(540 * var(--u));}
-  .article .circle{width:calc(36 * var(--u));height:calc(36 * var(--u));border:1px solid #555;border-radius:50%;display:grid;place-items:center;font-size:calc(16 * var(--u));color:var(--cream-2);}
+  .article .circle{width:calc(36 * var(--u));height:calc(36 * var(--u));border:1px solid #555;border-radius:50%;display:grid;place-items:center;font-size:calc(16 * var(--u));color:var(--cream-2);text-decoration:none;transition:border-color .25s,color .25s;}
+  a.article .circle:hover,a.article:hover .circle{border-color:var(--red-bright);color:var(--red-bright);}
   .article-inner{display:grid;grid-template-columns:calc(70 * var(--u)) 1fr;gap:calc(25 * var(--u));}
   .article-inner .body{margin-left:calc(95 * var(--u));}
 
@@ -1517,7 +1518,8 @@
   <div class="concept-left">
     <div class="eyebrow"><span class="dot"></span>ABOUT ME / 关于我</div>
     <h2 class="concept-title reveal" data-enter="1.08" data-no-fade="1">我是王家彬，
-<span class="red">体验设计师。</span></h2>
+<span class="red">一名专注于简化复杂系统
+与 AI 提效的体验设计师。</span></h2>
     <p class="concept-body"><span class="lead">14 年互联网行业经验，专注简化复杂系统与 AI 提效。</span>
 拥有 8 年交互与用户体验设计、6 年 UX 团队管理经验。精通 UCD 方法，具备全链路设计能力，擅长复杂模块设计、设计体系搭建与全周期落地；搭建 AI 融合工作流，结合 VibeCoding 落地可运行页面，主导 UX 团队能力建设，平衡质量与交付效率。</p>
   </div>
@@ -1530,7 +1532,7 @@
         <h3>高级 UXD 设计师 · 卓智网络</h3>
         <p>设计部负责人，主导 LinkWall 与智慧教学产品线全链路体验设计，统筹设计体系、品牌建设与团队管理</p>
       </div>
-      <div class="circle">↗</div>
+      <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
     </article>
     <article class="article reveal" data-enter="1.04" data-no-fade="1">
       <div class="no">02</div>
@@ -1539,7 +1541,7 @@
         <h3>中级交互设计师 · 宇信科技</h3>
         <p>加入兴业企业移动银行敏捷团队，负责移动端、企业网银等多端系统全链路交互设计</p>
       </div>
-      <div class="circle">↗</div>
+      <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
     </article>
     <article class="article reveal" data-enter="1.04" data-no-fade="1">
       <div class="no">03</div>
@@ -1548,7 +1550,7 @@
         <h3>中级 UXD 设计师 · 东南拍卖</h3>
         <p>主导移动端、PC 端、小程序全品类产品设计，覆盖从 0 到 1 搭建及改版迭代全流程</p>
       </div>
-      <div class="circle">↗</div>
+      <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
     </article>
     <article class="article reveal" data-enter="1.04" data-no-fade="1">
       <div class="no">04</div>
@@ -1557,7 +1559,7 @@
         <h3>董事长助理设计师 · 网龙网络</h3>
         <p>负责华渔教育品牌 VI 与官网设计，承接高管演讲 PPT 及企业对外宣传物料设计</p>
       </div>
-      <div class="circle">↗</div>
+      <a class="circle" href="about.html" aria-label="查看关于页">↗</a>
     </article>
   </div>
 </section>
