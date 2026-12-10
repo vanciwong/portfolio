@@ -51,6 +51,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 ### 首屏（index.html）
 
 - **作品模块当前版本（`#works`，2026-12-09）**：已由三卡改为 **3D 环形引力轮播**（`.orbit-stage`/`.orbit-ring`/`.orbit-card`，16 张卡可拖拽切换）；卡片链接带 `?from=home`，演示页据此把返回按钮跳回 `index.html#works`。轮播尺寸经多轮断点校准，封面仍复用 4:3 图。
+- **区块底部入口（移动端）**：`#works` 底部 `ALL PROJECTS 全部作品`、设计工作流 `#method` 底部 `COMPLETE PROCESS 完整流程`、以及「关于我」`#concept` 底部 `COMPLETE EXPERIENCE 完整经历`（2026-12-10 新增，指向 `about.html`）三处均为 `.works-link.mobile-tail` 同款：文字 + 红色 `›` + 下方细下划线，默认桌面隐藏、≤600px 显示（`.concept .works-link.concept-tail{display:inline-flex;margin-top:8px;align-self:flex-start;font-size:11px}`）。`concept` 是 flex 容器，移动端 column 布局下入口自然排在经历列表之后（实测位于列表下方 40px、仍在区块内）。
 - **旧三卡方案（历史，已被上方轮播替代）**：三张精选卡从 MOTION/PULSE/NOVA 换成 ① LinkWall OS（主卡，封面 `assets/cover-linkwall.jpg`）② 教学中心重构（`assets/cover-teaching.jpg`，编号 02）③ 多端互动教学项目（`assets/cover-multi.jpg`，编号 03）；三张封面均由作品页对应封面经 sips 转成 1920×1440 JPEG。标题/描述/标签与作品页三卡一致。**全部封面（含 12 处响应式断点规则）显示比例统一为 `aspect-ratio:4/3;height:auto`**，替换掉原来的 960×520、732×340 及固定 px 高度。旧图 `cover-motion/pulse/nova.jpg` 已无引用但文件保留。验证：Chrome 探测三张图渲染尺寸 723×542 / 349×261 / 349×261 均为 4:3。
 - **入场动效**：自动播放并锁定终态。`INTRO_MS=1600`，`easeInOutCubic` 缓动；`introDone` + 超时兜底保证 rAF 被节流时也能到位；滚动/回顶不改变 `mp`，终态不可回退。
 - **滚动行程**：`#heroPin{height:100vh}`，滚一屏即进入下一模块（原 183vh 已废除）。
