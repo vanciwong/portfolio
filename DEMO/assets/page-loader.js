@@ -59,7 +59,7 @@
 
   var html='<div id="pageLoader" aria-hidden="true">'
     +'<div class="pl-top"><div class="pl-num"><span class="pl-digits">0</span><i>%</i></div>'
-    +'<div class="pl-meta">Loading<b>無白設計</b></div></div>'
+    +'<div class="pl-meta">Loading<b>用户体验设计</b></div></div>'
     +'<div class="pl-track"><div class="pl-bar"></div></div></div>';
 
   document.write('<style>'+css+'</style>'+html);
