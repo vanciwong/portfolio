@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('auto-intro');</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('auto-intro');try{if(innerWidth<=900)document.documentElement.style.setProperty('--hero-lock-h',innerHeight+'px')}catch(e){}</script>
 <title>VanciWong — UX &amp; AX Designer Portfolio</title>
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -654,7 +654,7 @@
     .stage{position:static;height:auto;overflow:visible;}
     .pin{height:auto !important;}
     #heroPin{height:auto;background:#111113;}
-    .hero{position:relative;height:auto;min-height:100svh;padding:96px 20px 48px;overflow:hidden;background:#111113;}
+    .hero{position:relative;height:auto;min-height:var(--hero-lock-h,100svh);padding:96px 20px 48px;overflow:hidden;background:#111113;}
     .hero-inner{position:relative;left:auto;top:auto;width:auto;}
     .hero-flow{top:-12px;bottom:-12px;left:-12px;right:-12px;}
     .ring-a{width:200px;height:200px;border-width:24px;left:-100px;top:auto;bottom:-40px;}
@@ -860,7 +860,7 @@
     .hero-side .row a{display:inline-flex;}
     /* 统计块维持副标题下方 74px；联系块移到首屏右下角并右对齐（用户 2026-12-10 要求）
        做法：hero-inner 撑满首屏可用高度，hero-stats 占满剩余空间，side 用 margin-top:auto 沉到底部 */
-    .hero-inner{display:flex;flex-direction:column;min-height:calc(100svh - 156px);}
+    .hero-inner{display:flex;flex-direction:column;min-height:calc(var(--hero-lock-h,100svh) - 156px);}
     .hero-stats{flex:1;margin-top:74px;gap:0;align-items:stretch;}
     .hero-side{margin-top:auto;width:auto;text-align:right;}
     .hero-side .row{justify-content:flex-end;}
@@ -1117,7 +1117,7 @@
   html.auto-intro .pf-solid{opacity:0;}
   html.auto-intro .dg-fade,
   html.auto-intro .pf-outline{display:inline-block;}
-  html.auto-intro .hero{min-height:100svh;}
+  html.auto-intro .hero{min-height:var(--hero-lock-h,100svh);}
 
   /* ===== 案例长图弹窗（与 works.html 保持一致） ===== */
   .case-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;}
@@ -2431,9 +2431,18 @@ AI工具辅助验证。</h2>
 
   addEventListener('scroll',schedule,{passive:true});
   let resizeTimer=0;
+  let lastLockVw=innerWidth;
   addEventListener('resize',()=>{
     clearTimeout(resizeTimer);
     resizeTimer=setTimeout(()=>{
+      /* 微信浏览器底部导航条收起/展开会触发 resize，但只改变高度。
+         首屏高度已在首次进入时锁定，这里只在宽度真正变化（旋转屏幕）时重新锁定，
+         否则滚动时导航条一藏一露就会让首屏和整页跟着拉长/缩回。 */
+      if(innerWidth!==lastLockVw){
+        lastLockVw=innerWidth;
+        if(innerWidth<=900) document.documentElement.style.setProperty('--hero-lock-h',innerHeight+'px');
+        else document.documentElement.style.removeProperty('--hero-lock-h');
+      }
       measure();
       frame();
     },120);
