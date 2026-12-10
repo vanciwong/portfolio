@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>兴业银行企业网银原型 · 原型预览</title>
+<style>
+  :root{
+    --bg:#111113; --panel:#17171a; --panel-2:#1d1d21; --line:#2a2a30;
+    --text:#f2f2f4; --muted:#8d8d96; --accent:#4f7cff; --accent-soft:rgba(79,124,255,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;
+    background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-logo{height:22px;width:auto;display:block;flex:none}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-txt b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-txt span{font-size:10px;color:var(--muted);letter-spacing:.6px}
+  .crumb{margin-left:6px;padding-left:14px;border-left:1px solid var(--line);
+    font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spacer{flex:1}
+  .nav-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);
+    color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none;transition:.15s}
+  .nav-btn:hover:not(:disabled){border-color:#3a3a44;background:#232329}
+  .nav-btn:disabled{opacity:.35;cursor:default}
+  .nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+  .back{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);
+    padding:7px 11px;border:1px solid var(--line);border-radius:9px;transition:.15s;white-space:nowrap;flex:none}
+  .back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .back:hover{color:var(--text);border-color:#3a3a44}
+  .menu-btn{display:none}
+
+  .layout{display:flex;height:calc(100% - 56px)}
+  .sidebar{width:252px;flex:none;background:var(--panel);border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;padding:14px 10px 30px}
+  .sidebar::-webkit-scrollbar{width:6px}
+  .sidebar::-webkit-scrollbar-thumb{background:#33333b;border-radius:3px}
+  .grp{margin-bottom:14px}
+  .grp-h{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#777780;
+    padding:8px 10px 7px;font-weight:700}
+  .item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;
+    font-size:12.5px;color:#bfbfc7;transition:.12s;line-height:1.3}
+  .item:hover{background:#1f1f25;color:var(--text)}
+  .item.on{background:var(--accent-soft);color:#cfe0ff;font-weight:600}
+  .item .dot{width:5px;height:5px;border-radius:50%;background:#4a4a54;flex:none}
+  .item.on .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(79,124,255,.18)}
+  .item .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .en{color:#6f6f79;font-size:11px}
+
+  .stage{flex:1;min-width:0;background:#f4f4f6;position:relative;overflow:hidden}
+  #frame{width:100%;height:100%;border:0;background:#f4f4f6;display:block}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;color:#999;
+    font-size:12px;letter-spacing:.5px;pointer-events:none;transition:opacity .25s}
+  .loading.hide{opacity:0}
+
+  .scrim{display:none}
+
+  @media (max-width:820px){
+    .topbar{height:52px;padding:0 12px;gap:8px}
+    .menu-btn{display:grid}
+    .crumb,.counter{display:none}
+    .back{padding:8px;width:32px;height:32px;justify-content:center}
+    .back span{display:none}
+    .brand{gap:0}
+    .brand-logo{height:20px}
+    .brand-txt{display:none}
+    .layout{height:calc(100% - 52px)}
+    .sidebar{position:absolute;top:52px;left:0;bottom:0;width:min(78vw,300px);z-index:6;
+      transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 30px rgba(0,0,0,.35)}
+    .sidebar.open{transform:none}
+    .scrim{display:block;position:absolute;inset:52px 0 0;background:rgba(0,0,0,.5);z-index:5;opacity:0;pointer-events:none;transition:.22s}
+    .scrim.on{opacity:1;pointer-events:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="../../../../index.html" aria-label="返回作品集">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>返回作品集</span>
+  </a>
+  <button class="nav-btn menu-btn" id="menuBtn" aria-label="目录">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="brand">
+    <img class="brand-logo" src="images/_viewer/logo.png" alt="兴业银行">
+    <div class="brand-txt"><b>兴业银行企业网银原型</b><span>ENTERPRISE ONLINE BANKING PROTOTYPE</span></div>
+  </div>
+  <div class="crumb" id="crumb">首页 Home</div>
+  <div class="spacer"></div>
+  <button class="nav-btn" id="prevBtn" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">01 / 271</div>
+  <button class="nav-btn" id="nextBtn" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="stage">
+    <iframe id="frame" title="原型页面" scrolling="auto"></iframe>
+    <div class="loading" id="loading">正在载入原型…</div>
+  </main>
+</div>
+
+<script>
+/* 页面目录（来自 Axure sitemap）。单页自包含，直接用 iframe src 加载，
+   不依赖 Axure 主框架的跨文档访问，因此 file:// / http 都能直接查看。 */
+var GROUPS = [{"name": "其他", "items": [["首页", "首页.html"], ["登录状态", "登录状态.html"], ["下载", "下载.html"], ["导航演示", "导航演示.html"], ["首页", "首页_1.html"], ["账户查询", "账户查询.html"], ["转账支付", "转账支付.html"], ["代发", "代发.html"], ["企业财务室", "企业财务室.html"], ["票据", "票据.html"], ["票据 -贴现申请", "票据_-贴现申请.html"], ["票据 -人行电子商业汇票 - 票据指令授权", "票据_-人行电子商业汇票_-_票据指令授权.html"], ["票据 -贴现业务处理结果查询", "票据_-贴现业务处理结果查询.html"], ["票据 -人行电子商业汇票 - 出票 - 出票申请", "票据_-人行电子商业汇票_-_出票_-_出票申请.html"], ["投资理财", "投资理财.html"], ["贷款融资", "贷款融资.html"], ["资金池", "资金池.html"], ["贸易金融", "贸易金融.html"], ["FICC", "ficc.html"], ["电子商务", "电子商务.html"], ["首页-授权操作员管理", "首页-授权操作员管理.html"], ["账户查询-活期账户查询", "账户查询-活期账户查询.html"], ["操作员查询-操作员权限查询", "操作员查询-操作员权限查询.html"], ["流程查询", "流程查询.html"], ["账户服务查询", "账户服务查询.html"], ["移动银行开通情况", "移动银行开通情况.html"], ["证书管理", "证书管理_1.html"], ["投资理财", "投资理财_1.html"], ["更多服务-授权福满金操作员", "更多服务-授权福满金操作员.html"], ["首页", "首页_2.html"], ["快速向导", "快速向导.html"], ["操作员管理-新增操作员", "操作员管理-新增操作员.html"], ["流程设置", "流程设置.html"], ["账户管理", "账户管理.html"], ["短信精灵", "短信精灵.html"], ["移动银行", "移动银行.html"], ["证书管理", "证书管理_2.html"], ["更多服务-单证通", "更多服务-单证通.html"], ["登录前-切换站点登录", "登录前-切换站点登录.html"], ["解决方案", "解决方案.html"], ["理财", "理财.html"], ["全部消息提醒", "全部消息提醒.html"], ["我的菜单-设置", "我的菜单-设置.html"], ["菜单栏", "菜单栏.html"], ["功能需求&流程图", "功能需求_流程图.html"], ["提示弹窗及文案整理", "提示弹窗及文案整理.html"], ["自助开票", "自助开票.html"], ["电子发票查询", "电子发票查询.html"], ["发票寄送邮箱/地址管理-电子发票", "发票寄送邮箱_地址管理-电子发票.html"], ["签约合并交易流水", "签约合并交易流水.html"], ["自助开票", "自助开票_1.html"], ["开票流程", "开票流程.html"], ["合并交易流水（方案一）", "合并交易流水（方案一）.html"], ["二", "二.html"], ["目录", "目录.html"], ["功能", "功能.html"], ["代发至兴业卡", "代发至兴业卡.html"], ["代发至各银行卡", "代发至各银行卡.html"], ["代发至兴业卡", "代发至兴业卡_1.html"], ["代发至各银行卡", "代发至各银行卡_1.html"], ["查询指令", "查询指令.html"], ["复核指令", "复核指令.html"], ["授权指令", "授权指令.html"], ["撤消指令", "撤消指令.html"], ["新 修改名册", "新_修改名册.html"], ["上传工资名册-代发至各银行卡", "上传工资名册-代发至各银行卡.html"], ["录入工资名册-代发至各银行卡", "录入工资名册-代发至各银行卡.html"], ["功能", "功能_1.html"], ["生成对外转账指令1015", "生成对外转账指令1015.html"], ["相关权限状态/弹窗", "相关权限状态_弹窗.html"], ["账户选择", "账户选择.html"], ["行内转账-信息填写", "行内转账-信息填写.html"], ["跨行转账(实时汇款)-信息填写", "跨行转账_实时汇款_-信息填写.html"], ["账户选择", "账户选择_1.html"], ["信息填写", "信息填写.html"], ["操作完成", "操作完成_9.html"], ["账户选择", "账户选择_2.html"], ["信息填写", "信息填写_1.html"], ["操作完成", "操作完成_10.html"], ["查询指令", "查询指令_1.html"], ["复核指令", "复核指令_1.html"], ["授权指令", "授权指令_1.html"], ["撤消指令", "撤消指令_1.html"], ["批量支付（转账）-信息填写", "批量支付（转账）-信息填写.html"], ["批量费用-信息填写", "批量费用-信息填写.html"], ["兴业宝批量支付-信息填写", "兴业宝批量支付-信息填写.html"], ["查询指令", "查询指令_2.html"], ["授权指令", "授权指令_2.html"], ["复核指令", "复核指令_2.html"], ["撤消指令", "撤消指令_2.html"], ["转账类", "转账类.html"], ["贷款类", "贷款类.html"], ["电票类", "电票类.html"], ["理财类", "理财类.html"], ["外汇类", "外汇类.html"], ["资金池管理类", "资金池管理类.html"], ["电子商务类", "电子商务类.html"], ["其他管理", "其他管理.html"], ["复核指令-转账类", "复核指令-转账类.html"], ["复核成功", "复核成功_2.html"], ["退回经办", "退回经办_2.html"], ["操作管理员", "操作管理员.html"], ["授权成功", "授权成功_5.html"], ["账户管理", "账户管理_1.html"], ["其他管理", "其他管理_1.html"], ["生成单笔支付指令", "生成单笔支付指令.html"], ["复核单笔支付指令", "复核单笔支付指令.html"], ["授权单笔支付指令", "授权单笔支付指令.html"], ["查询单笔支付指令", "查询单笔支付指令.html"], ["撤消支付指令", "撤消支付指令.html"], ["生成批量支付指令", "生成批量支付指令.html"], ["复核批量支付指令", "复核批量支付指令.html"], ["授权批量支付指令", "授权批量支付指令.html"], ["查询批量支付指令", "查询批量支付指令.html"], ["撤消批量支付指令", "撤消批量支付指令.html"], ["额度管理-累计剩余额度查询", "额度管理-累计剩余额度查询.html"], ["交易查询", "交易查询.html"], ["对账管理-对账单查询", "对账管理-对账单查询.html"], ["选择账户", "选择账户.html"], ["信息填写", "信息填写_2.html"], ["加载等待状态", "加载等待状态_1.html"], ["操作完成-成功", "操作完成-成功.html"], ["操作完成-核心返回失败", "操作完成-核心返回失败.html"], ["多级流程-授权失败", "多级流程-授权失败.html"], ["生成指令", "生成指令.html"], ["业务规则1", "业务规则1.html"], ["业务规则2", "业务规则2.html"], ["其他提示报错", "其他提示报错.html"], ["授权指令", "授权指令_3.html"], ["查询指令", "查询指令_3.html"]]}, {"name": "首页", "items": [["搜索", "搜索.html"], ["业务通知", "业务通知.html"], ["全部公告", "全部公告.html"], ["在线客服", "在线客服.html"], ["退出", "退出.html"], ["用户中心-操作员-操作员权限查询", "用户中心-操作员-操作员权限查询.html"], ["用户中心", "用户中心.html"], ["搜索", "搜索_2.html"], ["公告", "公告_1.html"], ["在线客服", "在线客服_2.html"]]}, {"name": "用户中心-操作员-操作员权限查询", "items": [["账户权限查询", "账户权限查询.html"], ["登录密码修改", "登录密码修改.html"], ["移动银行手机号绑定", "移动银行手机号绑定.html"], ["证书管理", "证书管理.html"], ["操作日志查询", "操作日志查询.html"], ["同步企业信息", "同步企业信息.html"], ["预留信息设置", "预留信息设置.html"], ["业务范围变更", "业务范围变更.html"]]}, {"name": "移动银行手机号绑定", "items": [["绑定手机号", "绑定手机号.html"]]}, {"name": "预留信息设置", "items": [["设置", "设置.html"], ["设置", "设置_1.html"]]}, {"name": "账户查询", "items": [["交易明细查询", "交易明细查询.html"]]}, {"name": "票据 -贴现申请", "items": [["票据 -贴现申请-提交申请操作", "票据_-贴现申请-提交申请操作.html"]]}, {"name": "票据 -贴现申请-提交申请操作", "items": [["确认申请操作", "确认申请操作.html"]]}, {"name": "确认申请操作", "items": [["操作完成", "操作完成.html"]]}, {"name": "操作完成", "items": [["撤销成功", "撤销成功.html"]]}, {"name": "票据 -人行电子商业汇票 - 票据指令授权", "items": [["票据 -人行电子商业汇票 - 票据指令授权 - 操作", "票据_-人行电子商业汇票_-_票据指令授权_-_操作.html"]]}, {"name": "票据 -贴现业务处理结果查询", "items": [["票据 -贴现业务处理结果查询-详情", "票据_-贴现业务处理结果查询-详情.html"]]}, {"name": "票据 -人行电子商业汇票 - 出票 - 出票申请", "items": [["单笔- 信息填写", "单笔-_信息填写.html"], ["批量- 文件上传", "批量-_文件上传.html"]]}, {"name": "单笔- 信息填写", "items": [["信息填写-信息确认", "信息填写-信息确认.html"]]}, {"name": "信息填写-信息确认", "items": [["信息确认 - 完成操作", "信息确认_-_完成操作.html"]]}, {"name": "信息确认 - 完成操作", "items": [["完成操作 -撤销成功", "完成操作_-撤销成功.html"]]}, {"name": "首页-授权操作员管理", "items": [["授权操作员权限", "授权操作员权限.html"], ["授权业务流程", "授权业务流程.html"], ["授权账户权限", "授权账户权限.html"], ["搜索", "搜索_1.html"], ["用户中心-登录密码修改", "用户中心-登录密码修改.html"]]}, {"name": "搜索", "items": [["公告", "公告.html"], ["在线客服", "在线客服_1.html"]]}, {"name": "用户中心-登录密码修改", "items": [["预留信息设置", "预留信息设置_1.html"], ["同步企业信息", "同步企业信息_1.html"]]}, {"name": "账户查询-活期账户查询", "items": [["交易明细查询", "交易明细查询_1.html"], ["定期账户查询", "定期账户查询.html"], ["贷款账户查询", "贷款账户查询.html"], ["企业对账", "企业对账.html"], ["兴业通查询", "兴业通查询.html"]]}, {"name": "操作员查询-操作员权限查询", "items": [["操作员权限查询-查看", "操作员权限查询-查看.html"], ["操作日志查询", "操作日志查询_1.html"]]}, {"name": "更多服务-授权福满金操作员", "items": [["单证通", "单证通.html"]]}, {"name": "理财", "items": [["产品详情", "产品详情.html"]]}, {"name": "电子发票查询", "items": [["预览", "预览.html"]]}, {"name": "发票寄送邮箱/地址管理-电子发票", "items": [["纸质发票", "纸质发票.html"]]}, {"name": "代发至兴业卡", "items": [["信息确认", "信息确认.html"], ["修改名册(删除)", "修改名册_删除_.html"], ["一级流程-签名", "一级流程-签名.html"], ["操作完成", "操作完成_1.html"], ["信息确认", "信息确认_2.html"], ["修改名册(删除)", "修改名册_删除__1.html"], ["一级流程-签名", "一级流程-签名_2.html"], ["操作完成", "操作完成_3.html"]]}, {"name": "代发至各银行卡", "items": [["信息确认", "信息确认_1.html"], ["修改名册（删除）", "修改名册（删除）.html"], ["一级流程-签名", "一级流程-签名_1.html"], ["操作完成", "操作完成_2.html"], ["信息确认", "信息确认_3.html"], ["修改名册（删除）", "修改名册（删除）_1.html"], ["一级流程-签名", "一级流程-签名_3.html"], ["操作完成", "操作完成_4.html"]]}, {"name": "查询指令", "items": [["失败部分重发", "失败部分重发.html"]]}, {"name": "失败部分重发", "items": [["信息确认", "信息确认_4.html"]]}, {"name": "复核指令", "items": [["复核成功", "复核成功.html"], ["指令退回", "指令退回.html"], ["复核成功", "复核成功_1.html"], ["退回经办", "退回经办.html"]]}, {"name": "授权指令", "items": [["签名", "签名.html"], ["授权成功", "授权成功.html"], ["指令退回", "指令退回_1.html"], ["签名", "签名_1.html"], ["授权成功", "授权成功_1.html"], ["退回经办", "退回经办_1.html"], ["授权签名", "授权签名.html"], ["退回经办", "退回经办_4.html"]]}, {"name": "撤消指令", "items": [["指令撤消", "指令撤消.html"], ["指令撤消", "指令撤消_1.html"]]}, {"name": "上传工资名册-代发至各银行卡", "items": [["信息确认", "信息确认_5.html"], ["修改名册", "修改名册.html"], ["一级流程-签名", "一级流程-签名_4.html"], ["操作完成", "操作完成_5.html"]]}, {"name": "录入工资名册-代发至各银行卡", "items": [["信息确认", "信息确认_6.html"], ["修改名册", "修改名册_1.html"], ["一级流程-签名", "一级流程-签名_5.html"], ["操作完成", "操作完成_6.html"]]}, {"name": "行内转账-信息填写", "items": [["操作完成", "操作完成_7.html"]]}, {"name": "跨行转账(实时汇款)-信息填写", "items": [["跨行转账（普通汇款）", "跨行转账（普通汇款）.html"], ["操作完成", "操作完成_8.html"]]}, {"name": "批量支付（转账）-信息填写", "items": [["信息确认", "信息确认_7.html"], ["一级流程 签名", "一级流程_签名.html"], ["操作完成", "操作完成_11.html"]]}, {"name": "批量费用-信息填写", "items": [["信息确认", "信息确认_8.html"], ["操作完成", "操作完成_12.html"]]}, {"name": "兴业宝批量支付-信息填写", "items": [["信息确认", "信息确认_9.html"], ["操作完成", "操作完成_13.html"]]}, {"name": "转账类", "items": [["多条授权签名", "多条授权签名.html"], ["单条授权签名", "单条授权签名.html"]]}, {"name": "多条授权签名", "items": [["授权成功", "授权成功_2.html"], ["多条指令退回经办", "多条指令退回经办.html"]]}, {"name": "单条授权签名", "items": [["授权成功", "授权成功_3.html"], ["单条指令退回经办", "单条指令退回经办.html"]]}, {"name": "操作管理员", "items": [["授权成功", "授权成功_4.html"], ["退回", "退回.html"]]}, {"name": "账户管理", "items": [["退回", "退回_1.html"]]}, {"name": "其他管理", "items": [["授权成功", "授权成功_6.html"], ["退回", "退回_2.html"]]}, {"name": "生成单笔支付指令", "items": [["确认页", "确认页.html"], ["操作完成", "操作完成_14.html"]]}, {"name": "复核单笔支付指令", "items": [["复核成功", "复核成功_3.html"], ["退回经办", "退回经办_3.html"]]}, {"name": "授权单笔支付指令", "items": [["签名", "签名_2.html"], ["授权成功", "授权成功_7.html"]]}, {"name": "撤消支付指令", "items": [["撤消成功", "撤消成功.html"]]}, {"name": "生成批量支付指令", "items": [["确认页", "确认页_1.html"], ["在线编辑", "在线编辑.html"], ["操作成功", "操作成功.html"]]}, {"name": "复核批量支付指令", "items": [["复核成功", "复核成功_4.html"]]}, {"name": "额度管理-累计剩余额度查询", "items": [["额度下达情况查询", "额度下达情况查询.html"], ["额度到账通知单打印", "额度到账通知单打印.html"]]}, {"name": "对账管理-对账单查询", "items": [["明细对账单查询", "明细对账单查询.html"], ["垫付资金计息明细表查询", "垫付资金计息明细表查询.html"]]}, {"name": "信息填写", "items": [["信息填写-已上传附件", "信息填写-已上传附件.html"], ["一级流程-授权签名", "一级流程-授权签名.html"]]}, {"name": "一级流程-授权签名", "items": [["加载等待状态", "加载等待状态.html"], ["指令授权成功", "指令授权成功.html"], ["失败页面", "失败页面.html"], ["核心返回失败", "核心返回失败.html"]]}, {"name": "操作完成-成功", "items": [["操作完成-成功（无附件）", "操作完成-成功（无附件）.html"]]}, {"name": "生成指令", "items": [["信息确认", "信息确认_10.html"], ["操作完成", "操作完成_15.html"], ["一级流程-授权签名", "一级流程-授权签名_1.html"]]}, {"name": "授权签名", "items": [["授权成功", "授权成功_8.html"], ["授权失败", "授权失败.html"]]}];
+
+var FLAT = [];
+GROUPS.forEach(function(g){ g.items.forEach(function(it){ FLAT.push({name:it[0],url:it[1],group:g.name}); }); });
+
+var frame=document.getElementById('frame');
+var loading=document.getElementById('loading');
+var sidebar=document.getElementById('sidebar');
+var crumb=document.getElementById('crumb');
+var counter=document.getElementById('counter');
+var prevBtn=document.getElementById('prevBtn');
+var nextBtn=document.getElementById('nextBtn');
+var menuBtn=document.getElementById('menuBtn');
+var scrim=document.getElementById('scrim');
+var idx=0;
+
+function renderSidebar(){
+  var html='';
+  GROUPS.forEach(function(g){
+    html+='<div class="grp"><div class="grp-h">'+g.name+'</div>';
+    g.items.forEach(function(it){
+      var i=FLAT.findIndex(function(p){return p.url===it[1];});
+      html+='<div class="item" data-i="'+i+'"><span class="dot"></span><span class="cn">'+it[0]+'</span></div>';
+    });
+    html+='</div>';
+  });
+  sidebar.innerHTML=html;
+  sidebar.querySelectorAll('.item').forEach(function(el){
+    el.addEventListener('click',function(){ go(Number(el.getAttribute('data-i'))); });
+  });
+}
+
+function pad(n){ return (n<10?'0':'')+n; }
+
+function go(i,updateHash){
+  if(i<0||i>=FLAT.length) return;
+  idx=i;
+  var p=FLAT[i];
+  loading.classList.remove('hide');
+  frame.src=encodeURIComponent(p.url);
+  crumb.textContent=p.name;
+  counter.textContent=pad(i+1)+' / '+pad(FLAT.length);
+  prevBtn.disabled=(i===0);
+  nextBtn.disabled=(i===FLAT.length-1);
+  sidebar.querySelectorAll('.item').forEach(function(el){
+    el.classList.toggle('on',Number(el.getAttribute('data-i'))===i);
+  });
+  var on=sidebar.querySelector('.item.on');
+  if(on) on.scrollIntoView({block:'nearest'});
+  if(updateHash!==false){
+    try{ history.replaceState(null,'','#'+encodeURIComponent(p.url)); }catch(e){ location.hash=encodeURIComponent(p.url); }
+  }
+  closeMenu();
+}
+function closeMenu(){ sidebar.classList.remove('open'); scrim.classList.remove('on'); }
+
+frame.addEventListener('load',function(){ loading.classList.add('hide'); });
+prevBtn.addEventListener('click',function(){ go(idx-1); });
+nextBtn.addEventListener('click',function(){ go(idx+1); });
+menuBtn.addEventListener('click',function(){ sidebar.classList.toggle('open'); scrim.classList.toggle('on'); });
+scrim.addEventListener('click',closeMenu);
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft') go(idx-1);
+  else if(e.key==='ArrowRight') go(idx+1);
+});
+
+renderSidebar();
+var startUrl='';
+try{ startUrl=decodeURIComponent((location.hash||'').replace(/^#/,'')); }catch(e){}
+var start=FLAT.findIndex(function(p){return p.url===startUrl;});
+go(start<0?0:start,false);
+</script>
+</body>
+</html>
