@@ -4219,12 +4219,13 @@
       const heroTabStrip = document.querySelector('.hero-tabs');
       function syncHeroTabStrip() {
         if (!heroTabStrip) return;
-        heroTabStrip.classList.toggle(
-          'is-scrollable',
-          heroTabStrip.scrollWidth > heroTabStrip.clientWidth + 2
-        );
+        // 仅当右侧仍有未展示内容时，才给出渐隐提示
+        const rest =
+          heroTabStrip.scrollWidth - heroTabStrip.clientWidth - heroTabStrip.scrollLeft;
+        heroTabStrip.classList.toggle('is-scrollable', rest > 2);
       }
       syncHeroTabStrip();
+      if (heroTabStrip) heroTabStrip.addEventListener('scroll', syncHeroTabStrip, { passive: true });
       window.addEventListener('resize', syncHeroTabStrip);
       window.addEventListener('load', syncHeroTabStrip);
       const heroTripleStage = document.getElementById('heroTripleStage');
