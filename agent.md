@@ -60,6 +60,7 @@ DEMO/                          ← 当前唯一可运行站点（2026-12-09 迁�
 - **文字**：桌面 `render()` 中滚动保持段文字轻微放大 `1+0.04*holdP`（背景 `1+0.10*holdP`）；移动端只渐隐不缩小。副标题末字「彬」用 `.sub-name` 包裹 + `white-space:nowrap` 防掉行。
 - **移动端**：≤900px 断点隐藏部分动效走静态；≤600px 按 Figma `284:1220` 细化（页头 64、标题 44px、统计 28px 等）；注意 390 细化块会覆盖同断点上半段的同名规则，改间距要改细化块那处。
 - **移动端首屏联系块右下角（2026-12-10）**：`.hero-side`（E-Mail/Mobile + 2012-2026 简历下载行）在 ≤600px 从「统计数字下方左对齐」改为**首屏右下角右对齐**。实现（390 细化块内）：`.hero-inner{display:flex;flex-direction:column;min-height:calc(100svh - 156px)}` 撑满首屏可用高度 → `.hero-stats{flex:1;margin-top:74px;gap:0;align-items:stretch}` 占满剩余、保留统计与副标题 74px 间距 → `.hero-side{margin-top:auto;width:auto;text-align:right}` + `.hero-side .row{justify-content:flex-end}` 沉底右对齐。坑：`.hero-side` 的绝对定位包含块是 `.hero-stats`（因 `.hero-late` 的 transform/will-change 创建包含块），不是 `.hero-inner`；故不用 absolute，改用 flex + margin-top:auto。验证：视口 757px 时 side top=683/bottom=721（首屏底）、统计块 top=343 不变；320px 窄屏 scrollW=clientW=452 无横向溢出。
+- **移动端首屏两个 CTA（2026-12-10）**：`<a class="btn btn-primary" href="#works">查看精选作品`（白实心 + ↓）与 `<a class="btn btn-ghost" href="#methodPin">走进 AI 设计工作流`（描边 + ↗）原本在 ≤600px 被 `.hero-actions{display:none}` 隐藏，现改为显示：`.hero-actions{display:flex;order:4;flex-wrap:wrap;gap:10px;margin-top:18px}`（排在副标题之后），按钮尺寸 `.hero-actions .btn{height:42px;padding:0 15px;font-size:12px;letter-spacing:.5px}`、图标 13px。390/360 下两按钮并排（固有宽约 135+169），320 自动换行不溢出；桌面端仍走基础 `.hero-actions`（display:flex/order:0/margin-top ~24px），未受影响。
 - **无人物背景**：曾尝试 ASCII 字符画 / 圆角点阵人物剪影，均已回退并删除素材，当前为首屏条纹纹理版本（见第 5 节）。
 
 ### 理念页（concept.html）
