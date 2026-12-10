@@ -2669,7 +2669,6 @@ AI工具辅助验证。</h2>
   var hoveredCard=null;
   var autoSpin=!reduce;
   var lastTime=0;
-  var lastAdvance=0;
   var rx=620, ry=92;
 
   /* 入场动画：把卡片内容包进 .orbit-card-in（承担模糊），外层卡片承担位移/缩放/透明度。
@@ -2772,19 +2771,16 @@ AI工具辅助验证。</h2>
       if(Math.abs(velocity)>0.0005){
         targetAngle+=velocity*dt*60;
         velocity*=Math.pow(0.92,dt*60);
-      }else if(autoSpin && !hoveredCard){
-        if(compact){
-          /* 手机端不做连续漂移：半径放大后连续漂移会让前景卡片一路滑到屏幕边缘被裁。
-             改成每 4.2s 走一张，配合下面的吸附，停下来的永远是居中的那张。 */
-          if(!lastAdvance) lastAdvance=now;
-          if(now-lastAdvance>4200){ targetAngle-=step; lastAdvance=now; }
-        }else{
-          targetAngle-=0.09*dt;
-        }
+      }else if(autoSpin && !hoveredCard && !compact){
+        /* 手机端不做自动漂移：为了留出卡片间距，半径放大了近一倍，
+           连续漂移会让前景卡片一路滑到屏幕边缘被裁；而且作品封面是懒加载，
+           自动翻到还没加载完的那张会出现空卡。手机端改为「静止 + 手势」，松手后吸附。 */
+        targetAngle-=0.09*dt;
       }
       /* 手机端停稳（松手且惯性耗尽）后吸附到最近的一张 */
       if(compact && !reduce && Math.abs(velocity)<=0.0005){
-        var snap=Math.round(-targetAngle/step)*step;
+        var snapIdx=Math.round(-targetAngle/step);
+        var snap=-snapIdx*step;
         if(Math.abs(snap-targetAngle)>1e-4) targetAngle+=shortestDelta(targetAngle,snap);
       }
       angle+=(targetAngle-angle)*(reduce ? 1 : (1-Math.exp(-dt*7.5)));
@@ -2808,8 +2804,9 @@ AI工具辅助验证。</h2>
     var dx=e.clientX-dragLastX;
     dragLastX=e.clientX;
     dragDist=Math.max(dragDist,Math.abs(e.clientX-dragStartX));
-    /* 手机端半径大，按半径换算会变得很"重"，改用固定手感：约 100px 拨一张卡 */
-    var dragUnit=isCompact() ? 260 : Math.max(240,rx);
+    /* 手机端半径放大后按半径换算会变得很"重"（要拖很久才走一张），改用固定手感：
+       约 150px 拨一张卡，惯性再补半张左右 */
+    var dragUnit=isCompact() ? 330 : Math.max(240,rx);
     var delta=dx/(dragUnit*1.15);
     angle+=delta;
     targetAngle=angle;
@@ -2819,8 +2816,6 @@ AI工具辅助验证。</h2>
   function endDrag(){
     if(!dragging) return;
     dragging=false;
-    /* 松手后重新计时，避免刚放下就自动翻走 */
-    lastAdvance=0;
     stage.classList.remove('is-dragging');
   }
   window.addEventListener('pointerup',endDrag);
