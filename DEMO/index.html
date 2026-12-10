@@ -375,6 +375,24 @@
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(8,8,10,.52) 0%,rgba(8,8,10,.06) 28%,rgba(8,8,10,.16) 54%,rgba(8,8,10,.88) 100%);
   }
+  /* 入场动画（参考 imguiyu.art 的 fan-card）：卡片自下方上浮、放大、由模糊变清晰，
+     只在 .orbit-stage 首次进入视口时播放一次。
+     位移/缩放用独立属性 translate / scale 叠加在 JS 逐帧写入的 transform 之上；
+     模糊放在内容包裹层 .orbit-card-in 上，避免与 JS 写入的 filter（景深模糊+亮度）互相覆盖。 */
+  .orbit-stage{--orbit-ease:cubic-bezier(.16,1,.3,1);}
+  .orbit-card-in{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;}
+  .orbit-stage.orbit-ready:not(.is-visible) .orbit-card{opacity:0;translate:0 calc(190 * var(--u));scale:.74;}
+  .orbit-stage.orbit-ready:not(.is-visible) .orbit-card-in{filter:blur(8px);}
+  .orbit-stage.is-visible .orbit-card{
+    opacity:1;translate:0 0;scale:1;
+    transition:
+      opacity .8s ease var(--delay,0s),
+      translate 1.25s var(--orbit-ease) var(--delay,0s),
+      scale 1.25s var(--orbit-ease) var(--delay,0s),
+      border-color .3s ease,
+      box-shadow .3s ease;
+  }
+  .orbit-stage.is-visible .orbit-card-in{filter:blur(0);transition:filter .9s ease var(--delay,0s);}
   .orbit-card-top{
     position:absolute;top:0;left:0;right:0;z-index:2;
     display:flex;justify-content:space-between;align-items:center;
@@ -1053,6 +1071,9 @@
     /* 减少动效：首屏直接显示 174-512 终态，不跑 24-2→174-512 的形变 */
     .hero-pre,.dg-solid,.pf-solid{opacity:1 !important;}
     .dg-fade,.pf-outline{opacity:0 !important;}
+    /* 减少动效：近期作品卡片不做入场动画，直接显示 */
+    .orbit-stage.orbit-ready:not(.is-visible) .orbit-card{opacity:1;translate:none;scale:none;}
+    .orbit-stage.orbit-ready:not(.is-visible) .orbit-card-in{filter:none;}
     .hero-designer,.hero-portfolio,.hero-pre,.hero-sub .sub-ch{transform:none !important;}
     .pin .stage-inner{opacity:1 !important;}
   }
@@ -1195,7 +1216,7 @@
     <a class="works-link" href="works.html"><span class="row">ALL PROJECTS 全部作品 <span style="color:var(--red)">›</span></span><span class="underline"></span></a>
   </div>
 
-  <div class="orbit-stage" id="worksOrbitStage" aria-label="近期作品案例 3D 环形画廊">
+  <div class="orbit-stage orbit-ready" id="worksOrbitStage" aria-label="近期作品案例 3D 环形画廊">
     <div class="orbit-ambient" aria-hidden="true"></div>
     <div class="orbit-floor" aria-hidden="true"></div>
     <div class="orbit-ring" id="worksOrbitRing">
@@ -2568,6 +2589,34 @@
   var autoSpin=!reduce;
   var lastTime=0;
   var rx=620, ry=92;
+
+  /* 入场动画：把卡片内容包进 .orbit-card-in（承担模糊），外层卡片承担位移/缩放/透明度。
+     首次进入视口时按景深错峰触发（靠前的先出、靠后的后出），只播一次。 */
+  cards.forEach(function(card){
+    var inner=document.createElement('span');
+    inner.className='orbit-card-in';
+    while(card.firstChild) inner.appendChild(card.firstChild);
+    card.appendChild(inner);
+  });
+  stage.classList.add('orbit-ready');
+  function revealOrbit(){
+    if(stage.classList.contains('is-visible')) return;
+    for(var k=0;k<N;k++){
+      var d=(Math.cos(angle+k*step)+1)*0.5;
+      cards[k].style.setProperty('--delay',((1-d)*0.55).toFixed(3)+'s');
+    }
+    stage.classList.add('is-visible');
+  }
+  if(reduce || !('IntersectionObserver' in window)){
+    stage.classList.add('is-visible');
+  }else{
+    var orbitIO=new IntersectionObserver(function(entries){
+      for(var k=0;k<entries.length;k++){
+        if(entries[k].isIntersecting){ revealOrbit(); orbitIO.disconnect(); break; }
+      }
+    },{threshold:0.15});
+    orbitIO.observe(stage);
+  }
 
   function measureOrbit(){
     var w=stage.clientWidth||window.innerWidth;
