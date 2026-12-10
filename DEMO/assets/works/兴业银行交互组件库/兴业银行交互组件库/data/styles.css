@@ -1,4 +1,7 @@
-﻿.ax_default {
+/* 图标字体随原型打包：原原型依赖设计机本机安装的 iconfont，其他设备会显示 □ */
+@font-face{font-family:'iconfont';src:url('../resources/css/iconfont.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block;}
+@font-face{font-family:'iconfont Medium';src:url('../resources/css/iconfont.ttf') format('truetype');font-weight:500;font-style:normal;font-display:block;}
+.ax_default {
   font-family:'ArialMT', 'Arial';
   font-weight:400;
   font-style:normal;
