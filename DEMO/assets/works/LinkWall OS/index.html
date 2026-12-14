@@ -1024,16 +1024,6 @@
                 0 0 56px rgba(45, 204, 211, 0.42),
                 0 0 84px rgba(37, 219, 92, 0.30);
         }
-        /* 兜底白幕：平板等较方视口下，四角星凹边尚未铺满时避免深色底纹露出 */
-        .ai-portal-fill {
-            position: absolute;
-            inset: 0;
-            z-index: 8;
-            background: #FDFDFF;
-            opacity: 0;
-            pointer-events: none;
-            will-change: opacity;
-        }
         .ai-portal-star {
             position: absolute;
             left: 50%;
@@ -1801,9 +1791,6 @@
                         <path d="M12 0 C12.8 7.6 16.4 11.2 24 12 C16.4 12.8 12.8 16.4 12 24 C11.2 16.4 7.6 12.8 0 12 C7.6 11.2 11.2 7.6 12 0 Z"/>
                     </svg>
                 </div>
-
-                <!-- 兜底白幕：浅色标题浮现前铺满视口，修复平板宽视口下四角星凹边露出深色背景 -->
-                <div id="ai-portal-fill" class="ai-portal-fill" aria-hidden="true"></div>
 
                 <!-- 阶段 2：旋转放大的白色圆角四角星门户（填满视口后无缝融入浅色内容） -->
                 <div id="ai-portal-star" class="ai-portal-star" aria-hidden="true">
@@ -4288,9 +4275,9 @@
             const headings = Array.from(document.querySelectorAll('.head:not(.portal-head) h2'));
             const aiTrack = document.getElementById('ai-portal-track');
             const aiDark = document.getElementById('ai-portal-dark');
+            const aiStage = document.querySelector('.ai-portal-sticky');
             const aiAura = document.getElementById('ai-portal-aura');
             const aiStar = document.getElementById('ai-portal-star');
-            const aiFill = document.getElementById('ai-portal-fill');
             const aiLight = document.getElementById('ai-portal-light');
             const foundationSec = document.getElementById('foundation');
             const footerInner = document.getElementById('footer-reveal-inner');
@@ -4389,18 +4376,24 @@
                 });
 
                 // 智能小卓 AI： AIOS 2「超自然对话」风格四角星光门户展开转场
-                if (aiTrack && aiDark && aiAura && aiStar && aiFill && aiLight && !mob) {
+                if (aiTrack && aiDark && aiAura && aiStar && aiLight && !mob) {
                     const p = clamp(-aiTrack.getBoundingClientRect().top / Math.max(1, aiTrack.offsetHeight - vh), 0, 1);
 
                     // 1. 底部极光星芒升起并在白星满屏后柔和淡出
                     const auraRise = clamp(p / 0.36, 0, 1);
-                    const auraFade = 1 - clamp((p - 0.78) / 0.18, 0, 1);
+                    /* 极光在星门铺满前退净，避免后续浅色区顶部透出底部青绿光 */
+                    const auraFade = 1 - clamp((p - 0.55) / 0.13, 0, 1);
+
+                    /* 舞台底色随星门铺满由黑转白：星形凹角尚未移出视口时露出的也是同色白，
+                       避免过渡末尾出现深色或色差白块（平板较方/较扁视口尤为明显） */
+                    if (aiStage) {
+                        const stageT = clamp((p - 0.62) / 0.10, 0, 1);
+                        const stageE = stageT * stageT * (3 - 2 * stageT);
+                        const sv = Math.round(stageE * 253);
+                        aiStage.style.background = `rgb(${sv}, ${sv}, ${Math.min(255, sv + 2)})`;
+                    }
                     aiAura.style.transform = `translate3d(-50%, ${((1 - auraRise) * 16).toFixed(1)}%, 0) scale(${(0.86 + auraRise * 0.26).toFixed(4)})`;
                     aiAura.style.opacity = (0.95 * auraFade).toFixed(3);
-
-                    // 1.5 兜底白幕：标题浮现前铺满视口，避免四角星凹边露出黑底/极光
-                    const fillIn = clamp((p - 0.38) / 0.12, 0, 1);
-                    aiFill.style.opacity = (fillIn * fillIn * (3 - 2 * fillIn)).toFixed(3);
 
                     // 2. 深色态发光标题「智能小卓 AI」：前期居中常驻，0.24→0.44 上浮淡出
                     const darkOut = clamp((p - 0.24) / 0.20, 0, 1);
@@ -4413,14 +4406,18 @@
                     const riseT = clamp((p - 0.14) / 0.34, 0, 1);
                     const riseEase = 1 - Math.pow(1 - riseT, 3);
                     const starY = (1 - riseEase) * 28; // vh
-                    const starScale = 0.05 + Math.pow(starT, 2.25) * 7.2;
+                    /* 放大曲线：p≈0.66 时达到 5 倍（星宽≈2.75×视口高），四角凹边已完全移出视口，
+                       确保标题浮现时背景是完整白面，无需额外遮罩层 */
+                    const starScale = 0.05 + Math.pow(starT, 1.9) * 10.5;
                     const starRot = -18 + starT * 18;
                     const starAlpha = clamp((p - 0.10) / 0.14, 0, 1);
-                    aiStar.style.opacity = starAlpha.toFixed(3);
+                    /* 星门与舞台同色后淡出自身：白面已由舞台承接，仅退净边缘青绿光晕，避免白底上残留色差 */
+                    const starFade = 1 - clamp((p - 0.72) / 0.14, 0, 1);
+                    aiStar.style.opacity = (starAlpha * starFade).toFixed(3);
                     aiStar.style.transform = `translate3d(-50%, calc(-50% + ${starY.toFixed(2)}vh), 0) rotate(${starRot.toFixed(2)}deg) scale(${starScale.toFixed(4)})`;
 
                     // 4. 浅色主标题「教学事项，小卓替你处理」随四角星展开浮现于星门中央
-                    const lightIn = clamp((p - 0.42) / 0.24, 0, 1);
+                    const lightIn = clamp((p - 0.66) / 0.18, 0, 1);
                     const lightEase = 1 - Math.pow(1 - lightIn, 3);
                     aiLight.style.opacity = lightEase.toFixed(3);
                     aiLight.style.transform = `translate3d(0, ${((1 - lightEase) * 20).toFixed(1)}px, 0) scale(${(0.90 + lightEase * 0.10).toFixed(4)})`;
