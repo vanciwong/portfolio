@@ -1024,6 +1024,16 @@
                 0 0 56px rgba(45, 204, 211, 0.42),
                 0 0 84px rgba(37, 219, 92, 0.30);
         }
+        /* 兜底白幕：平板等较方视口下，四角星凹边尚未铺满时避免深色底纹露出 */
+        .ai-portal-fill {
+            position: absolute;
+            inset: 0;
+            z-index: 8;
+            background: #FDFDFF;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity;
+        }
         .ai-portal-star {
             position: absolute;
             left: 50%;
@@ -1791,6 +1801,9 @@
                         <path d="M12 0 C12.8 7.6 16.4 11.2 24 12 C16.4 12.8 12.8 16.4 12 24 C11.2 16.4 7.6 12.8 0 12 C7.6 11.2 11.2 7.6 12 0 Z"/>
                     </svg>
                 </div>
+
+                <!-- 兜底白幕：浅色标题浮现前铺满视口，修复平板宽视口下四角星凹边露出深色背景 -->
+                <div id="ai-portal-fill" class="ai-portal-fill" aria-hidden="true"></div>
 
                 <!-- 阶段 2：旋转放大的白色圆角四角星门户（填满视口后无缝融入浅色内容） -->
                 <div id="ai-portal-star" class="ai-portal-star" aria-hidden="true">
@@ -4277,6 +4290,7 @@
             const aiDark = document.getElementById('ai-portal-dark');
             const aiAura = document.getElementById('ai-portal-aura');
             const aiStar = document.getElementById('ai-portal-star');
+            const aiFill = document.getElementById('ai-portal-fill');
             const aiLight = document.getElementById('ai-portal-light');
             const foundationSec = document.getElementById('foundation');
             const footerInner = document.getElementById('footer-reveal-inner');
@@ -4375,7 +4389,7 @@
                 });
 
                 // 智能小卓 AI： AIOS 2「超自然对话」风格四角星光门户展开转场
-                if (aiTrack && aiDark && aiAura && aiStar && aiLight && !mob) {
+                if (aiTrack && aiDark && aiAura && aiStar && aiFill && aiLight && !mob) {
                     const p = clamp(-aiTrack.getBoundingClientRect().top / Math.max(1, aiTrack.offsetHeight - vh), 0, 1);
 
                     // 1. 底部极光星芒升起并在白星满屏后柔和淡出
@@ -4383,6 +4397,10 @@
                     const auraFade = 1 - clamp((p - 0.78) / 0.18, 0, 1);
                     aiAura.style.transform = `translate3d(-50%, ${((1 - auraRise) * 16).toFixed(1)}%, 0) scale(${(0.86 + auraRise * 0.26).toFixed(4)})`;
                     aiAura.style.opacity = (0.95 * auraFade).toFixed(3);
+
+                    // 1.5 兜底白幕：标题浮现前铺满视口，避免四角星凹边露出黑底/极光
+                    const fillIn = clamp((p - 0.38) / 0.12, 0, 1);
+                    aiFill.style.opacity = (fillIn * fillIn * (3 - 2 * fillIn)).toFixed(3);
 
                     // 2. 深色态发光标题「智能小卓 AI」：前期居中常驻，0.24→0.44 上浮淡出
                     const darkOut = clamp((p - 0.24) / 0.20, 0, 1);
