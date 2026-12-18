@@ -2735,12 +2735,9 @@ AI工具辅助验证。</h2>
   var compactMQ=window.matchMedia('(max-width: 600px)');
   function isCompact(){ return compactMQ.matches; }
 
-  /* 初始从第 10/17「华艺APP」开始播放：该卡在正前方略偏右，前后两张分列左右，
-     后续沿用同一相位连续向左循环滚动。 */
-  var startCardIndex=9;
-  var startPhase=0.09;
-  var startAngle=((startPhase-startCardIndex*step)%TAU+TAU)%TAU;
-  var angle=startAngle;
+  /* 初始 01/17「LinkWall OS」正好居中，17/17「EXPLORE ALL WORKS」与 02/17 分列左右；
+     自动滚动等作品区真正进入视口后再启动，避免用户还没滑到这里就已偷偷转过好几张。 */
+  var angle=0;
   var targetAngle=angle;
   var velocity=0;
   var dragging=false;
@@ -2886,10 +2883,9 @@ AI工具辅助验证。</h2>
       if(Math.abs(velocity)>0.0005){
         targetAngle+=velocity*dt*60;
         velocity*=Math.pow(0.92,dt*60);
-      }else if(autoSpin && (compact ? (stageVisible && now>=pauseUntil) : !hoveredCard)){
-        /* 手机端与桌面一样连续循环滚动（不再逐张停顿/吸附）。
-           半径按「卡片之间留缝」反算，交接瞬间前后两张卡在屏幕中心接缝、无空档，
-           前景卡随环转动在中心左右摆动，即环形轮播的正常视觉。 */
+      }else if(autoSpin && stageVisible && (compact ? now>=pauseUntil : !hoveredCard)){
+        /* 桌面/平板/手机统一：作品区进入视口后才开始连续循环滚动，
+           没滚到这里时停位不动（01 居中），避免提前转走。 */
         targetAngle-=0.09*dt;
         if(compact && now-lastAdvance>1000){
           lastAdvance=now;
