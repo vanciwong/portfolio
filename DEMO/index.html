@@ -2735,9 +2735,11 @@ AI工具辅助验证。</h2>
   var compactMQ=window.matchMedia('(max-width: 600px)');
   function isCompact(){ return compactMQ.matches; }
 
-  /* 初始偏半步，让 01 / 02 两张核心作品对称落在正前方视觉焦点；
-     手机端一张卡居中：两侧各留半张卡的余量，卡片才能左右对称地探出屏幕。 */
-  var angle=isCompact() ? 0 : -step*0.5;
+  /* 初始停位按设计截图锁定：15/17「品牌&平面设计合集」在正前方略偏右，
+     14/17「微信宣传长图」与 16/17「其他作品合集」分列左右，随后从这里连续向左循环滚动。
+     1.2rad 是截图里三张卡的相对相位，换算后 15/17 的 theta≈0.09rad。 */
+  var startAngle=1.2;
+  var angle=startAngle;
   var targetAngle=angle;
   var velocity=0;
   var dragging=false;
