@@ -2735,10 +2735,11 @@ AI工具辅助验证。</h2>
   var compactMQ=window.matchMedia('(max-width: 600px)');
   function isCompact(){ return compactMQ.matches; }
 
-  /* 初始停位按设计截图锁定：15/17「品牌&平面设计合集」在正前方略偏右，
-     14/17「微信宣传长图」与 16/17「其他作品合集」分列左右，随后从这里连续向左循环滚动。
-     1.2rad 是截图里三张卡的相对相位，换算后 15/17 的 theta≈0.09rad。 */
-  var startAngle=1.2;
+  /* 初始从第 10/17「华艺APP」开始播放：该卡在正前方略偏右，前后两张分列左右，
+     后续沿用同一相位连续向左循环滚动。 */
+  var startCardIndex=9;
+  var startPhase=0.09;
+  var startAngle=((startPhase-startCardIndex*step)%TAU+TAU)%TAU;
   var angle=startAngle;
   var targetAngle=angle;
   var velocity=0;
